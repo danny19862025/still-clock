@@ -43,6 +43,7 @@ public sealed class SettingsWindow : Window
         Icon = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/still.ico"));
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.CanResizeWithGrip;
+        WindowFrame.Apply(this, resizable: true);
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
 
         var root = new Grid { Background = Ui.Window };

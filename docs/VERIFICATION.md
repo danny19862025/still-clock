@@ -1,3 +1,10 @@
+## Version 2.7.1 validation
+
+- Windows 11: Release builds of the Windows and Linux apps succeeded, and all 44 core regression tests passed.
+- The Settings window was opened on the real desktop and screen-captured: the white strip along the top edge is gone, and the window has rounded corners and a theme-matched border.
+- A `--verify` render of Flip Light with the month calendar below confirmed the calendar title sits clear of the tray.
+- Not exercised: the Linux Flip calendar at runtime. The Linux window frame is drawn by the desktop and is unchanged.
+
 ## Version 2.7.0 validation
 
 - Windows 11: Release builds of the Windows and Linux apps succeeded. All 44 core regression tests passed, including the Flip presets.

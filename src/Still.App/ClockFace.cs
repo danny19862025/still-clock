@@ -491,8 +491,10 @@ public sealed class ClockFace : FrameworkElement
         bodyWidth = Math.Max(bodyWidth, Math.Max(headerW, fTrayW + fTrayX * 2 - padding * 2));
         double bottom = fTrayY + fTrayH;
         fIndicatorY = bottom + mainSize * .14;
-        // Keep the bottom margin equal to the tray's side margin.
-        return (p.SecondsIndicator != "None" ? fIndicatorY + 8 * p.Scale : bottom) + fTrayX - padding;
+        // Keep the bottom margin equal to the tray's side margin, unless a calendar follows below:
+        // then keep the full spacing so its title does not sit on the tray.
+        double end = p.SecondsIndicator != "None" ? fIndicatorY + 8 * p.Scale : bottom;
+        return p.ShowCalendar && p.CalendarPlacement != "Right" ? end + mainSize * .1 : end + fTrayX - padding;
     }
 
     private void RenderFlip(DrawingContext dc, Color text, Color accent)

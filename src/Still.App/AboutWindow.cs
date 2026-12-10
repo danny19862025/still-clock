@@ -30,11 +30,12 @@ public sealed class AboutWindow : Window
         Title = "About Still";
         Icon = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/still.ico"));
         WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize;
+        WindowFrame.Apply(this, resizable: false);
         SizeToContent = SizeToContent.Height; Width = 760;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
         Background = Ui.Window;
-        BorderBrush = Ui.Border; BorderThickness = new Thickness(1);
+        // The window border comes from WindowFrame (DWM), so no WPF border is drawn here.
 
         var root = new DockPanel { Background = Ui.Window };
         Content = root;

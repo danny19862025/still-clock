@@ -461,6 +461,7 @@ public sealed class SettingsWindow : Window
         search.KeyDown += (_, e) => { if (e.Key == Key.Enter) { Find(); e.Handled = true; } };
 
         Section("Show");
+        Check("Location name (e.g. SYDNEY)", P.WeatherShowPlace, v => P.WeatherShowPlace = v);
         Check("Sunrise and sunset", P.WeatherSun, v => P.WeatherSun = v);
         Check("Tonight: conditions, low and wind", P.WeatherTonight, v => P.WeatherTonight = v);
         Choice("_Placement", Preferences.CalendarPlacements, P.WeatherPlacement, v => P.WeatherPlacement = v);

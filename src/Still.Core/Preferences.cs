@@ -100,6 +100,8 @@ public sealed class Preferences
     public double WeatherLongitude { get; set; } = 151.2093;
     public bool WeatherTonight { get; set; } = true;
     public bool WeatherSun { get; set; } = true;
+    /// <summary>Show the location name (e.g. SYDNEY) at the top of the weather panel.</summary>
+    public bool WeatherShowPlace { get; set; } = true;
 
     /// <summary>Fresh-install appearance.</summary>
     public static Preferences CreateDefault()

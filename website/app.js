@@ -159,7 +159,7 @@
   /* ---------- Settings screenshot switcher ---------- */
   const shotMeta = {
     theme: {
-      src: "images/settings.png",
+      src: "images/settings-v2.8.png",
       width: 1024,
       height: 787,
       title: "STILL SETTINGS · 01 THEME — POSTER, CALENDAR & WEATHER",

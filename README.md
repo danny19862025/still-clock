@@ -19,7 +19,7 @@ press **Check for updates** (GitHub) or turn on **Weather** (Open-Meteo, every
 Made by Danny Rudd. If Still brightens your desktop, you can
 [buy me a coffee](https://buymeacoffee.com/danny1986) ☕
 
-![Still settings window showing Poster layout, Week calendar, Weather panel, and all six tabs](docs/images/settings.png)
+![Still settings window showing Poster layout, Week calendar, Weather panel, and all six tabs](docs/images/settings-v2.8.png)
 
 | Flip | Flip Light |
 | --- | --- |

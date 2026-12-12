@@ -18,7 +18,8 @@ public sealed class SettingsWindow : Window
     private readonly Border previewGlow = new();
     private readonly Dictionary<string, Button> navigation = [];
     private string page = "Theme";
-    private CheckBox? locked, clickThrough, topmost;
+    private CheckBox? locked, clickThrough, topmost, login;
+    private TextBlock? loginNote;
     private Slider? scale;
     private bool syncing;
     private Preferences P => app.Preferences;
@@ -159,19 +160,24 @@ public sealed class SettingsWindow : Window
         if (scale != null && Math.Abs(scale.Value - P.Scale) > .001) { syncing = true; scale.Value = P.Scale; syncing = false; }
     }
     public void UpdateStatus() => status.Text = app.StartupNotice ?? app.Store.Notice ?? "●  SAVED AUTOMATICALLY";
+    private string SignInHelp() => app.StartupNotice
+        ?? "Optional and off initially. Windows lists Still under Settings > Apps > Startup, where you can also turn it off.";
+
     public void SyncBehavior()
     {
         syncing = true;
         if (locked != null) locked.IsChecked = P.Locked;
         if (clickThrough != null) { clickThrough.IsEnabled = P.Locked; clickThrough.IsChecked = P.ClickThrough; }
         if (topmost != null) topmost.IsChecked = P.Topmost;
+        if (login != null) { login.IsChecked = P.LaunchAtLogin; login.IsEnabled = app.SignInChangeable; }
+        if (loginNote != null) loginNote.Text = SignInHelp();
         syncing = false;
     }
 
     private void ShowPage(string name)
     {
         double offset = name == page ? scroll.VerticalOffset : 0;
-        page = name; panel.Children.Clear(); locked = clickThrough = topmost = null; scale = null;
+        page = name; panel.Children.Clear(); locked = clickThrough = topmost = login = null; loginNote = null; scale = null;
         foreach (var (key, button) in navigation)
         {
             button.Background = key == name ? Ui.SelectedTint : Brushes.Transparent;
@@ -554,9 +560,11 @@ public sealed class SettingsWindow : Window
         topmost = Check("_Always on top", P.Topmost, v => P.Topmost = v);
         panel.Children.Add(Copy("Off by default. Still normally follows standard window stacking. It is not attached to the wallpaper: Windows + D may hide it. Use Show clock in the tray to restore it."));
         Section("Startup");
-        var login = Check("_Launch Still when I sign in", P.LaunchAtLogin, v => app.SetLogin(v));
-        login.Click += (_, _) => { syncing = true; login.IsChecked = P.LaunchAtLogin; syncing = false; UpdateStatus(); };
-        panel.Children.Add(Copy("Optional and off initially. Keep the app in a permanent folder before enabling this. No administrator access is needed."));
+        // Windows decides the final state (the user or a policy can override it), so the box follows SyncBehavior.
+        login = Check("_Launch Still when I sign in", P.LaunchAtLogin, v => _ = app.SetLoginAsync(v));
+        login.IsEnabled = app.SignInChangeable;
+        loginNote = Copy(SignInHelp());
+        panel.Children.Add(loginNote);
         Section("Your displays");
         foreach (var d in NativeDesktop.Displays())
         {

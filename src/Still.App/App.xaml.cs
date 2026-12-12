@@ -31,8 +31,9 @@ public partial class ClockApplication : Application
         Preferences = Store.Load();
         if (e.Args.Contains("--verify")) Preferences.ApplyPreset("Neon");
         if (!AppFonts.IsAvailable(Preferences.Font)) Preferences.Font = "Segoe UI";
-        // Read our per-user Run entry rather than trusting a stale JSON preference.
-        Preferences.LaunchAtLogin = LoginEnabled();
+        // Windows owns the sign-in choice (StartupTask); read it rather than trusting a stale JSON preference.
+        Preferences.LaunchAtLogin = false;
+        if (!e.Args.Contains("--verify")) _ = RefreshSignInAsync();
         Ui.Apply(Resources, e.Args.Contains("--light") ? "Light" : Preferences.UiTheme);
         tick = new DispatcherTimer(DispatcherPriority.Background);
         tick.Tick += (_, _) => RefreshTime();
@@ -135,9 +136,9 @@ public partial class ClockApplication : Application
     public void Reset()
     {
         var position = Preferences.Position; var uiTheme = Preferences.UiTheme;
-        SetLogin(false);
-        Preferences = Preferences.CreateDefault(); Preferences.Position = position; Preferences.LaunchAtLogin = LoginEnabled(); Preferences.UiTheme = uiTheme;
+        Preferences = Preferences.CreateDefault(); Preferences.Position = position; Preferences.UiTheme = uiTheme;
         Apply(); Clock.RestorePosition();
+        _ = SetLoginAsync(false); // defaults turn launch at sign-in off (if Windows allows it)
     }
 
     private void CreateTray()
@@ -167,23 +168,21 @@ public partial class ClockApplication : Application
     private void PowerChanged(object sender, PowerModeChangedEventArgs e) => Dispatcher.BeginInvoke(() => { TimeZoneInfo.ClearCachedData(); RefreshTime(); });
     private void DisplaysChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(() => { Clock.RestorePosition(); RefreshTime(); });
 
-    private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private static bool LoginEnabled()
+    // ---- Launch at sign-in: the package's StartupTask (see SignInLaunch) ----
+    /// <summary>False when the user or a policy controls the setting, or Still isn't installed as a package.</summary>
+    public bool SignInChangeable { get; private set; }
+
+    /// <summary>Reads Windows' current choice; the user can change it in Settings > Apps > Startup at any time.</summary>
+    public async System.Threading.Tasks.Task RefreshSignInAsync() => ShowSignIn(await SignInLaunch.GetAsync());
+
+    public async System.Threading.Tasks.Task SetLoginAsync(bool enabled) => ShowSignIn(await SignInLaunch.SetAsync(enabled));
+
+    private void ShowSignIn(SignInLaunch.State state)
     {
-        try { using var key = Registry.CurrentUser.OpenSubKey(RunKey); return key?.GetValue("Still") is string value && value == LoginCommand(); }
-        catch (Exception e) when (e is UnauthorizedAccessException or System.Security.SecurityException or IOException) { return false; }
-    }
-    private static string LoginCommand() => "\"" + Environment.ProcessPath + "\"";
-    public bool SetLogin(bool enabled)
-    {
-        try
-        {
-            using var key = Registry.CurrentUser.CreateSubKey(RunKey);
-            if (enabled) key.SetValue("Still", LoginCommand()); else key.DeleteValue("Still", false);
-            Preferences.LaunchAtLogin = enabled; StartupNotice = null; SaveSoon(); return true;
-        }
-        catch (Exception e) when (e is UnauthorizedAccessException or System.Security.SecurityException or IOException)
-        { StartupNotice = "Windows did not allow the startup change. Your previous startup choice is still active."; return false; }
+        Preferences.LaunchAtLogin = state.Enabled;
+        SignInChangeable = state.CanChange;
+        StartupNotice = state.Notice;
+        SaveSoon(); settings?.SyncBehavior(); settings?.UpdateStatus();
     }
 
     public void ExitApp()

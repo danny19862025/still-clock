@@ -105,7 +105,7 @@ Settings has six pages (**Ctrl+1–6**):
 - **02 Style:** layout (Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip), day-number fade, script font and number width, font, small text font (for the Spaced date and time), weight, size, letter spacing, text and accent colours (pick one or type a hex code such as `#FF2BD6`), time format, seconds, AM/PM, weekday style, date format, uppercase, alignment, scale and widget opacity.
 - **03 Effects:** neon glow and its strength, gradient text, seconds indicator, blinking separator, frame, header caption, time-zone tag, surface type and tint, surface opacity, corner radius and CRT scanlines.
 - **04 Calendar:** an optional calendar with the clock. Pick a mode from live previews: **Month** (the whole month), **Week** (this week) or **Strip** (every day of the month in one row). Place it below or to the right of the clock, choose the first day of the week, and show week numbers, dimmed weekends and days from neighbouring months. Today is marked in the accent colour. Off by default; it stays when you switch presets.
-- **05 Weather:** an optional weather panel. Turn it on or off, search for any city or town to change the location, show or hide sunrise/sunset and tonight's summary, and place it below or to the right of the clock.
+- **05 Weather:** an optional weather panel. Turn it on or off, search for any city or town to change the location, show or hide the location name, sunrise/sunset and tonight's summary, and place it below or to the right of the clock.
 - **06 Advanced:** position & startup (lock, click-through, always-on-top, launch at sign-in, display placement) and the optional custom-text template.
 - **Notification-area clock icon:** settings, show/hide, unlock, About, Check for updates, Buy Me a Coffee and exit. Windows may put the icon under the up arrow.
 
@@ -118,6 +118,7 @@ Settings has six pages (**Ctrl+1–6**):
 Turn on **Settings > Weather > Show weather** to add the current weather to any
 clock look:
 
+- **Location:** the place name, such as SYDNEY, across the top (switch it off if you prefer).
 - **Now:** a line icon that changes with the conditions and with day or night, the temperature in °C, and the condition, such as "Partly Cloudy".
 - **Sun:** sunrise and sunset times.
 - **Tonight**, covering 6 pm to 6 am: the most common conditions, the overnight low, and the average wind direction and speed in km/h.

@@ -57,6 +57,9 @@ public static class Weather
         };
     }
 
+    /// <summary>The first part of a place label: "Sydney, New South Wales, Australia" -> "Sydney".</summary>
+    public static string ShortPlace(string? place) => (place ?? "").Split(',')[0].Trim();
+
     public static string CompassPoint(double degrees) => Compass[(int)Math.Round(((degrees % 360) + 360) % 360 / 22.5) % 16];
 
     public static string ForecastUrl(double latitude, double longitude) =>

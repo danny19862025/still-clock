@@ -405,4 +405,12 @@ Test("weather: off by default, location kept local and out of shared themes", ()
     var bad = new Preferences { WeatherLatitude = 200, WeatherPlace = "", WeatherPlacement = "Above" }; bad.Normalize();
     Equal(-33.8688, bad.WeatherLatitude); Equal("Below", bad.WeatherPlacement); True(bad.WeatherPlace.Length > 0);
 });
+Test("weather: short place names for the panel label", () =>
+{
+    Equal("Sydney", Weather.ShortPlace("Sydney, New South Wales, Australia"));
+    Equal("Hobart", Weather.ShortPlace("  Hobart ,Tasmania"));
+    Equal("Your location", Weather.ShortPlace("Your location"));
+    Equal("", Weather.ShortPlace(null));
+    True(new Preferences().WeatherShowPlace);
+});
 Console.WriteLine($"{count} tests passed.");

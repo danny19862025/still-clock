@@ -735,6 +735,8 @@ public sealed class ClockFace : FrameworkElement
     private WeatherReport? wx;
     private string wxTemp = "", wxCondition = "", wxRise = "", wxSet = "", wxTonight = "", wxWind = "", wxNote = "";
     private double wxX, wxY, wxIcon, wxTempSize, wxCondSize, wxSmall, wxLabel, wxTempY, wxCondY, wxSunY, wxSunIcon, wxSetX, wxTonightLabelY, wxTonightY, wxWindY, wxW;
+    private string wxPlace = "";
+    private double wxHead, wxPlaceY;
     private static readonly Dictionary<string, ImageSource> weatherIcons = [];
 
     private static ImageSource WeatherIcon(string name)
@@ -788,12 +790,17 @@ public sealed class ClockFace : FrameworkElement
         }
         else
         {
+            // The location name, such as SYDNEY, heads the panel when shown.
+            wxPlace = p.WeatherShowPlace ? Weather.ShortPlace(p.WeatherPlace).ToUpper(culture) : "";
+            wxHead = 0;
+            if (wxPlace.Length > 0) { wxPlaceY = -labelTop; wxHead = labelH + s * .18; }
             double textX = wxIcon + gap;
             double topRow = Math.Max(wxIcon, tempH + condH + s * .14);
-            wxTempY = (topRow - tempH - condH - s * .14) / 2 - tempTop;
+            wxTempY = wxHead + (topRow - tempH - condH - s * .14) / 2 - tempTop;
             wxCondY = wxTempY + tempTop + tempH + s * .14 - condTop;
             panelW = textX + Math.Max(StableWidth(wxTemp, wxTempSize), StableWidth(wxCondition, wxCondSize));
-            double yy = topRow + s * .2;
+            double yy = wxHead + topRow + s * .2;
+            if (wxPlace.Length > 0) panelW = Math.Max(panelW, StableWidth(wxPlace, wxLabel, wxLabel * .12));
             if (p.WeatherSun)
             {
                 wxSunY = yy;
@@ -854,7 +861,8 @@ public sealed class ClockFace : FrameworkElement
         var accentBrush = Frozen(new SolidColorBrush(accent));
         if (wx == null) { DrawStable(dc, wxNote, wxSmall, soft, wxX, wxY + wxTonightY); return; }
         double s = mainSize, gap = s * .14, textX = wxX + wxIcon + gap;
-        DrawTinted(dc, Weather.Icon(wx.Code, wx.IsDay), ink, wxX, wxY, wxIcon);
+        if (wxPlace.Length > 0) DrawStable(dc, wxPlace, wxLabel, accentBrush, wxX, wxY + wxPlaceY, extra: wxLabel * .12);
+        DrawTinted(dc, Weather.Icon(wx.Code, wx.IsDay), ink, wxX, wxY + wxHead, wxIcon);
         DrawStable(dc, wxTemp, wxTempSize, ink, textX, wxY + wxTempY);
         DrawStable(dc, wxCondition, wxCondSize, soft, textX, wxY + wxCondY);
         var (smallTop, smallH) = Ink("8", wxSmall);

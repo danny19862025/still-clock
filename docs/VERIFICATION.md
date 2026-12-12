@@ -1,3 +1,9 @@
+## Version 2.8.1 validation
+
+- Windows 11: Release builds of the Windows and Linux apps succeeded. All 50 core regression tests passed, including short place names.
+- `--verify` renders of Neon and Flip Light with the sample forecast show SYDNEY above the weather; the Weather tab shows the new Location name switch.
+- Not exercised: the Linux panel at runtime (no Linux session here). The Linux CI job builds and tests it.
+
 ## Version 2.8.0 validation
 
 - Windows 11: Release builds of the Windows and Linux apps succeeded. All 49 core regression tests passed, including weather parsing, tonight's window, conditions and icons, place search parsing, and keeping the location out of shared themes.

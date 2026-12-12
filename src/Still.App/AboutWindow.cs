@@ -1,6 +1,3 @@
-using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
 using System.Diagnostics;
 using System.Windows.Automation;
 using System.Windows.Input;
@@ -9,23 +6,15 @@ using VectorPath = System.Windows.Shapes.Path;
 
 namespace Still.App;
 
-/// <summary>About Still: who made it, the GitHub repository, Buy Me a Coffee, and an on-demand update check.</summary>
+/// <summary>About Still: the version, who made it, the GitHub repository, Buy Me a Coffee and Report a problem.</summary>
+/// <remarks>The Windows app has no update check: the Microsoft Store delivers updates.</remarks>
 public sealed class AboutWindow : Window
 {
     public static Version CurrentVersion => typeof(AboutWindow).Assembly.GetName().Version is { } v ? new Version(v.Major, v.Minor, Math.Max(0, v.Build)) : new Version(0, 0, 0);
     private static readonly FontFamily Mono = new("Cascadia Mono, Consolas");
 
-    private readonly ClockApplication app;
-    private readonly TextBlock updateStatus = new();
-    private readonly Button check = new();
-    private readonly Button install = new();
-    private readonly ProgressBar progress = new();
-    private ReleaseInfo? latest;
-    private CancellationTokenSource? busy;
-
-    public AboutWindow(ClockApplication application, bool checkNow = false)
+    public AboutWindow()
     {
-        app = application;
         Style = (Style)Application.Current.FindResource(typeof(Window));
         Title = "About Still";
         Icon = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/still.ico"));
@@ -90,40 +79,14 @@ public sealed class AboutWindow : Window
         links.Children.Add(issues);
         body.Children.Add(overview);
 
-        // Updates.
-        var updates = new Border { BorderBrush = Ui.Line, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(18, 14, 18, 14), Background = Ui.Control };
-        var updatesPanel = new StackPanel(); updates.Child = updatesPanel;
-        updatesPanel.Children.Add(new TextBlock { Text = "// UPDATES", FontFamily = Mono, FontSize = 11.5, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent, Margin = new Thickness(0, 0, 0, 10) });
-        var row = new WrapPanel();
-        check.Content = "Check for _updates"; check.Margin = new Thickness(0, 0, 8, 6);
-        check.Click += async (_, _) => await CheckAsync();
-        row.Children.Add(check);
-        install.Visibility = Visibility.Collapsed; install.Margin = new Thickness(0, 0, 8, 6);
-        install.Background = Ui.Accent; install.Foreground = Ui.OnAccent; install.BorderBrush = Ui.Accent; install.FontWeight = FontWeights.SemiBold;
-        install.Click += async (_, _) => await InstallAsync();
-        row.Children.Add(install);
-        var releases = LinkButton(null, "Releases ↗", Links.Releases, "Open the latest release on GitHub");
-        releases.Margin = new Thickness(0, 0, 8, 6);
-        row.Children.Add(releases);
-        updatesPanel.Children.Add(row);
-        progress.Height = 4; progress.Minimum = 0; progress.Maximum = 1; progress.Visibility = Visibility.Collapsed; progress.Margin = new Thickness(0, 4, 0, 6);
-        progress.Foreground = Ui.Accent; progress.Background = Ui.Line; progress.BorderThickness = new Thickness(0);
-        updatesPanel.Children.Add(progress);
-        updateStatus.Text = "Check GitHub for a newer Still release.";
-        updateStatus.Foreground = Ui.Muted; updateStatus.TextWrapping = TextWrapping.Wrap; updateStatus.FontSize = 12.5;
-        AutomationProperties.SetLiveSetting(updateStatus, AutomationLiveSetting.Polite);
-        updatesPanel.Children.Add(updateStatus);
-        body.Children.Add(updates);
-
-        body.Children.Add(new TextBlock { Text = "Inspired by HTML Clock for Plasma by Marcin Orlowski (MIT). MIT licence.", Foreground = Ui.Muted, FontSize = 11.5, Margin = new Thickness(0, 16, 0, 0), TextWrapping = TextWrapping.Wrap });
+        body.Children.Add(new TextBlock { Text = "Inspired by HTML Clock for Plasma by Marcin Orlowski (MIT). MIT licence.", Foreground = Ui.Muted, FontSize = 11.5, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap });
 
         var close = new Button { Content = "_Close", Width = 120, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 18, 0, 0) };
         close.Click += (_, _) => Close();
         body.Children.Add(close);
 
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
-        Closed += (_, _) => busy?.Cancel();
-        Loaded += async (_, _) => { close.Focus(); if (checkNow) await CheckAsync(); };
+        Loaded += (_, _) => close.Focus();
     }
 
     private Button LinkButton(UIElement? icon, string text, string url, string tooltip)
@@ -146,65 +109,6 @@ public sealed class AboutWindow : Window
         if (!url.StartsWith("https://", StringComparison.Ordinal)) return;
         try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
-    }
-
-    internal async Task CheckAsync()
-    {
-        if (busy != null && !check.IsEnabled) return;
-        busy?.Cancel(); busy = new CancellationTokenSource();
-        check.IsEnabled = false; install.Visibility = Visibility.Collapsed; latest = null;
-        SetStatus("Checking GitHub for the latest release…", false);
-        try
-        {
-            using var client = UpdateChecker.CreateClient();
-            var release = await UpdateChecker.CheckAsync(client, busy.Token);
-            SetStatus(UpdateChecker.Summary(release, CurrentVersion), false);
-            if (UpdateChecker.IsNewer(release.Version, CurrentVersion))
-            {
-                latest = release;
-                bool canInstall = release.InstallerUrl != null && release.ChecksumsUrl != null && ClockApplication.IsInstalledCopy;
-                install.Content = canInstall ? $"_Download and install {release.Version.ToString(3)}" : "_Open download page";
-                install.Visibility = Visibility.Visible;
-                if (!ClockApplication.IsInstalledCopy) SetStatus(UpdateChecker.Summary(release, CurrentVersion) + " This is a portable copy, so download the new ZIP from the release page.", false);
-            }
-        }
-        catch (OperationCanceledException) when (busy.IsCancellationRequested) { }
-        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or FormatException or System.Text.Json.JsonException)
-        {
-            SetStatus("Couldn't reach GitHub. " + (e is HttpRequestException { Message.Length: > 0 } h && h.Message.StartsWith("GitHub") ? h.Message : "Check your connection and try again, or open Releases."), true);
-        }
-        finally { check.IsEnabled = true; }
-    }
-
-    private async Task InstallAsync()
-    {
-        if (latest == null) return;
-        if (latest.InstallerUrl == null || latest.ChecksumsUrl == null || !ClockApplication.IsInstalledCopy) { Open(latest.PageUrl); return; }
-        busy?.Cancel(); busy = new CancellationTokenSource();
-        check.IsEnabled = install.IsEnabled = false;
-        progress.Value = 0; progress.Visibility = Visibility.Visible;
-        SetStatus($"Downloading Still {latest.Version.ToString(3)}…", false);
-        try
-        {
-            using var client = UpdateChecker.CreateClient();
-            string folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "Still-update");
-            string path = await UpdateChecker.DownloadVerifiedInstallerAsync(client, latest, folder, new Progress<double>(v => progress.Value = v), busy.Token);
-            SetStatus("Checksum verified. Still will close, update and reopen in a few seconds.", false);
-            await Task.Delay(900);
-            app.InstallUpdate(path);
-        }
-        catch (OperationCanceledException) when (busy.IsCancellationRequested) { }
-        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or InvalidOperationException or IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
-        {
-            SetStatus("The update didn't finish: " + e.Message + " You can download it from Releases instead.", true);
-            check.IsEnabled = install.IsEnabled = true; progress.Visibility = Visibility.Collapsed;
-        }
-    }
-
-    private void SetStatus(string text, bool problem)
-    {
-        updateStatus.Text = text;
-        updateStatus.Foreground = problem ? Ui.Warning : Ui.Ink;
     }
 
     /// <summary>A crisp vector version of the app icon: a glowing clock ring on a dark tile.</summary>

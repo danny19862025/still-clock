@@ -91,16 +91,14 @@ public partial class ClockApplication : Application
     }
 
     private AboutWindow? about;
-    public void OpenAbout() => OpenAbout(false);
-    public void OpenAbout(bool checkForUpdates)
+    public void OpenAbout()
     {
         if (about == null)
         {
-            about = new AboutWindow(this, checkForUpdates);
+            about = new AboutWindow();
             about.Closed += (_, _) => about = null;
             if (settings?.IsVisible == true) about.Owner = settings;
         }
-        else if (checkForUpdates) _ = about.CheckAsync();
         about.Show(); about.Activate();
     }
 
@@ -122,26 +120,6 @@ public partial class ClockApplication : Application
         if (about != null) { about.Close(); OpenAbout(); }
     }
 
-    /// <summary>True when running from the per-user Setup install, which the in-app updater can replace.</summary>
-    public static bool IsInstalledCopy
-    {
-        get
-        {
-            string installed = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", "Still");
-            return Path.GetDirectoryName(Environment.ProcessPath)?.TrimEnd('\\').Equals(installed, StringComparison.OrdinalIgnoreCase) == true;
-        }
-    }
-
-    /// <summary>Hands over to a checksum-verified installer: Setup replaces the files, then reopens Still.</summary>
-    public void InstallUpdate(string installerPath)
-    {
-        Clock.CapturePosition(); Store.Save(Preferences);
-        // Free the single-instance mutex first so Setup does not wait for this process.
-        try { instance?.ReleaseMutex(); } catch (ApplicationException) { }
-        instance?.Dispose(); instance = null;
-        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(installerPath, "/SILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /RELAUNCH=1") { UseShellExecute = true });
-        ExitApp();
-    }
     public void Unlock()
     {
         Preferences.ClickThrough = false; Preferences.Locked = false;
@@ -176,8 +154,7 @@ public partial class ClockApplication : Application
         }));
         menu.Items.Add("Unlock and restore interaction", null, (_, _) => Dispatcher.Invoke(Unlock));
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("About Still…", null, (_, _) => Dispatcher.Invoke(() => OpenAbout(false)));
-        menu.Items.Add("Check for updates…", null, (_, _) => Dispatcher.Invoke(() => OpenAbout(true)));
+        menu.Items.Add("About Still…", null, (_, _) => Dispatcher.Invoke(OpenAbout));
         menu.Items.Add("Buy Me a Coffee…", null, (_, _) => Dispatcher.Invoke(() => AboutWindow.Open(Links.Coffee)));
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Exit Still", null, (_, _) => Dispatcher.Invoke(ExitApp));

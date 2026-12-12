@@ -65,7 +65,7 @@ public sealed class SettingsWindow : Window
         var chrome = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right };
         titleGrid.Children.Add(chrome);
         // About and Buy Me a Coffee sit at the top, beside the window controls.
-        var about = new Button { Content = "_About", Padding = new Thickness(14, 5, 14, 5), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center, FontSize = 12.5, ToolTip = "About Still, updates and support (F1)" };
+        var about = new Button { Content = "_About", Padding = new Thickness(14, 5, 14, 5), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center, FontSize = 12.5, ToolTip = "About Still and support (F1)" };
         AutomationProperties.SetName(about, "About Still");
         about.Click += (_, _) => app.OpenAbout();
         chrome.Children.Add(about);
@@ -566,7 +566,7 @@ public sealed class SettingsWindow : Window
         }
         panel.Children.Add(Copy("Position is remembered per saved display. If that display disconnects, Still moves to the primary display and stays within its working area."));
         Section("About Still", $"Still {AboutWindow.CurrentVersion.ToString(3)} · A futuristic desktop clock for Windows 11 by {Links.Author}\nOriginal WPF design inspired by HTML Clock for Plasma by Marcin Orlowski (MIT). See THIRD-PARTY-NOTICES.md for attribution.");
-        var aboutButton = new Button { Content = "About, updates and support…", HorizontalAlignment = HorizontalAlignment.Left };
+        var aboutButton = new Button { Content = "About and support…", HorizontalAlignment = HorizontalAlignment.Left };
         aboutButton.Click += (_, _) => app.OpenAbout();
         panel.Children.Add(aboutButton);
     }

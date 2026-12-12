@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MSIX manifest for the Microsoft Store build of Still (full-trust desktop app, x64).
+  This is a template: packaging/build-msix.ps1 fills in the four placeholders below.
+
+  From Partner Center (your app > Product management > Product identity):
+    __IDENTITY_NAME__            Package/Identity/Name            e.g. 12345YourName.Still
+    __PUBLISHER__                Package/Identity/Publisher       e.g. CN=ABCD1234-5678-...
+    __PUBLISHER_DISPLAY_NAME__   Package/Properties/PublisherDisplayName
+  From src/Still.App/Still.App.csproj:
+    __VERSION__                  four parts ending in .0, e.g. 2.8.1.0 (the Store requires the last part to be 0)
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap5 desktop rescap">
+
+  <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Still</DisplayName>
+    <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
+    <Logo>Images\StoreLogo.png</Logo>
+    <Description>A futuristic, deeply customizable desktop clock.</Description>
+  </Properties>
+
+  <Dependencies>
+    <!-- Matches SupportedOSPlatformVersion in Still.App.csproj (Windows 10 1809). -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application Id="Still" Executable="Still.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Still"
+        Description="A futuristic, deeply customizable desktop clock"
+        BackgroundColor="transparent"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Images\Wide310x150Logo.png" ShortName="Still" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- "Launch Still when I sign in". TaskId must match SignInLaunch.TaskId in src/Still.App/SignInLaunch.cs.
+             Off until the user turns it on in Still's Settings; they can also manage it in Settings > Apps > Startup. -->
+        <uap5:Extension Category="windows.startupTask" Executable="Still.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:StartupTask TaskId="StillStartup" Enabled="false" DisplayName="Still" />
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- Optional Weather panel: downloads a forecast from Open-Meteo. -->
+    <Capability Name="internetClient" />
+    <!-- Required for a desktop (WPF) app packaged as MSIX. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

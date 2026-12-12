@@ -12,8 +12,9 @@ A futuristic, deeply customizable desktop clock for Windows 11 and Linux.
 Still is an actual borderless desktop widget with a separate settings window
 and notification-area (system tray) menu. C# / .NET 10 LTS: WPF on Windows,
 Avalonia on Linux, sharing one core. No web view, server, account, telemetry,
-background network use, plugins, or administrator/root privileges. Still only
-contacts GitHub when you press **Check for updates**.
+plugins, or administrator/root privileges. Still goes online only when you
+press **Check for updates** (GitHub) or turn on **Weather** (Open-Meteo, every
+15 minutes, sending only the location you chose).
 
 Made by Danny Rudd. If Still brightens your desktop, you can
 [buy me a coffee](https://buymeacoffee.com/danny1986) ☕
@@ -97,15 +98,43 @@ Linux notes:
 
 ### Everyday controls
 
-Settings has five pages (**Ctrl+1–5**):
+Settings has six pages (**Ctrl+1–6**):
 
 - **Top bar:** **About** (or **F1**) and a ☕ **Buy Me a Coffee** button sit beside the live time.
 - **01 Theme:** **Settings appearance** (Dark, Light or Match Windows/system), a live gallery of all sixteen presets, one-click colour palettes, theme sharing (**Copy theme** / **Paste theme**) and **Reset to defaults**.
 - **02 Style:** layout (Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip), day-number fade, script font and number width, font, small text font (for the Spaced date and time), weight, size, letter spacing, text and accent colours (pick one or type a hex code such as `#FF2BD6`), time format, seconds, AM/PM, weekday style, date format, uppercase, alignment, scale and widget opacity.
 - **03 Effects:** neon glow and its strength, gradient text, seconds indicator, blinking separator, frame, header caption, time-zone tag, surface type and tint, surface opacity, corner radius and CRT scanlines.
 - **04 Calendar:** an optional calendar with the clock. Pick a mode from live previews: **Month** (the whole month), **Week** (this week) or **Strip** (every day of the month in one row). Place it below or to the right of the clock, choose the first day of the week, and show week numbers, dimmed weekends and days from neighbouring months. Today is marked in the accent colour. Off by default; it stays when you switch presets.
-- **05 Advanced:** position & startup (lock, click-through, always-on-top, launch at sign-in, display placement) and the optional custom-text template.
+- **05 Weather:** an optional weather panel. Turn it on or off, search for any city or town to change the location, show or hide sunrise/sunset and tonight's summary, and place it below or to the right of the clock.
+- **06 Advanced:** position & startup (lock, click-through, always-on-top, launch at sign-in, display placement) and the optional custom-text template.
 - **Notification-area clock icon:** settings, show/hide, unlock, About, Check for updates, Buy Me a Coffee and exit. Windows may put the icon under the up arrow.
+
+### Weather
+
+| Neon with weather | Flip Light with weather on the right |
+| --- | --- |
+| ![Neon with the weather panel](docs/images/weather-neon.png) | ![Flip Light with the weather panel to the right](docs/images/weather-flip-light.png) |
+
+Turn on **Settings > Weather > Show weather** to add the current weather to any
+clock look:
+
+- **Now:** a line icon that changes with the conditions and with day or night, the temperature in °C, and the condition, such as "Partly Cloudy".
+- **Sun:** sunrise and sunset times.
+- **Tonight**, covering 6 pm to 6 am: the most common conditions, the overnight low, and the average wind direction and speed in km/h.
+
+It starts on Sydney. Type a city or town under **Change location**, press
+Enter, and pick the right match. The panel uses your clock's font, colours and
+glow, and sits below or to the right of the clock and calendar.
+
+Weather is **off by default**. While it's on, Still downloads a forecast from
+[Open-Meteo](https://open-meteo.com) every 15 minutes. That's free and needs no
+account. Only the chosen location's coordinates are sent. After a failed
+download it retries after 2 minutes and keeps the last forecast showing. Your
+location stays on your computer and is never included in a copied theme.
+Weather data by Open-Meteo.com, licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+![Weather settings](docs/images/settings-weather.png)
 
 ### About and updates
 
@@ -194,7 +223,7 @@ oversized themes are rejected, and values are clamped the same way as saved sett
   deleting the portable app. Windows startup policy can override this preference.
 
 Settings supports Tab/Shift+Tab, Space, arrow keys, labelled controls and access
-keys. **Ctrl+1–5** switches Theme/Style/Effects/Calendar/Advanced. **Reset defaults**
+keys. **Ctrl+1–6** switches Theme/Style/Effects/Calendar/Weather/Advanced. **Reset defaults**
 restores appearance and interaction defaults and disables login launch; it keeps
 the current position. The tray restore action recovers visibility and interaction.
 

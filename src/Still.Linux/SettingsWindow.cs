@@ -9,7 +9,7 @@ namespace Still.Linux;
 
 public sealed class SettingsWindow : Window
 {
-    private static readonly string[] Pages = ["Theme", "Style", "Effects", "Calendar", "Advanced"];
+    private static readonly string[] Pages = ["Theme", "Style", "Effects", "Calendar", "Weather", "Advanced"];
     private readonly ClockApplication app;
     private readonly ClockFace preview = new();
     private readonly StackPanel panel = new();
@@ -108,7 +108,7 @@ public sealed class SettingsWindow : Window
         for (int i = 0; i < Pages.Length; i++)
         {
             string name = Pages[i];
-            var button = new Button { Content = $"0{i + 1}  {name.ToUpperInvariant()}", FontFamily = Mono, Margin = new Thickness(0, 0, 4, 0), Padding = new Thickness(4, 11), FontSize = 12, BorderThickness = new Thickness(0, 0, 0, 2), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, CornerRadius = new CornerRadius(0) };
+            var button = new Button { Content = $"0{i + 1} {name.ToUpperInvariant()}", FontFamily = Mono, Margin = new Thickness(0, 0, 3, 0), Padding = new Thickness(2, 11), FontSize = 11, BorderThickness = new Thickness(0, 0, 0, 2), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, CornerRadius = new CornerRadius(0) };
             AutomationProperties.SetName(button, name);
             ToolTip.SetTip(button, $"Ctrl+{i + 1}");
             button.Click += (_, _) => ShowPage(name); nav.Children.Add(button); navigation[name] = button;
@@ -181,6 +181,7 @@ public sealed class SettingsWindow : Window
             case "Style": StylePage(); break;
             case "Effects": Effects(); break;
             case "Calendar": CalendarPage(); break;
+            case "Weather": WeatherPage(); break;
             default: Advanced(); break;
         }
         UpdateStatus();
@@ -416,6 +417,72 @@ public sealed class SettingsWindow : Window
         scale = Range("Overall sca_le", .5, 2, P.Scale, .05, v => P.Scale = v, "0.00'×'");
         Note("You can also drag the clock’s lower-right corner while it is unlocked.");
         Range("Widget _opacity", .2, 1, P.Opacity, .05, v => P.Opacity = v, "0%");
+    }
+
+    private System.Threading.CancellationTokenSource? placeSearch;
+
+    private void WeatherPage()
+    {
+        Section("Weather", "Current weather with your clock: an icon, the temperature and conditions, sunrise and sunset, and tonight's low and wind.");
+        Check("Show weather", P.ShowWeather, v => P.ShowWeather = v, rebuild: true);
+        Note($"Off by default. While it's on, Still downloads a forecast from {Weather.Provider} every 15 minutes. That's free and needs no account. Only the location below is sent.");
+        if (P.ShowWeather) { var state = Copy(WeatherState.Status, 11.5); state.Margin = new Thickness(0, 4, 0, 0); panel.Children.Add(state); }
+
+        Section("Location", "Weather for " + P.WeatherPlace + ".");
+        var search = new TextBox { MaxLength = 60, Watermark = "Type a city or town, then press Enter" };
+        var go = new Button { Content = "_Search", Margin = new Thickness(8, 0, 0, 0) };
+        var row = new DockPanel(); DockPanel.SetDock(go, Dock.Right); row.Children.Add(go); row.Children.Add(search);
+        panel.Children.Add(new Label { Content = "Change _location", Target = search, Margin = new Thickness(0, 10, 0, 0) });
+        AutomationProperties.SetName(search, "Search for a city or town");
+        panel.Children.Add(row);
+        var results = new StackPanel { Margin = new Thickness(0, 6, 0, 0), Spacing = 6 };
+        var feedback = Copy("", 11.5);
+        panel.Children.Add(results); panel.Children.Add(feedback);
+        async void Find()
+        {
+            string query = (search.Text ?? "").Trim();
+            results.Children.Clear();
+            if (query.Length < 2) { feedback.Text = "Type at least two letters of a city or town."; feedback.Foreground = Muted; return; }
+            placeSearch?.Cancel(); placeSearch = new System.Threading.CancellationTokenSource();
+            var token = placeSearch.Token;
+            feedback.Text = "Searching…"; feedback.Foreground = Muted;
+            try
+            {
+                using var client = Weather.CreateClient();
+                var places = await Weather.SearchAsync(client, query, token);
+                if (token.IsCancellationRequested) return;
+                feedback.Text = places.Count == 0 ? $"No places found for “{query}”. Try a nearby larger town." : "Choose your location:";
+                foreach (var place in places)
+                {
+                    var choose = new Button { Content = $"{place.Label}   ({place.Latitude:0.##}, {place.Longitude:0.##})", HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left };
+                    choose.Click += (_, _) =>
+                    {
+                        P.WeatherPlace = place.Label; P.WeatherLatitude = place.Latitude; P.WeatherLongitude = place.Longitude;
+                        app.Apply(); ShowPage(page);
+                    };
+                    results.Children.Add(choose);
+                }
+            }
+            catch (Exception e) when (e is System.Net.Http.HttpRequestException or System.Threading.Tasks.TaskCanceledException or System.Text.Json.JsonException)
+            {
+                if (!token.IsCancellationRequested) { feedback.Text = "Couldn't reach the place search. Check your connection and try again."; feedback.Foreground = Magenta; }
+            }
+        }
+        go.Click += (_, _) => Find();
+        search.KeyDown += (_, e) => { if (e.Key == Key.Enter) { Find(); e.Handled = true; } };
+
+        Section("Show");
+        Check("Sunrise and sunset", P.WeatherSun, v => P.WeatherSun = v);
+        Check("Tonight: conditions, low and wind", P.WeatherTonight, v => P.WeatherTonight = v);
+        Choice("_Placement", Preferences.CalendarPlacements, P.WeatherPlacement, v => P.WeatherPlacement = v);
+        Note("Below or to the right of the clock (and the calendar, if it's on). The weather uses your clock's font, colours and glow.");
+        if (P.ShowWeather)
+        {
+            var refresh = new Button { Content = "_Refresh now", Margin = new Thickness(0, 12, 0, 0) };
+            refresh.Click += async (_, _) => { if (app.Forecasts != null) await app.Forecasts.RefreshAsync(); };
+            panel.Children.Add(refresh);
+        }
+        Note($"Weather data by {Weather.Provider} (open-meteo.com), licensed CC BY 4.0.");
     }
 
     private void CalendarPage()

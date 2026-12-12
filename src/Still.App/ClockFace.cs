@@ -141,6 +141,7 @@ public sealed class ClockFace : FrameworkElement
             }
         }
         y = LayoutCalendar(y, culture);
+        y = LayoutWeather(y, culture);
         Width = Math.Ceiling(bodyWidth + padding * 2);
         Height = Math.Ceiling(y + padding);
         Opacity = p.Opacity;
@@ -729,6 +730,156 @@ public sealed class ClockFace : FrameworkElement
         return y;
     }
 
+    // ---- Optional weather panel (Open-Meteo), below or to the right of the clock and calendar ----
+    private bool weatherOn;
+    private WeatherReport? wx;
+    private string wxTemp = "", wxCondition = "", wxRise = "", wxSet = "", wxTonight = "", wxWind = "", wxNote = "";
+    private double wxX, wxY, wxIcon, wxTempSize, wxCondSize, wxSmall, wxLabel, wxTempY, wxCondY, wxSunY, wxSunIcon, wxSetX, wxTonightLabelY, wxTonightY, wxWindY, wxW;
+    private static readonly Dictionary<string, ImageSource> weatherIcons = [];
+
+    private static ImageSource WeatherIcon(string name)
+    {
+        if (!weatherIcons.TryGetValue(name, out var image))
+        {
+            var bitmap = new System.Windows.Media.Imaging.BitmapImage();
+            bitmap.BeginInit(); bitmap.UriSource = new Uri($"pack://application:,,,/Weather/{name}.png"); bitmap.CacheOption = System.Windows.Media.Imaging.BitmapCacheOption.OnLoad; bitmap.EndInit();
+            bitmap.Freeze();
+            weatherIcons[name] = image = bitmap;
+        }
+        return image;
+    }
+
+    private string WeatherTime(DateTime? t) => t is { } v ? v.ToString(p.Hour24 ? "HH:mm" : "h:mm tt", CultureInfo.CurrentCulture).ToUpper(CultureInfo.CurrentCulture) : "--";
+
+    private double LayoutWeather(double y, CultureInfo culture)
+    {
+        weatherOn = p.ShowWeather;
+        if (!weatherOn) return y;
+        wx = WeatherState.Latest;
+        double s = mainSize;
+        wxIcon = s * .62; wxTempSize = s * .46; wxCondSize = s * .19; wxSmall = s * .16; wxLabel = s * .13; wxSunIcon = wxSmall * 1.5;
+        double gap = s * .14;
+        wxNote = "";
+        if (wx == null)
+        {
+            // No forecast yet (first download pending or failed): one quiet line instead of the panel.
+            wxNote = WeatherState.Status.Length > 0 ? WeatherState.Status : "Loading weather…";
+            wxTemp = wxCondition = wxRise = wxSet = wxTonight = wxWind = "";
+        }
+        else
+        {
+            wxTemp = Math.Round(wx.Temperature).ToString("0", CultureInfo.InvariantCulture) + "°C";
+            wxCondition = Weather.Condition(wx.Code, wx.IsDay);
+            wxRise = WeatherTime(wx.Sunrise); wxSet = WeatherTime(wx.Sunset);
+            wxTonight = Weather.Condition(wx.TonightCode, false) + (wx.TonightLow is { } low ? "  ·  Low " + Math.Round(low).ToString("0", CultureInfo.InvariantCulture) + "°C" : "");
+            wxWind = wx.TonightWind is { } wind ? $"{wx.TonightWindFrom} {Math.Round(wind):0} km/h" : "";
+        }
+
+        // Measure the panel.
+        double panelW, panelH;
+        var (tempTop, tempH) = Ink("8", wxTempSize);
+        var (condTop, condH) = Ink("8", wxCondSize);
+        var (smallTop, smallH) = Ink("8", wxSmall);
+        var (labelTop, labelH) = Ink("8", wxLabel);
+        if (wx == null)
+        {
+            panelW = StableWidth(wxNote, wxSmall); panelH = smallH;
+            wxTonightY = -smallTop; // reused as the note's baseline offset
+        }
+        else
+        {
+            double textX = wxIcon + gap;
+            double topRow = Math.Max(wxIcon, tempH + condH + s * .14);
+            wxTempY = (topRow - tempH - condH - s * .14) / 2 - tempTop;
+            wxCondY = wxTempY + tempTop + tempH + s * .14 - condTop;
+            panelW = textX + Math.Max(StableWidth(wxTemp, wxTempSize), StableWidth(wxCondition, wxCondSize));
+            double yy = topRow + s * .2;
+            if (p.WeatherSun)
+            {
+                wxSunY = yy;
+                double riseW = wxSunIcon + wxSmall * .6 + StableWidth(wxRise, wxSmall);
+                wxSetX = riseW + s * .3;
+                panelW = Math.Max(panelW, wxSetX + wxSunIcon + wxSmall * .6 + StableWidth(wxSet, wxSmall));
+                yy += wxSunIcon + s * .16;
+            }
+            if (p.WeatherTonight)
+            {
+                wxTonightLabelY = yy - labelTop;
+                yy += labelH + s * .1;
+                wxTonightY = yy - smallTop;
+                panelW = Math.Max(panelW, Math.Max(StableWidth("TONIGHT", wxLabel) + wxLabel, StableWidth(wxTonight, wxSmall)));
+                yy += smallH + s * .14;
+                if (wxWind.Length > 0)
+                {
+                    wxWindY = yy;
+                    panelW = Math.Max(panelW, wxSunIcon + wxSmall * .6 + StableWidth(wxWind, wxSmall));
+                    yy += wxSunIcon;
+                }
+            }
+            panelH = yy;
+        }
+        wxW = panelW;
+
+        double spacing = s * .32;
+        if (p.WeatherPlacement == "Right")
+        {
+            wxX = padding + bodyWidth + spacing;
+            wxY = padding + Math.Max(0, (y - padding - panelH) / 2);
+            bodyWidth += spacing + panelW;
+            return Math.Max(y, wxY + panelH);
+        }
+        double total = Math.Max(bodyWidth, panelW);
+        if (total > bodyWidth)
+        {
+            // A wider weather panel centres everything above it.
+            double shift = (total - bodyWidth) / 2;
+            clockShift += shift; calX += shift; bodyWidth = total;
+        }
+        wxX = padding + (total - panelW) / 2;
+        wxY = y + spacing * .5;
+        return wxY + panelH;
+    }
+
+    private void DrawTinted(DrawingContext dc, string icon, Brush brush, double x, double y, double size)
+    {
+        dc.PushOpacityMask(new ImageBrush(WeatherIcon(icon)));
+        dc.DrawRectangle(brush, null, new Rect(x, y, size, size));
+        dc.Pop();
+    }
+
+    private void RenderWeather(DrawingContext dc, Color text, Color accent)
+    {
+        var ink = Frozen(new SolidColorBrush(text));
+        var soft = Frozen(new SolidColorBrush(Alpha(text, .82)));
+        var accentBrush = Frozen(new SolidColorBrush(accent));
+        if (wx == null) { DrawStable(dc, wxNote, wxSmall, soft, wxX, wxY + wxTonightY); return; }
+        double s = mainSize, gap = s * .14, textX = wxX + wxIcon + gap;
+        DrawTinted(dc, Weather.Icon(wx.Code, wx.IsDay), ink, wxX, wxY, wxIcon);
+        DrawStable(dc, wxTemp, wxTempSize, ink, textX, wxY + wxTempY);
+        DrawStable(dc, wxCondition, wxCondSize, soft, textX, wxY + wxCondY);
+        var (smallTop, smallH) = Ink("8", wxSmall);
+        double TextBeside(double iconY) => iconY + (wxSunIcon - smallH) / 2 - smallTop;
+        if (p.WeatherSun)
+        {
+            double sy = wxY + wxSunY;
+            DrawTinted(dc, "sunrise", soft, wxX, sy, wxSunIcon);
+            DrawStable(dc, wxRise, wxSmall, soft, wxX + wxSunIcon + wxSmall * .6, TextBeside(sy));
+            DrawTinted(dc, "sunset", soft, wxX + wxSetX, sy, wxSunIcon);
+            DrawStable(dc, wxSet, wxSmall, soft, wxX + wxSetX + wxSunIcon + wxSmall * .6, TextBeside(sy));
+        }
+        if (p.WeatherTonight)
+        {
+            DrawStable(dc, "TONIGHT", wxLabel, accentBrush, wxX, wxY + wxTonightLabelY, extra: wxLabel * .1);
+            DrawStable(dc, wxTonight, wxSmall, ink, wxX, wxY + wxTonightY);
+            if (wxWind.Length > 0)
+            {
+                double wy = wxY + wxWindY;
+                DrawTinted(dc, "wind", soft, wxX, wy, wxSunIcon);
+                DrawStable(dc, wxWind, wxSmall, soft, wxX + wxSunIcon + wxSmall * .6, TextBeside(wy));
+            }
+        }
+    }
+
     private void RenderCalendar(DrawingContext dc, Color text, Color accent)
     {
         var ink = Solid(text); var dimmed = Solid(Alpha(text, .45)); var faint = Solid(Alpha(text, .2));
@@ -1004,6 +1155,7 @@ public sealed class ClockFace : FrameworkElement
             if (flipLayout) RenderFlip(dc, text, accent);
             dc.Pop();
             if (calendarOn) RenderCalendar(dc, text, accent);
+            if (weatherOn) RenderWeather(dc, text, accent);
         }
         ink.Effect = p.Glow ? new DropShadowEffect { Color = accent, ShadowDepth = 0, BlurRadius = GlowRadius(), Opacity = .45 + .55 * p.GlowStrength, RenderingBias = RenderingBias.Quality } : null;
 

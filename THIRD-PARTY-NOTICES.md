@@ -75,3 +75,12 @@ Anurati is not bundled. The Spaced preset uses it only if you have installed it
 yourself, and otherwise draws with Michroma.
 
 The fonts are unmodified and are not sold on their own.
+
+# Weather data (both releases)
+
+When the optional weather panel is turned on, forecasts and place search
+results come from **Open-Meteo** (https://open-meteo.com). Weather data by
+Open-Meteo.com is licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Still shows this credit in
+Settings > Weather. The weather icons are drawn for Still by
+`scripts/make-weather-icons.ps1` and are part of this project.

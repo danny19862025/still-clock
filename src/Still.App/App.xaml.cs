@@ -39,6 +39,7 @@ public partial class ClockApplication : Application
         save = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
         save.Tick += (_, _) => { save.Stop(); Store.Save(Preferences); settings?.UpdateStatus(); };
         Clock = new ClockWindow(this); MainWindow = Clock;
+        if (!e.Args.Contains("--verify")) Forecasts = new WeatherService(this);
         CreateTray();
         Apply(); Clock.Show();
         RefreshTime(); // Apply() ran before the window was visible, so start the tick now.
@@ -67,9 +68,18 @@ public partial class ClockApplication : Application
     {
         Preferences.Normalize();
         Clock.Apply(DateTime.Now);
-        RefreshTime(); SaveSoon(); Updated?.Invoke();
+        RefreshTime(); SaveSoon(); Forecasts?.Sync(); Updated?.Invoke();
     }
     public void SaveSoon() { if (save == null) return; save.Stop(); save.Start(); }
+
+    // ---- Weather: downloads only while the panel is on ----
+    internal WeatherService? Forecasts { get; private set; }
+    /// <summary>A new forecast or status arrived: redraw the clock and refresh Settings.</summary>
+    public void WeatherChanged()
+    {
+        if (exiting || Clock == null) return;
+        Clock.Apply(DateTime.Now); RefreshTime(); Updated?.Invoke();
+    }
     public void OpenSettings()
     {
         if (settings == null)
@@ -222,12 +232,15 @@ public partial class ClockApplication : Application
         string dir = Path.Combine(AppContext.BaseDirectory, "screenshots"); Directory.CreateDirectory(dir);
         // Every preset, plus Flip with always-on-top on (it shows a pin) and in 12-hour time.
         var renders = Preferences.Presets.Select(name => (name, file: name.ToLowerInvariant(), extra: ""))
-            .Append(("Flip", "flip-pinned-12h", "pinned")).Append(("Flip Light", "flip-light-calendar", "calendar"));
+            .Append(("Flip", "flip-pinned-12h", "pinned")).Append(("Flip Light", "flip-light-calendar", "calendar")).Append(("Neon", "neon-weather", "weather")).Append(("Flip Light", "flip-light-weather-right", "weather-right"));
+        // A fixed sample forecast, so the weather renders never depend on the network.
+        var sampleWeather = new WeatherReport(25.5, 2, true, new DateTime(2026, 11, 12, 5, 37, 0), new DateTime(2026, 11, 12, 19, 59, 0), 61, 21.6, 12.4, "NNE", "Sydney", new DateTime(2026, 11, 12, 9, 40, 0));
         foreach (var (preset, file, extra) in renders)
         {
             var p = new Preferences(); p.ApplyPreset(preset);
             if (extra == "pinned") { p.Topmost = true; p.Hour24 = false; }
             if (extra == "calendar") p.ShowCalendar = true;
+            if (extra.StartsWith("weather")) { p.ShowWeather = true; p.WeatherPlacement = extra == "weather-right" ? "Right" : "Below"; WeatherState.Set(sampleWeather, "Sample forecast"); }
             var face = new ClockFace(); face.Update(p, new DateTime(2026, 11, 12, 9, 41, 28));
             var background = new Border { Background = new LinearGradientBrush(Color.FromRgb(8, 14, 30), Color.FromRgb(40, 18, 60), 35), Padding = new Thickness(48), Child = face };
             background.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity)); background.Arrange(new Rect(background.DesiredSize)); background.UpdateLayout();
@@ -235,6 +248,9 @@ public partial class ClockApplication : Application
         }
         OpenSettings(); settings!.UpdateLayout();
         SaveVisual(settings.Content as FrameworkElement ?? settings, Path.Combine(dir, "settings.png"));
+        settings.Go("Weather"); settings.UpdateLayout();
+        SaveVisual(settings.Content as FrameworkElement ?? settings, Path.Combine(dir, "settings-weather.png"));
+        settings.Go("Theme");
         OpenAbout(); about!.UpdateLayout();
         SaveVisual(about.Content as FrameworkElement ?? about, Path.Combine(dir, "about.png"));
         if (Environment.GetCommandLineArgs().Contains("--verify")) { ExitApp(); return; }

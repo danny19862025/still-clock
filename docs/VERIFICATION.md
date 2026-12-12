@@ -1,3 +1,10 @@
+## Version 2.8.0 validation
+
+- Windows 11: Release builds of the Windows and Linux apps succeeded. All 49 core regression tests passed, including weather parsing, tonight's window, conditions and icons, place search parsing, and keeping the location out of shared themes.
+- Live check on this PC: with weather turned on temporarily (settings restored afterwards), the new build downloaded the real Sydney forecast and showed it on the clock. A separate live run of the place search and forecast returned Melbourne correctly.
+- `--verify` renders of Neon and Flip Light with a fixed sample forecast, and of the Weather settings tab, were inspected.
+- Not exercised: the Linux weather panel at runtime (no Linux session here). The Linux CI job builds and tests it.
+
 ## Version 2.7.1 validation
 
 - Windows 11: Release builds of the Windows and Linux apps succeeded, and all 44 core regression tests passed.

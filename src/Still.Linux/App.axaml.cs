@@ -53,6 +53,7 @@ public partial class ClockApplication : Application
         save = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(450) };
         save.Tick += (_, _) => { save.Stop(); Store.Save(Preferences); settings?.UpdateStatus(); };
         Clock = new ClockWindow(this);
+        if (!Program.Verify) Forecasts = new WeatherService(this);
         CreateTray();
         Apply(); Clock.ShowClock();
         RefreshTime(); // Apply() ran before the window was visible, so start the tick now.
@@ -90,9 +91,18 @@ public partial class ClockApplication : Application
     {
         Preferences.Normalize();
         Clock.Apply(DateTime.Now);
-        RefreshTime(); SaveSoon(); UpdateTrayMenu(); Updated?.Invoke();
+        RefreshTime(); SaveSoon(); UpdateTrayMenu(); Forecasts?.Sync(); Updated?.Invoke();
     }
     public void SaveSoon() { if (save == null) return; save.Stop(); save.Start(); }
+
+    // ---- Weather: downloads only while the panel is on ----
+    internal WeatherService? Forecasts { get; private set; }
+    /// <summary>A new forecast or status arrived: redraw the clock and refresh Settings.</summary>
+    public void WeatherChanged()
+    {
+        if (exiting || Clock == null) return;
+        Clock.Apply(DateTime.Now); RefreshTime(); Updated?.Invoke();
+    }
 
     public void OpenSettings()
     {

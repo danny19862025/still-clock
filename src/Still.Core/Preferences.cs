@@ -91,6 +91,16 @@ public sealed class Preferences
     public bool DimWeekends { get; set; } = true;
     public bool OtherMonthDays { get; set; } = true;
 
+    // Optional weather panel. Off by default: when on, Still downloads a forecast from Open-Meteo every 15 minutes.
+    // The location stays on this computer and is never part of a shared theme.
+    public bool ShowWeather { get; set; }
+    public string WeatherPlacement { get; set; } = "Below";
+    public string WeatherPlace { get; set; } = "Sydney, New South Wales, Australia";
+    public double WeatherLatitude { get; set; } = -33.8688;
+    public double WeatherLongitude { get; set; } = 151.2093;
+    public bool WeatherTonight { get; set; } = true;
+    public bool WeatherSun { get; set; } = true;
+
     /// <summary>Fresh-install appearance.</summary>
     public static Preferences CreateDefault()
     {
@@ -222,6 +232,12 @@ public sealed class Preferences
         if (TemplateFormatter.Validate(Template) != null) Template = "{time}\n{weekday} · {date}";
         if (Position is { } p && (!double.IsFinite(p.OffsetX) || !double.IsFinite(p.OffsetY))) Position = null;
         if (!UiThemes.Contains(UiTheme)) UiTheme = "Dark";
+        if (!CalendarPlacements.Contains(WeatherPlacement)) WeatherPlacement = "Below";
+        if (!double.IsFinite(WeatherLatitude) || !double.IsFinite(WeatherLongitude) || Math.Abs(WeatherLatitude) > 90 || Math.Abs(WeatherLongitude) > 180)
+        { WeatherLatitude = -33.8688; WeatherLongitude = 151.2093; WeatherPlace = "Sydney, New South Wales, Australia"; }
+        WeatherPlace = (WeatherPlace ?? "").Replace("\r", "").Replace("\n", " ").Trim();
+        if (WeatherPlace.Length == 0) WeatherPlace = "Your location";
+        if (WeatherPlace.Length > 80) WeatherPlace = WeatherPlace[..80];
         if (!Locked) ClickThrough = false;
     }
 
@@ -232,6 +248,9 @@ public sealed class Preferences
     {
         var copy = (Preferences)MemberwiseClone();
         copy.Position = null; copy.Locked = copy.ClickThrough = copy.Topmost = copy.LaunchAtLogin = false;
+        // Never share where the user lives: the weather location is replaced with the default.
+        var fresh = new Preferences();
+        copy.WeatherPlace = fresh.WeatherPlace; copy.WeatherLatitude = fresh.WeatherLatitude; copy.WeatherLongitude = fresh.WeatherLongitude;
         return ThemePrefix + JsonSerializer.Serialize(copy);
     }
 
@@ -248,6 +267,8 @@ public sealed class Preferences
         // Desktop behaviour and placement always stay with this computer.
         theme.Position = Position; theme.Locked = Locked; theme.ClickThrough = ClickThrough;
         theme.Topmost = Topmost; theme.LaunchAtLogin = LaunchAtLogin; theme.UiTheme = UiTheme;
+        // Weather on/off and its location are this computer's choice too.
+        theme.ShowWeather = ShowWeather; theme.WeatherPlace = WeatherPlace; theme.WeatherLatitude = WeatherLatitude; theme.WeatherLongitude = WeatherLongitude;
         theme.Normalize();
         foreach (var property in typeof(Preferences).GetProperties())
             if (property.CanWrite) property.SetValue(this, property.GetValue(theme));

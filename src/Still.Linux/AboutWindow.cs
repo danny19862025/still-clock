@@ -47,7 +47,7 @@ public sealed class AboutWindow : Window
         overview.Children.Add(new TextBlock
         {
             Text = "A futuristic, deeply customizable desktop clock. Pick from presets, poster and script layouts, glow, frames and a calendar, then make it yours.\n\n" +
-                   "No account, telemetry or background network use. Still only contacts GitHub when you press Check for updates.",
+                   "No account or telemetry. Still goes online only when you press Check for updates (GitHub) or turn on Weather (Open-Meteo, every 15 minutes).",
             TextWrapping = TextWrapping.Wrap, Foreground = Ui.Ink, FontSize = 13.5, LineHeight = 21, Margin = new Thickness(0, 0, 24, 0)
         });
         var links = new StackPanel { Spacing = 10, MinWidth = 250 };

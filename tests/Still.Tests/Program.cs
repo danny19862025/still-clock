@@ -9,6 +9,7 @@ void Test(string name, Action body)
 }
 void Equal<T>(T expected, T actual) { if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"Expected {expected}; got {actual}."); }
 void True(bool value) { if (!value) throw new Exception("Expected true."); }
+void False(bool value) { if (value) throw new Exception("Expected false."); }
 var en = CultureInfo.GetCultureInfo("en-AU");
 var p = new Preferences();
 var midnight = new DateTime(2026, 11, 12, 0, 4, 9);
@@ -343,5 +344,65 @@ Test("flip presets: dark and light panels on the Flip layout", () =>
     }
     True(dark.SurfaceColor != light.SurfaceColor && dark.TextColor != light.TextColor);
     var keep = new Preferences { Topmost = true, Locked = true }; keep.ApplyPreset("Flip"); True(keep.Topmost && keep.Locked);
+});
+
+// A two-day Open-Meteo forecast: hours 0-47 from 00:00 today.
+string Forecast(string time, int code = 3, int isDay = 1)
+{
+    var temps = Enumerable.Range(0, 48).Select(h => (20 + Math.Abs(14 - h % 24) * -0.5 + (h == 27 ? -4 : 0)).ToString(CultureInfo.InvariantCulture));
+    var codes = Enumerable.Range(0, 48).Select(h => h is >= 22 and <= 24 ? "61" : h >= 18 && h <= 30 ? "1" : "3");
+    var speeds = Enumerable.Range(0, 48).Select(_ => "10");
+    var dirs = Enumerable.Range(0, 48).Select(_ => "135");
+    return "{\"current\":{\"time\":\"" + time + "\",\"temperature_2m\":25.5,\"weather_code\":" + code + ",\"is_day\":" + isDay + "}," +
+        "\"hourly\":{\"temperature_2m\":[" + string.Join(",", temps) + "],\"weather_code\":[" + string.Join(",", codes) + "]," +
+        "\"wind_speed_10m\":[" + string.Join(",", speeds) + "],\"wind_direction_10m\":[" + string.Join(",", dirs) + "]}," +
+        "\"daily\":{\"sunrise\":[\"2026-12-12T05:37\",\"2026-12-13T05:37\"],\"sunset\":[\"2026-12-12T19:59\",\"2026-12-13T20:00\"]}}";
+}
+Test("weather: current conditions, sun times and tonight's summary", () =>
+{
+    var r = Weather.Parse(Forecast("2026-12-12T15:00"), "Sydney", new DateTime(2026, 12, 12, 15, 2, 0));
+    Equal(25.5, r.Temperature); Equal(3, r.Code); True(r.IsDay);
+    Equal(new DateTime(2026, 12, 12, 5, 37, 0), r.Sunrise); Equal(new DateTime(2026, 12, 12, 19, 59, 0), r.Sunset);
+    // Tonight (18:00 to 06:00): mostly code 1, but three hours of rain (22:00 to 00:00) take priority.
+    Equal(61, r.TonightCode);
+    Equal(10d, Math.Round(r.TonightWind!.Value, 3)); Equal("SE", r.TonightWindFrom);
+    True(r.TonightLow < 16); // the dip at 03:00 tomorrow (hour 27) is the overnight low
+});
+Test("weather: late evening uses the rest of the night", () =>
+{
+    var r = Weather.Parse(Forecast("2026-12-12T23:00", 61, 0), "Sydney", DateTime.Now);
+    Equal(61, r.TonightCode); False(r.IsDay);
+    var early = Weather.Parse(Forecast("2026-12-13T02:00", 3, 0).Replace("\"time\":\"2026-12-13T02:00\"", "\"time\":\"2026-12-13T02:00\""), "Sydney", DateTime.Now);
+    Equal(3, early.TonightCode); // hours 2-6 today are all code 3 in this sample
+});
+Test("weather: conditions, icons and compass", () =>
+{
+    Equal("Sunny", Weather.Condition(0, true)); Equal("Clear", Weather.Condition(0, false));
+    Equal("Partly Cloudy", Weather.Condition(2, true)); Equal("Thunderstorm with Hail", Weather.Condition(99, true)); Equal("Unknown", Weather.Condition(42, true));
+    Equal("clear-day", Weather.Icon(1, true)); Equal("partly-night", Weather.Icon(2, false)); Equal("fog", Weather.Icon(48, true));
+    Equal("drizzle", Weather.Icon(55, true)); Equal("rain", Weather.Icon(81, true)); Equal("snow", Weather.Icon(85, true)); Equal("storm", Weather.Icon(95, false));
+    Equal("N", Weather.CompassPoint(0)); Equal("N", Weather.CompassPoint(355)); Equal("SE", Weather.CompassPoint(135)); Equal("WSW", Weather.CompassPoint(250));
+});
+Test("weather: bad data is rejected; place search results and URLs", () =>
+{
+    bool threw = false;
+    try { Weather.Parse("{\"error\":true,\"reason\":\"Latitude must be in range\"}", "x", DateTime.Now); } catch (FormatException e) { threw = e.Message.Contains("Latitude"); }
+    True(threw);
+    var places = Weather.ParsePlaces("{\"results\":[{\"name\":\"Sydney\",\"latitude\":-33.86785,\"longitude\":151.20732,\"country\":\"Australia\",\"admin1\":\"New South Wales\"},{\"name\":\"Sydney\",\"latitude\":46.1351,\"longitude\":-60.1831,\"country\":\"Canada\",\"admin1\":\"Nova Scotia\"}]}");
+    Equal(2, places.Count); Equal("Sydney, New South Wales, Australia", places[0].Label);
+    Equal(0, Weather.ParsePlaces("{\"generationtime_ms\":0.1}").Count);
+    True(Weather.ForecastUrl(-33.8688, 151.2093).Contains("latitude=-33.8688&longitude=151.2093"));
+    True(Weather.SearchUrl(" São Paulo ").EndsWith("name=S%C3%A3o%20Paulo"));
+});
+Test("weather: off by default, location kept local and out of shared themes", () =>
+{
+    var prefs = new Preferences(); False(prefs.ShowWeather);
+    var mine = new Preferences { ShowWeather = true, WeatherPlace = "Hobart, Tasmania, Australia", WeatherLatitude = -42.88, WeatherLongitude = 147.33 };
+    string theme = mine.ExportTheme(); False(theme.Contains("Hobart")); False(theme.Contains("-42.88"));
+    var other = new Preferences { ShowWeather = false, WeatherPlace = "Perth", WeatherLatitude = -31.95, WeatherLongitude = 115.86 };
+    Equal<string?>(null, other.ImportTheme(theme));
+    False(other.ShowWeather); Equal("Perth", other.WeatherPlace); Equal(-31.95, other.WeatherLatitude);
+    var bad = new Preferences { WeatherLatitude = 200, WeatherPlace = "", WeatherPlacement = "Above" }; bad.Normalize();
+    Equal(-33.8688, bad.WeatherLatitude); Equal("Below", bad.WeatherPlacement); True(bad.WeatherPlace.Length > 0);
 });
 Console.WriteLine($"{count} tests passed.");

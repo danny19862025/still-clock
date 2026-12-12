@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Still · A futuristic desktop clock for Windows 11 and Linux</title>
-  <meta name="description" content="Still is a futuristic, deeply customizable desktop clock widget for Windows 11 and Linux. Sixteen presets, no telemetry, no admin rights, free and open source.">
+  <meta name="description" content="Still is a futuristic, deeply customizable desktop clock widget for Windows 11 and Linux. Sixteen presets, optional calendar and live weather, no telemetry, no admin rights, free and open source.">
   <meta name="theme-color" content="#070b14">
   <meta property="og:title" content="Still · A futuristic desktop clock">
-  <meta property="og:description" content="A deeply customizable desktop clock for Windows 11 and Linux. Sixteen presets. No telemetry. Free and MIT licensed.">
+  <meta property="og:description" content="A deeply customizable desktop clock for Windows 11 and Linux. Sixteen presets, optional calendar and weather. No telemetry. Free and MIT licensed.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
   <meta property="og:url" content="https://danny19862025.github.io/still-clock/">
@@ -41,6 +41,7 @@
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#presets">Presets</a>
+      <a href="#weather">Weather</a>
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener">GitHub</a>
@@ -56,9 +57,9 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow mono"><span class="pulse"></span> <span id="versionTag">Still 2.7.0</span> · Free &amp; open source</p>
+        <p class="eyebrow mono"><span class="pulse"></span> <span id="versionTag">Still 2.8.1</span> · Free &amp; open source</p>
         <h1>Time, <em>beautifully</em> still.</h1>
-        <p class="lead">A futuristic, deeply customizable desktop clock for <strong>Windows&nbsp;11</strong> and <strong>Linux</strong>. A real borderless widget with sixteen presets, eight layouts and a live settings studio. No accounts, no telemetry, no admin rights.</p>
+        <p class="lead">A futuristic, deeply customizable desktop clock for <strong>Windows&nbsp;11</strong> and <strong>Linux</strong>. A real borderless widget with sixteen presets, eight layouts, optional calendar &amp; weather, and a live settings studio. No accounts, no telemetry, no admin rights.</p>
 
         <div class="cta">
           <a class="btn btn-primary" id="primaryDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe">
@@ -76,7 +77,7 @@
         </p>
       </div>
 
-      <div class="preview" aria-label="Live preview of Still clock styles">
+      <div class="preview has-weather" aria-label="Live preview of Still clock styles">
         <div class="preview-head mono">
           <span class="accent">LIVE PREVIEW</span>
           <div class="seg" role="tablist" aria-label="Preview style">
@@ -125,10 +126,27 @@
               <div class="term-line" data-term-date>monday 01 january 2026</div>
             </div>
           </div>
+
+          <!-- Optional Weather bar inside stage -->
+          <div class="stage-weather" id="stageWeather" aria-label="Sample weather panel">
+            <div class="sw-left">
+              <span class="sw-place mono">SYDNEY</span>
+              <div class="sw-now">
+                <svg class="sw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 7a4 4 0 0 0-7.4-1M7 19h10a4 4 0 0 0 .5-7.96A5 5 0 0 0 8 10a3.5 3.5 0 0 0-1 6.85" /></svg>
+                <span class="sw-temp">23°C</span>
+                <span class="sw-cond">Partly Cloudy</span>
+              </div>
+            </div>
+            <div class="sw-right mono">
+              <span>☀ 05:37 · 19:59</span>
+              <span>TONIGHT · LOW 22°C · NNE 12 km/h</span>
+            </div>
+          </div>
         </div>
 
         <div class="preview-foot mono">
-          <span id="faceName">NEON</span> / 1.00× / <span id="faceSurface">TRANSPARENT</span> / <span id="faceFx">FX GLOW</span>
+          <span><span id="faceName">NEON</span> / 1.00× / <span id="faceSurface">TRANSPARENT</span> / <span id="faceFx">FX GLOW</span><span id="faceWeather"> / WEATHER</span></span>
+          <button class="weather-toggle mono" id="weatherToggle" type="button" aria-pressed="true">+ WEATHER</button>
         </div>
       </div>
     </section>
@@ -136,7 +154,7 @@
     <!-- STRIP -->
     <section class="strip mono" aria-label="Highlights">
       <div class="strip-track" id="stripTrack">
-        <span>16 PRESETS</span><span>8 LAYOUTS</span><span>WINDOWS 11 + LINUX</span><span>NO TELEMETRY</span><span>NO ADMIN / ROOT</span><span>MIT LICENCE</span><span>.NET 10 LTS</span><span>THEME SHARING</span>
+        <span>16 PRESETS</span><span>8 LAYOUTS</span><span>OPTIONAL WEATHER</span><span>CALENDAR WIDGET</span><span>WINDOWS 11 + LINUX</span><span>NO TELEMETRY</span><span>NO ADMIN / ROOT</span><span>MIT LICENCE</span><span>.NET 10 LTS</span><span>THEME SHARING</span>
       </div>
     </section>
 
@@ -144,7 +162,7 @@
     <section class="stats" aria-label="Still by the numbers">
       <div class="stat"><span class="stat-n mono" data-count="16">0</span><span class="stat-l">Presets</span></div>
       <div class="stat"><span class="stat-n mono" data-count="8">0</span><span class="stat-l">Layouts</span></div>
-      <div class="stat"><span class="stat-n mono" data-count="8">0</span><span class="stat-l">Palettes</span></div>
+      <div class="stat"><span class="stat-n mono" data-count="6">0</span><span class="stat-l">Studio Pages</span></div>
       <div class="stat"><span class="stat-n mono" data-count="0">0</span><span class="stat-l">Trackers</span></div>
     </section>
 
@@ -159,12 +177,56 @@
       <p class="fine">The backdrop behind each clock is illustrative.</p>
     </section>
 
+    <!-- WEATHER -->
+    <section class="section" id="weather">
+      <div class="section-head">
+        <p class="kicker mono">// 02 WEATHER</p>
+        <h2>Weather, right beside the time.</h2>
+        <p class="sub">Turn on <strong>Settings &gt; Weather</strong> to add local conditions, sunrise and sunset, and tonight's forecast to any preset. Off by default — powered by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> with no account required.</p>
+      </div>
+
+      <div class="weather-grid">
+        <figure class="card weather-card reveal reveal-scale" style="--d:0ms" tabindex="0" data-img="images/weather-neon.png" data-name="Neon with Weather">
+          <div class="weather-img"><img src="images/weather-neon.png" alt="Neon clock preset with the weather panel below showing Sydney 26°C Partly Cloudy, sunrise, sunset, and tonight's low and wind" loading="lazy" width="555" height="687"></div>
+          <figcaption class="card-body">
+            <div class="card-name">NEON + WEATHER BELOW</div>
+            <div class="card-desc">Location name in your accent colour, day/night line icons, temperature, sunrise &amp; sunset, and tonight's low and wind.</div>
+          </figcaption>
+          <span class="shine"></span>
+        </figure>
+
+        <figure class="card weather-card reveal reveal-scale" style="--d:110ms" tabindex="0" data-img="images/weather-flip-light.png" data-name="Flip Light with Weather on the right">
+          <div class="weather-img"><img src="images/weather-flip-light.png" alt="Flip Light split-flap clock preset with the weather panel placed to the right" loading="lazy" width="1011" height="497"></div>
+          <figcaption class="card-body">
+            <div class="card-name">FLIP LIGHT + WEATHER RIGHT</div>
+            <div class="card-desc">Place the weather panel below or to the right of your clock and calendar — matching your font, colours and glow automatically.</div>
+          </figcaption>
+          <span class="shine"></span>
+        </figure>
+      </div>
+
+      <div class="weather-pills">
+        <div class="weather-pill reveal" style="--d:0ms">
+          <h3>Any city or town</h3>
+          <p>Starts on Sydney. Search any location under <strong>Change location</strong>, press Enter, and pick the right match.</p>
+        </div>
+        <div class="weather-pill reveal" style="--d:80ms">
+          <h3>Toggle every part</h3>
+          <p>Independently show or hide the location name (such as <code>SYDNEY</code>), sunrise &amp; sunset, and tonight's 6 pm–6 am summary.</p>
+        </div>
+        <div class="weather-pill reveal" style="--d:160ms">
+          <h3>Private &amp; optional</h3>
+          <p>Off by default. Refreshes from Open-Meteo every 15 minutes sending only coordinates — never included in a copied theme.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- FEATURES -->
     <section class="section" id="features">
       <div class="section-head">
-        <p class="kicker mono">// 02 FEATURES</p>
+        <p class="kicker mono">// 03 FEATURES</p>
         <h2>A settings studio, not a config file.</h2>
-        <p class="sub">Five pages, a live preview and instant saving. Basic customization never needs markup.</p>
+        <p class="sub">Six pages, a live preview and instant saving. Basic customization never needs markup.</p>
       </div>
 
       <div class="features">
@@ -190,31 +252,47 @@
         </article>
         <article class="feature">
           <span class="num mono">05</span>
+          <h3>Weather</h3>
+          <p>An optional Open-Meteo weather panel with city search, location name, day/night line icons, sunrise &amp; sunset, tonight's low &amp; wind, and Below or Right placement.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">06</span>
           <h3>Advanced</h3>
           <p>Lock, click-through, always-on-top, launch at sign-in, per-display placement and a safe custom text template with placeholders like <code>{time}</code>.</p>
         </article>
-        <article class="feature">
+        <article class="feature feature-wide">
           <span class="num mono">↔</span>
-          <h3>Theme sharing</h3>
-          <p><em>Copy theme</em> puts a single <code>still-theme:</code> line on your clipboard. Paste it on another PC, on Windows or Linux, to carry the look across.</p>
+          <div>
+            <h3>Theme sharing</h3>
+            <p><em>Copy theme</em> puts a single <code>still-theme:</code> line on your clipboard. Paste it on another PC, on Windows or Linux, to carry the look across — your window position and weather location stay private on your PC.</p>
+          </div>
         </article>
       </div>
 
-      <figure class="shot">
-        <img src="images/settings.png" alt="The Still settings window with live preview and preset gallery" loading="lazy" width="1660" height="1270">
-        <figcaption class="mono">STILL SETTINGS · 01 THEME</figcaption>
+      <figure class="shot" id="settingsShot" data-img="images/settings.png" data-name="Still Settings — Poster, Calendar & Weather">
+        <div class="shot-head mono">
+          <span class="accent" id="shotTitle">STILL SETTINGS · 01 THEME — POSTER, CALENDAR &amp; WEATHER</span>
+          <div class="seg" id="shotSeg" role="tablist" aria-label="Settings screenshot view">
+            <button role="tab" data-shot="theme" aria-selected="true">01 Theme</button>
+            <button role="tab" data-shot="weather" aria-selected="false">05 Weather</button>
+          </div>
+        </div>
+        <button class="shot-btn" id="shotZoom" type="button" aria-label="Open full-size Settings screenshot">
+          <img id="settingsShotImg" src="images/settings.png" alt="Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview alongside all six settings tabs" width="1024" height="787">
+        </button>
+        <figcaption class="mono">CLICK SCREENSHOT TO ZOOM · SIX SETTINGS PAGES (CTRL+1–6)</figcaption>
       </figure>
     </section>
 
     <!-- PRIVACY -->
     <section class="section" id="privacy">
       <div class="section-head">
-        <p class="kicker mono">// 03 PRINCIPLES</p>
+        <p class="kicker mono">// 04 PRINCIPLES</p>
         <h2>Quiet by design.</h2>
       </div>
       <div class="principles">
         <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS. WPF on Windows, Avalonia on Linux, one shared core. No browser engine running on your desktop.</p></div>
-        <div class="principle"><h3>Nothing phones home</h3><p>No server, account, telemetry or background network use. Still only contacts GitHub when you press <strong>Check for updates</strong>.</p></div>
+        <div class="principle"><h3>Online only when you ask</h3><p>No server, account or telemetry. Still only contacts GitHub when you press <strong>Check for updates</strong>, or Open-Meteo every 15 minutes if you turn on optional <strong>Weather</strong> (coordinates only).</p></div>
         <div class="principle"><h3>No elevated privileges</h3><p>Installs for your user only. No administrator or root rights, ever. Preferences stay in a single local JSON file.</p></div>
         <div class="principle"><h3>Accurate and light</h3><p>Reads the system clock on every refresh instead of counting. Ticks per minute unless seconds are visible, and not at all when hidden.</p></div>
         <div class="principle"><h3>Verified updates</h3><p>On Windows, updates are checked against the release's published SHA-256 checksums before Setup runs.</p></div>
@@ -225,7 +303,7 @@
     <!-- INSTALL -->
     <section class="section" id="install">
       <div class="section-head">
-        <p class="kicker mono">// 04 INSTALL</p>
+        <p class="kicker mono">// 05 INSTALL</p>
         <h2>Running in under a minute.</h2>
       </div>
 

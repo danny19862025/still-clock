@@ -144,6 +144,54 @@
     }, 5500);
   }
 
+  /* ---------- Hero weather preview toggle ---------- */
+  const previewEl = $(".preview");
+  const weatherToggle = $("#weatherToggle");
+  const faceWeather = $("#faceWeather");
+  if (weatherToggle && previewEl) {
+    weatherToggle.addEventListener("click", () => {
+      const on = previewEl.classList.toggle("has-weather");
+      weatherToggle.setAttribute("aria-pressed", String(on));
+      if (faceWeather) faceWeather.textContent = on ? " / WEATHER" : "";
+    });
+  }
+
+  /* ---------- Settings screenshot switcher ---------- */
+  const shotMeta = {
+    theme: {
+      src: "images/settings.png",
+      width: 1024,
+      height: 787,
+      title: "STILL SETTINGS · 01 THEME — POSTER, CALENDAR & WEATHER",
+      name: "Still Settings — Poster, Calendar & Weather",
+      alt: "Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview alongside all six settings tabs",
+    },
+    weather: {
+      src: "images/settings-weather.png",
+      width: 1680,
+      height: 1290,
+      title: "STILL SETTINGS · 05 WEATHER — LOCATION SEARCH & OPTIONS",
+      name: "Still Settings — 05 Weather",
+      alt: "Still settings window on the 05 Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options",
+    },
+  };
+  const shotSegEl = $("#shotSeg");
+  if (shotSegEl) {
+    initSeg(shotSegEl, btn => {
+      const m = shotMeta[btn.dataset.shot];
+      const img = $("#settingsShotImg");
+      const fig = $("#settingsShot");
+      if (!m || !img || !fig) return;
+      img.src = m.src;
+      img.width = m.width;
+      img.height = m.height;
+      img.alt = m.alt;
+      $("#shotTitle").textContent = m.title;
+      fig.dataset.img = m.src;
+      fig.dataset.name = m.name;
+    });
+  }
+
   initSeg($(".install .seg"), btn => {
     $$(".os-panel").forEach(p => p.classList.toggle("active", p.dataset.os === btn.dataset.os));
   });
@@ -173,13 +221,23 @@
     </figure>`).join("");
 
   const lb = $("#lightbox");
-  const openLb = card => {
-    $("#lbImg").src = card.dataset.img; $("#lbImg").alt = card.dataset.name + " preset";
-    $("#lbCap").textContent = card.dataset.name.toUpperCase();
+  const openLb = (src, name) => {
+    $("#lbImg").src = src; $("#lbImg").alt = name;
+    $("#lbCap").textContent = name.toUpperCase();
     lb.showModal();
   };
-  gallery.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openLb(c); });
-  gallery.addEventListener("keydown", e => { const c = e.target.closest(".card"); if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(c); } });
+  document.addEventListener("click", e => {
+    const c = e.target.closest("#gallery .card, .weather-card");
+    if (c) { openLb(c.dataset.img, c.dataset.name); return; }
+    if (e.target.closest("#shotZoom")) {
+      const fig = $("#settingsShot");
+      if (fig) openLb(fig.dataset.img, fig.dataset.name);
+    }
+  });
+  document.addEventListener("keydown", e => {
+    const c = e.target.closest("#gallery .card, .weather-card");
+    if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openLb(c.dataset.img, c.dataset.name); }
+  });
   $("#lbClose").addEventListener("click", () => lb.close());
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
 
@@ -200,17 +258,34 @@
   tag(".fine");
   tag(".footer");
 
+  const revealEl = el => {
+    if (el.classList.contains("in")) return;
+    el.classList.add("in");
+    io.unobserve(el);
+    const delay = parseInt(el.style.getPropertyValue("--d")) || 0;
+    setTimeout(() => el.classList.add("settled"), 1500 + delay);
+    if (el.classList.contains("stat")) countUp($(".stat-n", el));
+  };
+
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      io.unobserve(en.target);
-      const delay = parseInt(en.target.style.getPropertyValue("--d")) || 0;
-      setTimeout(() => en.target.classList.add("settled"), 1500 + delay);
-      if (en.target.classList.contains("stat")) countUp($(".stat-n", en.target));
+      if (en.isIntersecting) revealEl(en.target);
     });
-  }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
-  $$(".reveal").forEach(el => io.observe(el));
+  }, { threshold: 0.01, rootMargin: "0px 0px 80px 0px" });
+  const reveals = $$(".reveal");
+  reveals.forEach(el => io.observe(el));
+
+  const revealVisible = () => {
+    const vh = innerHeight;
+    reveals.forEach(el => {
+      if (el.classList.contains("in")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 80) revealEl(el);
+    });
+  };
+  addEventListener("scroll", revealVisible, { passive: true });
+  addEventListener("resize", revealVisible, { passive: true });
+  requestAnimationFrame(revealVisible);
 
   function countUp(el) {
     const target = +el.dataset.count;

@@ -19,6 +19,8 @@ press **Check for updates** (GitHub) or turn on **Weather** (Open-Meteo, every
 Made by Danny Rudd. If Still brightens your desktop, you can
 [buy me a coffee](https://buymeacoffee.com/danny1986) ☕
 
+![Still settings window showing Poster layout, Week calendar, Weather panel, and all six tabs](docs/images/settings.png)
+
 | Flip | Flip Light |
 | --- | --- |
 | ![Flip preset](docs/images/preset-flip.png) | ![Flip Light preset](docs/images/preset-flip-light.png) |
@@ -37,9 +39,7 @@ Made by Danny Rudd. If Still brightens your desktop, you can
 | **Holo** | **Terminal** |
 | ![Holo preset](docs/images/preset-holo.png) | ![Terminal preset](docs/images/preset-terminal.png) |
 
-![Still settings window](docs/images/settings.png)
-
-*Actual WPF renders exported with `Still.exe --capture`. The backdrop behind each clock is illustrative.*
+*Actual Windows renders (`Still.exe --capture` and live Settings capture). The backdrop behind each clock is illustrative.*
 
 ## Install on Windows 11
 

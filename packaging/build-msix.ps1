@@ -16,17 +16,20 @@
   Package/Identity/Name from Partner Center. The default is for local testing only.
 .PARAMETER Publisher
   Package/Identity/Publisher from Partner Center (starts with CN=). The default is for local testing only.
+.PARAMETER DisplayName
+  The app name shown in Start and the Store. Must exactly match a name reserved in Partner Center.
 .PARAMETER PublisherDisplayName
   Publisher display name from Partner Center. The default is for local testing only.
 
 .EXAMPLE
   ./packaging/build-msix.ps1
-  ./packaging/build-msix.ps1 -IdentityName 12345YourName.Still -Publisher "CN=ABCD1234-..." -PublisherDisplayName "Your Name"
+  ./packaging/build-msix.ps1 -IdentityName 12345YourName.Still -Publisher "CN=ABCD1234-..." -PublisherDisplayName "Your Name" -DisplayName "Your reserved name"
 #>
 param(
     [string]$IdentityName = 'StillClock.LocalTest',
     [string]$Publisher = 'CN=Still Local Test',
     [string]$PublisherDisplayName = 'Still (local test build)',
+    [string]$DisplayName = 'Still',
     [switch]$SkipTests
 )
 $ErrorActionPreference = 'Stop'
@@ -68,6 +71,7 @@ try {
     $manifest = (Get-Content packaging/AppxManifest.xml -Raw).
         Replace('__IDENTITY_NAME__', [Security.SecurityElement]::Escape($IdentityName)).
         Replace('__PUBLISHER__', [Security.SecurityElement]::Escape($Publisher)).
+        Replace('__DISPLAY_NAME__', [Security.SecurityElement]::Escape($DisplayName)).
         Replace('__PUBLISHER_DISPLAY_NAME__', [Security.SecurityElement]::Escape($PublisherDisplayName)).
         Replace('__VERSION__', $packageVersion)
     if ($manifest -match '__[A-Z_]+__') { throw "Unfilled placeholder in the manifest: $($Matches[0])" }

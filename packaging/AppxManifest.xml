@@ -6,6 +6,7 @@
   From Partner Center (your app > Product management > Product identity):
     __IDENTITY_NAME__            Package/Identity/Name            e.g. 12345YourName.Still
     __PUBLISHER__                Package/Identity/Publisher       e.g. CN=ABCD1234-5678-...
+    __DISPLAY_NAME__             app name; must be a name reserved in Partner Center
     __PUBLISHER_DISPLAY_NAME__   Package/Properties/PublisherDisplayName
   From src/Still.App/Still.App.csproj:
     __VERSION__                  four parts ending in .0, e.g. 2.8.1.0 (the Store requires the last part to be 0)
@@ -21,7 +22,7 @@
   <Identity Name="__IDENTITY_NAME__" Publisher="__PUBLISHER__" Version="__VERSION__" ProcessorArchitecture="x64" />
 
   <Properties>
-    <DisplayName>Still</DisplayName>
+    <DisplayName>__DISPLAY_NAME__</DisplayName>
     <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
     <Description>A futuristic, deeply customizable desktop clock.</Description>
@@ -39,7 +40,7 @@
   <Applications>
     <Application Id="Still" Executable="Still.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
-        DisplayName="Still"
+        DisplayName="__DISPLAY_NAME__"
         Description="A futuristic, deeply customizable desktop clock"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
@@ -50,7 +51,7 @@
         <!-- "Launch Still when I sign in". TaskId must match SignInLaunch.TaskId in src/Still.App/SignInLaunch.cs.
              Off until the user turns it on in Still's Settings; they can also manage it in Settings > Apps > Startup. -->
         <uap5:Extension Category="windows.startupTask" Executable="Still.exe" EntryPoint="Windows.FullTrustApplication">
-          <uap5:StartupTask TaskId="StillStartup" Enabled="false" DisplayName="Still" />
+          <uap5:StartupTask TaskId="StillStartup" Enabled="false" DisplayName="__DISPLAY_NAME__" />
         </uap5:Extension>
       </Extensions>
     </Application>

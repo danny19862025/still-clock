@@ -31,7 +31,8 @@ Product management > **Product identity** shows three values. Build with them:
 .\packaging\build-msix.ps1 `
   -IdentityName "<Package/Identity/Name>" `
   -Publisher "<Package/Identity/Publisher>" `
-  -PublisherDisplayName "<Package/Properties/PublisherDisplayName>"
+  -PublisherDisplayName "<Package/Properties/PublisherDisplayName>" `
+  -DisplayName "<the name you reserved, exactly>"
 ```
 
 The script runs the tests, publishes Still, and writes

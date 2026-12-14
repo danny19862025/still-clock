@@ -43,7 +43,7 @@ Made by Danny Rudd. If Still brightens your desktop, you can
 
 ## Install on Windows 11
 
-**[Download the Still installer](https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe)** · [Portable ZIP](https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip) · [All releases](https://github.com/danny19862025/still-clock/releases)
+**[Download the Still installer](https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe)** · [Microsoft Store](https://apps.microsoft.com/detail/9np3j0vcgtzp) · [Portable ZIP](https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip) · [All releases](https://github.com/danny19862025/still-clock/releases)
 
 1. Exit an older Still from its notification-area clock icon > **Exit Still**. Closing Settings leaves the clock running.
 2. Download and run **Still-Setup-win-x64.exe** from the latest release.
@@ -51,6 +51,8 @@ Made by Danny Rudd. If Still brightens your desktop, you can
 4. Launch Still and pick a preset such as **Neon**, **HUD**, **Holo** or **Terminal**. Drag the clock to move it; double-click it to open Settings.
 
 The installer includes .NET, requires no administrator privileges, and targets Intel/AMD x64 Windows 11. Preferences remain in `%LOCALAPPDATA%\Still` across upgrades and uninstall. Remove the app using **Windows Settings > Apps > Installed apps > Still > Uninstall**. Uninstall also removes the app's sign-in entry when it points to the installed copy.
+
+Still is also on the **[Microsoft Store](https://apps.microsoft.com/detail/9np3j0vcgtzp)**, which installs and updates it for you.
 
 The release is unsigned. Checksums are published in **SHA256SUMS.txt** alongside the downloads.
 

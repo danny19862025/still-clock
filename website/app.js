@@ -173,6 +173,8 @@
     $("#primaryLabel").textContent = "Download for Linux";
     $("#secondaryDownload").href = "https://apps.microsoft.com/detail/9np3j0vcgtzp";
     $("#secondaryLabel").textContent = "Download for Windows";
+    $("#primaryIcon use").setAttribute("href", "#i-download");
+    $("#secondaryIcon").style.display = "";
     const linuxTab = $(".install .seg button[data-os='linux']");
     linuxTab && linuxTab.click();
   }

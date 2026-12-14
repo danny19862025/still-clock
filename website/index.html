@@ -17,6 +17,7 @@
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V7.5M12 12l3.8 2.2"/></symbol>
+    <symbol id="i-ms" viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" fill="#f25022" stroke="none"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00" stroke="none"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef" stroke="none"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900" stroke="none"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
     <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 4.5v2M11.5 4.5v2"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -50,10 +51,11 @@
 
         <div class="cta">
           <a class="btn btn-primary" id="primaryDownload" href="https://apps.microsoft.com/detail/9np3j0vcgtzp">
-            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <svg class="icon" id="primaryIcon" aria-hidden="true"><use href="#i-ms"/></svg>
             <span id="primaryLabel">Download for Windows</span>
           </a>
           <a class="btn btn-ghost" id="secondaryDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz">
+            <svg class="icon" id="secondaryIcon" aria-hidden="true" style="display:none"><use href="#i-ms"/></svg>
             <span id="secondaryLabel">Download for Linux</span>
           </a>
         </div>
@@ -479,6 +481,6 @@
     <p class="lb-cap" id="lbCap"></p>
   </dialog>
 
-  <script src="app.js?v=2.8.3"></script>
+  <script src="app.js?v=2.8.4"></script>
 </body>
 </html>

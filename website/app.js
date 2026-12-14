@@ -171,7 +171,7 @@
   if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
     $("#primaryDownload").href = base + "Still-linux-x64.tar.gz";
     $("#primaryLabel").textContent = "Download for Linux";
-    $("#secondaryDownload").href = base + "Still-Setup-win-x64.exe";
+    $("#secondaryDownload").href = "https://apps.microsoft.com/detail/9np3j0vcgtzp";
     $("#secondaryLabel").textContent = "Download for Windows";
     const linuxTab = $(".install .seg button[data-os='linux']");
     linuxTab && linuxTab.click();

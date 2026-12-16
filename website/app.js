@@ -166,15 +166,14 @@
   }, { passive: true });
 
   /* ---------- OS-aware downloads ---------- */
-  const base = `https://github.com/${REPO}/releases/latest/download/`;
   const ua = navigator.userAgent;
   if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
-    $("#primaryDownload").href = base + "Still-linux-x64.tar.gz";
-    $("#primaryLabel").textContent = "Download for Linux";
-    $("#secondaryDownload").href = "https://apps.microsoft.com/detail/9np3j0vcgtzp";
-    $("#secondaryLabel").textContent = "Download for Windows";
-    $("#primaryIcon use").setAttribute("href", "#i-download");
-    $("#secondaryIcon").style.display = "";
+    const msBtn = $("#msDownload");
+    const linuxBtn = $("#linuxDownload");
+    if (msBtn && linuxBtn) {
+      msBtn.classList.replace("btn-primary", "btn-ghost");
+      linuxBtn.classList.replace("btn-ghost", "btn-primary");
+    }
     const linuxTab = $(".install .seg button[data-os='linux']");
     linuxTab && linuxTab.click();
   }

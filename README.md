@@ -7,7 +7,7 @@
   </a>
 </p>
 
-A futuristic, deeply customizable desktop clock for Windows 11, Linux and macOS.
+A simple, customizable desktop clock for Windows 11, Linux and macOS.
 
 Still is an actual borderless desktop widget with a separate settings window
 and notification-area (system tray / menu bar) menu. C# / .NET 10 LTS: WPF on Windows,
@@ -32,14 +32,14 @@ Made by Danny Rudd. If Still brightens your desktop, you can
 | ![Poster preset](docs/images/preset-poster.png) | ![Signature preset](docs/images/preset-signature.png) |
 | **Midnight** | **Arc** |
 | ![Midnight preset](docs/images/preset-midnight.png) | ![Arc preset](docs/images/preset-arc.png) |
-| **Split** (Linux render) | |
+| **Split** | |
 | ![Split preset](docs/images/preset-split.png) | |
 | **Neon** | **HUD** |
 | ![Neon preset](docs/images/preset-neon.png) | ![HUD preset](docs/images/preset-hud.png) |
 | **Holo** | **Terminal** |
 | ![Holo preset](docs/images/preset-holo.png) | ![Terminal preset](docs/images/preset-terminal.png) |
 
-*Actual Windows renders (`Still.exe --capture` and live Settings capture). The backdrop behind each clock is illustrative.*
+*Actual Windows renders (`Still.exe --capture` and live Settings capture). The grey backdrop stands in for a wallpaper.*
 
 ## Install on Windows 11
 
@@ -48,7 +48,7 @@ Made by Danny Rudd. If Still brightens your desktop, you can
 1. Exit an older Still from its notification-area clock icon > **Exit Still**. Closing Settings leaves the clock running.
 2. Download and run **Still-Setup-win-x64.exe** from the latest release.
 3. Follow Setup. Still installs for your Windows user, adds a Start menu shortcut, and offers an optional desktop shortcut.
-4. Launch Still and pick a preset such as **Neon**, **HUD**, **Holo** or **Terminal**. Drag the clock to move it; double-click it to open Settings.
+4. Launch Still and pick a preset such as **Flip**, **Minimal**, **Poster** or **Split**. Drag the clock to move it; double-click it to open Settings.
 
 The installer includes .NET, requires no administrator privileges, and targets Intel/AMD x64 Windows 11. Preferences remain in `%LOCALAPPDATA%\Still` across upgrades and uninstall. Remove the app using **Windows Settings > Apps > Installed apps > Still > Uninstall**. Uninstall also removes the app's sign-in entry when it points to the installed copy.
 
@@ -124,13 +124,13 @@ macOS notes:
 
 Settings has six pages (**Ctrl+1–6**):
 
-- **Top bar:** **About** (or **F1**) and a ☕ **Buy Me a Coffee** button sit beside the live time.
-- **01 Theme:** **Settings appearance** (Dark, Light or Match Windows/system), a live gallery of all sixteen presets, one-click colour palettes, theme sharing (**Copy theme** / **Paste theme**) and **Reset to defaults**.
-- **02 Style:** layout (Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip), day-number fade, script font and number width, font, small text font (for the Spaced date and time), weight, size, letter spacing, text and accent colours (pick one or type a hex code such as `#FF2BD6`), time format, seconds, AM/PM, weekday style, date format, uppercase, alignment, scale and widget opacity.
-- **03 Effects:** neon glow and its strength, gradient text, seconds indicator, blinking separator, frame, header caption, time-zone tag, surface type and tint, surface opacity, corner radius and CRT scanlines.
-- **04 Calendar:** an optional calendar with the clock. Pick a mode from live previews: **Month** (the whole month), **Week** (this week) or **Strip** (every day of the month in one row). Place it below or to the right of the clock, choose the first day of the week, and show week numbers, dimmed weekends and days from neighbouring months. Today is marked in the accent colour. Off by default; it stays when you switch presets.
-- **05 Weather:** an optional weather panel. Turn it on or off, search for any city or town to change the location, show or hide the location name, sunrise/sunset and tonight's summary, and place it below or to the right of the clock.
-- **06 Advanced:** position & startup (lock, click-through, always-on-top, launch at sign-in, display placement) and the optional custom-text template.
+- **Sidebar:** the six pages, then **Show clock**, **About** (or **F1**) and **Buy me a coffee**. A live preview stays above every page.
+- **Theme:** a live gallery of all sixteen presets, one-click colours, the window appearance (Dark, Light or Match Windows/system), theme sharing (**Copy theme** / **Paste theme**) and **Reset to defaults**.
+- **Style:** layout (Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip), scale, text size, opacity, font, weight, letter spacing, text and accent colours (pick one or type a hex code such as `#E8A92C`), time format, seconds, AM/PM, weekday, date and uppercase. Options that only suit one layout, such as alignment or the handwriting font, appear when you pick it.
+- **Effects:** seconds indicator, blinking separator, background (Transparent, Card or Solid) with its colour, opacity, corner radius and scanlines, frame, header text, time zone, and an optional glow.
+- **Calendar:** an optional calendar with the clock. Pick a mode from live previews: **Month** (the whole month), **Week** (this week) or **Strip** (every day of the month in one row). Place it below or to the right of the clock, choose the first day of the week, and show week numbers, dimmed weekends and days from neighbouring months. Today is marked in the accent colour. Off by default; it stays when you switch presets.
+- **Weather:** an optional weather panel. Turn it on or off, search for any city or town to change the location, show or hide the location name, sunrise/sunset and tonight's summary, and place it below or to the right of the clock.
+- **Advanced:** position (lock, click-through, always-on-top), startup, displays and optional custom text.
 - **Notification-area clock icon:** settings, show/hide, unlock, About, Check for updates, Buy Me a Coffee and exit. Windows may put the icon under the up arrow.
 
 ### Weather
@@ -183,32 +183,34 @@ checked automatically. When a newer version exists:
 
 The settings window's **Dark / Light / Match system** choice stays on your
 computer and is never included in a copied theme. The live preview and preset
-cards stay dark in every mode, because they stand in for your wallpaper.
+cards use the same grey in every mode, because it stands in for your wallpaper.
 
 ### Sixteen starting points
 
-- **Neon** (default): thin glowing digits, a sweeping seconds bar, a blinking colon and an ISO date.
-- **Poster:** an editorial layout. A huge lavender day number fades out towards its base, the bold month runs across it, the time and a fine underline sit beneath, and the weekday runs up the side.
+- **Poster:** a huge slate day number with the bold month across it, the time and a fine underline beneath, and the weekday up the side.
 - **Signature:** the Script layout. A tall, narrow white day number, the month running up its side, a blue handwritten weekday sweeping across it, and a bold time beneath.
 - **Midnight:** the Overlay layout. A big see-through condensed time, a white handwritten weekday across it, and a condensed ordinal date such as 27TH FEBRUARY 2026.
-- **Arc:** hours stacked over fading minutes, a glowing teal arc across them and a small date such as 17 Tue Sep. Turn on a seconds indicator and the arc sweeps with the seconds.
-- **Flip** and **Flip Light:** a split-flap clock. Each digit sits on its own tile with a split line and hinge tabs, inside a recessed tray, under the weekday in amber and the date. Flip is charcoal; Flip Light is warm white. A pin appears when Always on top is on. The tray and tiles take their colours from the surface tint, so any colour works.
-- **Spaced:** the look of the popular "Mond" desktop skin. A wide, letter-spaced weekday such as MONDAY, the full date beneath (SEPTEMBER 28, 2026 or 28 SEPTEMBER 2026, following your region), and the time between two short rules, with a soft pink glow. The weekday uses **Anurati** if you have installed it (it is free for personal use, so Still cannot include it), and otherwise the bundled **Michroma**. The date and time use the bundled **Quicksand**.
-- **Split:** a flat translucent panel with a bold hot-pink hour, a dim colon, white minutes with small raised seconds and a compact `2026-NOV-18` date.
-- **Neon Poster:** the Poster layout in hot magenta with glow, and a seconds bar in place of the underline.
-- **HUD:** a scanlined instrument panel with corner brackets, a `SYS.CHRONO` caption, a UTC offset tag and segmented seconds.
-- **Holo:** magenta-to-cyan gradient digits in an outlined glass card with a dotted seconds track.
-- **Terminal:** glowing green monospace on a solid CRT panel with scanlines and a `> now` prompt.
+- **Arc:** hours stacked over minutes, with a teal arc and a small date such as 17 Tue Sep beneath. Turn on a seconds indicator and the arc sweeps with the seconds.
+- **Flip** (default) and **Flip Light:** a split-flap clock. Each digit sits on its own tile with a split line and hinge tabs, inside a tray, under the weekday in amber and the date. Flip is charcoal; Flip Light is warm white. A pin appears when Always on top is on. The tray and tiles take their colours from the background colour, so any colour works.
+- **Spaced:** the look of the popular "Mond" desktop skin. A wide, letter-spaced weekday such as MONDAY, the full date beneath (SEPTEMBER 28, 2026 or 28 SEPTEMBER 2026, following your region), and the time between two short rules. The weekday uses **Anurati** if you have installed it (it is free for personal use, so Still cannot include it), and otherwise the bundled **Michroma**. The date and time use the bundled **Quicksand**.
+- **Split:** a flat translucent panel with a bold red hour, a dim colon, white minutes with small raised seconds and a compact `2026-NOV-18` date.
+- **Neon:** thin digits, a sweeping seconds bar, a blinking colon and an ISO date in soft cyan.
+- **Neon Poster:** the Poster layout in magenta.
+- **HUD:** a dark card with corner brackets, a UTC offset tag and segmented seconds.
+- **Holo:** white digits in a lilac-outlined card with a dotted seconds track.
+- **Terminal:** soft green monospace on a solid dark panel.
 - **Minimal:** light hours/minutes and date on a transparent surface.
-- **Type:** larger time and weekday on a solid dark card.
-- **Glass:** a rounded, subtly shaded translucent card with a fine highlight.
+- **Typography:** larger time and weekday on a solid dark card.
+- **Glass:** a rounded translucent card with a thin outline.
 
 A preset is only a starting point; every setting can be changed afterwards.
-Palettes (Cyber, Synth, Matrix, Solar, Plasma, Ice, Ember, Classic) set text and
-accent colours together. Glow, indicators, frames and the gradient follow the
-accent colour. Scanlines appear on Card and Solid surfaces. There is no wallpaper blur.
+The one-click colours (White, Black, Amber, Sage, Sky, Rose, Lilac, Red) set text
+and accent together. Indicators, frames and the optional glow follow the accent
+colour. Scanlines appear on Card and Solid backgrounds. Every fill is a flat colour:
+there are no gradients, fades or wallpaper blur. A theme or settings file that used
+the old gradient text or fade options opens with flat colours.
 
-Fresh installs start on Neon with normal stacking, an unlocked position and login
+Fresh installs start on Flip with normal stacking, an unlocked position and login
 launch off. Settings files from Still 1.x keep their look: every new effect is off
 until you turn it on. Basic customization never needs markup.
 
@@ -222,7 +224,7 @@ oversized themes are rejected, and values are clamped the same way as saved sett
 - Drag the unlocked clock to reposition. Drag its lower-right corner to scale;
   the grip appears on hover. Double-click, press **F2** or **Ctrl+,**, or use the
   tray menu to open Settings. Keyboard shortcuts apply while the clock has focus.
-- In Settings, **Advanced > Position & startup** contains lock, click-through, always-on-top, startup,
+- In Settings, **Advanced** contains lock, click-through, always-on-top, startup,
   and buttons to move to each connected display.
 - Right-click the **clock icon in the notification area** for Settings,
   Show/Hide, Lock/Unlock, **Unlock and restore interaction**, and Exit.
@@ -254,7 +256,7 @@ the current position. The tray restore action recovers visibility and interactio
 
 ## Advanced, optional
 
-Enable **Use custom template** in Advanced. Up to three lines and 240 characters;
+Turn on **Use custom text** in Advanced. Up to three lines and 240 characters;
 first line large, others smaller. Insert placeholders using buttons or type:
 
 ```text

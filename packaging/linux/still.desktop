@@ -2,7 +2,7 @@
 Type=Application
 Name=Still
 GenericName=Desktop Clock
-Comment=A futuristic, customizable desktop clock
+Comment=A customizable desktop clock
 Exec="@EXEC@"
 Icon=still
 Terminal=false

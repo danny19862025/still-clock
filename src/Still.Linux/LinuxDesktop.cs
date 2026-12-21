@@ -98,7 +98,7 @@ internal static class LinuxDesktop
         if (!enabled) { if (File.Exists(AutostartFile)) File.Delete(AutostartFile); return; }
         Directory.CreateDirectory(Path.GetDirectoryName(AutostartFile)!);
         File.WriteAllText(AutostartFile, string.Join('\n',
-            "[Desktop Entry]", "Type=Application", "Name=Still", "Comment=Futuristic desktop clock", ExecLine,
+            "[Desktop Entry]", "Type=Application", "Name=Still", "Comment=Desktop clock", ExecLine,
             "Icon=still", "Terminal=false", "X-GNOME-Autostart-enabled=true", "X-KDE-autostart-after=panel", ""));
     }
 

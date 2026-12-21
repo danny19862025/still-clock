@@ -1,6 +1,6 @@
 param(
     [string]$Compiler = '',
-    [string]$Version = '2.9.0',
+    [string]$Version = '3.0.0',
     [string]$PackageDir = '',
     [string]$OutputDir = ''
 )

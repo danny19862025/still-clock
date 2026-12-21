@@ -1,4 +1,4 @@
-## Flat redesign validation (unreleased)
+## Version 3.0.0 validation
 
 - Windows 11: Release builds of the Windows and Linux/macOS apps succeeded with no warnings. All 50 core regression tests passed.
 - `Still.exe --verify` renders of every preset, the weather and calendar samples, all six Settings pages and About were inspected, with Settings also inspected in light mode.

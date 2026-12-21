@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Still · A desktop clock you style yourself, for Windows 11 and Linux</title>
-  <meta name="description" content="Still is a free, open-source desktop clock for Windows 11 and Linux. Sixteen presets to start from, optional calendar and weather, no telemetry and no admin rights.">
+  <title>Still · A desktop clock you style yourself, for Windows 11, Linux and macOS</title>
+  <meta name="description" content="Still is a free, open-source desktop clock for Windows 11, Linux and macOS. Sixteen presets to start from, optional calendar and weather, no telemetry and no admin rights.">
   <meta name="theme-color" content="#0b0d14">
   <meta property="og:title" content="Still · A desktop clock you style yourself">
-  <meta property="og:description" content="A free desktop clock for Windows 11 and Linux. Sixteen presets, optional calendar and weather, no telemetry. MIT licensed.">
+  <meta property="og:description" content="A free desktop clock for Windows 11, Linux and macOS. Sixteen presets, optional calendar and weather, no telemetry. MIT licensed.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
   <meta property="og:url" content="https://danny19862025.github.io/still-clock/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2.8.5">
+  <link rel="stylesheet" href="style.css?v=2.8.6">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,7 +47,7 @@
       <div class="hero-copy">
         <p class="version mono"><span id="versionTag">Still 2.8.1</span> · free and open source</p>
         <h1>A desktop clock you style yourself</h1>
-        <p class="lead">A real borderless clock for Windows 11 and Linux. Start from one of sixteen presets, then change the font, colours, glow, layout, calendar and weather while a live preview updates beside you. No account, no telemetry, no admin rights.</p>
+        <p class="lead">A real borderless clock for Windows 11, Linux and macOS. Start from one of sixteen presets, then change the font, colours, glow, layout, calendar and weather while a live preview updates beside you. No account, no telemetry, no admin rights.</p>
 
         <div class="cta">
           <a class="btn btn-primary" id="msDownload" href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">
@@ -58,6 +58,10 @@
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             <span>Download EXE file</span>
           </a>
+          <a class="btn btn-ghost" id="macDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Download for macOS</span>
+          </a>
           <a class="btn btn-ghost" id="linuxDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz">
             <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
             <span>Download for Linux</span>
@@ -65,6 +69,7 @@
         </div>
         <p class="cta-meta">
           <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">Portable ZIP</a> ·
+          <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg">macOS Intel DMG</a> ·
           <a href="https://github.com/danny19862025/still-clock/releases">All releases</a> ·
           <a href="https://github.com/danny19862025/still-clock">Source</a>
         </p>
@@ -247,7 +252,7 @@
         <article class="feature">
           <span class="num mono">07</span>
           <h3>Theme sharing</h3>
-          <p>Copy theme puts a single <code>still-theme:</code> line on your clipboard. Paste it on another PC, Windows or Linux, to carry the look across. Your window position and weather location stay on your PC.</p>
+          <p>Copy theme puts a single <code>still-theme:</code> line on your clipboard. Paste it on another computer, Windows, Linux or macOS, to carry the look across. Your window position and weather location stay on your machine.</p>
         </article>
       </div>
 
@@ -273,7 +278,7 @@
         <h2>Quiet by design</h2>
       </div>
       <div class="principles">
-        <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS. WPF on Windows, Avalonia on Linux, one shared core. No browser engine running on your desktop.</p></div>
+        <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS. WPF on Windows, Avalonia on Linux and macOS, one shared core. No browser engine running on your desktop.</p></div>
         <div class="principle"><h3>Online only when you ask</h3><p>No server, account or telemetry. Still only contacts GitHub when you press Check for updates, and Open-Meteo every 15 minutes if you turn on Weather (coordinates only).</p></div>
         <div class="principle"><h3>No elevated rights</h3><p>Installs for your user only. No administrator or root rights. Preferences stay in one local JSON file.</p></div>
         <div class="principle"><h3>Accurate and light</h3><p>Reads the system clock on every refresh instead of counting. Ticks once a minute unless seconds are visible, and not at all when hidden.</p></div>
@@ -292,6 +297,7 @@
       <div class="install">
         <div class="seg seg-lg" role="tablist" aria-label="Operating system">
           <button role="tab" data-os="windows" aria-selected="true">Windows 11</button>
+          <button role="tab" data-os="macos" aria-selected="false">macOS</button>
           <button role="tab" data-os="linux" aria-selected="false">Linux</button>
         </div>
 
@@ -302,6 +308,21 @@
             <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still and choose a look such as Neon, HUD, Holo or Flip. Drag the clock to move it, and double-click it to open Settings.</p></div></li>
           </ol>
           <p class="fine">For Intel and AMD x64 Windows 11. Prefer no installer? Extract the <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">portable ZIP</a> to a permanent folder and run <code>Still.exe</code>. The release is unsigned; checksums are in <code>SHA256SUMS.txt</code>.</p>
+        </div>
+
+        <div class="os-panel" data-os="macos">
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Download the DMG</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg"><code>Still-macos-arm64.dmg</code></a> for Apple Silicon (M1–M4), or <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg"><code>Still-macos-x64.dmg</code></a> for Intel Macs. Each disk image is self-contained with .NET included.</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Drag to Applications</h3>
+              <p>Open the downloaded DMG and drag <strong>Still</strong> into <strong>Applications</strong>. Because the release is unsigned, remove the Gatekeeper quarantine attribute once in Terminal before opening it:</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">Copy</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine /Applications/Still.app</code></pre>
+              </div>
+              <p>No administrator rights needed if you drag Still into <code>~/Applications</code> instead.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still from Applications or Spotlight. Still lives in your menu bar (no Dock icon), appears on every Space, and uses <kbd>Cmd</kbd> + <kbd>1</kbd>–<kbd>6</kbd> in Settings.</p></div></li>
+          </ol>
+          <p class="fine">Requires macOS 12 or newer. Preferences stay in <code>~/Library/Application Support/still</code>. To remove Still, drag it to the Trash or run <code>/Applications/Still.app/Contents/Resources/uninstall.sh</code> (add <code>--purge</code> to delete your settings too). Checksums are in <code>SHA256SUMS.txt</code>.</p>
         </div>
 
         <div class="os-panel" data-os="linux">
@@ -484,6 +505,6 @@
     <p class="lb-cap" id="lbCap"></p>
   </dialog>
 
-  <script src="app.js?v=2.8.5"></script>
+  <script src="app.js?v=2.8.6"></script>
 </body>
 </html>

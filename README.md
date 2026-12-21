@@ -7,11 +7,11 @@
   </a>
 </p>
 
-A futuristic, deeply customizable desktop clock for Windows 11 and Linux.
+A futuristic, deeply customizable desktop clock for Windows 11, Linux and macOS.
 
 Still is an actual borderless desktop widget with a separate settings window
-and notification-area (system tray) menu. C# / .NET 10 LTS: WPF on Windows,
-Avalonia on Linux, sharing one core. No web view, server, account, telemetry,
+and notification-area (system tray / menu bar) menu. C# / .NET 10 LTS: WPF on Windows,
+Avalonia on Linux and macOS, sharing one core. No web view, server, account, telemetry,
 plugins, or administrator/root privileges. Still goes online only when you
 press **Check for updates** (GitHub) or turn on **Weather** (Open-Meteo, every
 15 minutes, sending only the location you chose).
@@ -97,6 +97,28 @@ Linux notes:
   log in** adds `~/.config/autostart/still.desktop`.
 - The widget skips the taskbar, pager and Alt+Tab and appears on every virtual desktop
   (on KDE Plasma, Still asks KWin for this through its scripting interface). Transparency needs a compositor (standard on Plasma, GNOME and most others).
+
+## Install on macOS
+
+**[Download Still for Apple Silicon (M1–M4)](https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg)** · [Intel Mac DMG](https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg) · [All releases](https://github.com/danny19862025/still-clock/releases)
+
+1. Download **Still-macos-arm64.dmg** (Apple Silicon) or **Still-macos-x64.dmg** (Intel). Each disk image is self-contained and includes .NET.
+2. Open the DMG and drag **Still** into **Applications** (or `~/Applications` if you prefer no administrator prompt).
+3. Because the release is unsigned, remove macOS's quarantine flag once in Terminal before launching Still:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/Still.app
+```
+
+4. Open **Still** from Applications or Spotlight, then pick a preset. Drag the clock to move it; double-click it to open Settings.
+
+macOS notes:
+
+- **Menu bar app:** Still runs in the menu bar without a Dock icon, skips Cmd+Tab, and appears on every Space.
+- **Click-through:** Supported natively via `NSWindow.ignoresMouseEvents`. Use the menu bar clock icon > **Unlock and restore interaction** (or launch Still again) to regain control.
+- **Preferences & login item:** Preferences are stored in `~/Library/Application Support/still/settings.json`. **Launch Still when I log in** creates `~/Library/LaunchAgents/io.github.danny19862025.still.plist`.
+- **Themes are shared:** *Copy theme* and *Paste theme* work across Windows, Linux and macOS.
+- **Uninstall:** Drag **Still** to the Trash, or run `/Applications/Still.app/Contents/Resources/uninstall.sh` (add `--purge` to also delete your settings). Requires macOS 12 or newer; checksums are in **SHA256SUMS.txt**.
 
 ### Everyday controls
 

@@ -64,7 +64,7 @@ Never sign the Store upload with this test certificate.
 
 - Still starts from the Start menu, and the Start menu and taskbar icons look sharp.
 - The clock, tray menu, Settings and About work. About has no update section.
-- **Launch at sign-in** (Settings > Advanced > Position & startup): turn it on, then look in
+- **Launch at sign-in** (Settings > Advanced > Startup): turn it on, then look in
   **Settings > Apps > Startup**. Still should be listed and on. Sign out and back in to
   confirm it starts.
 - Turn Still **off** in Settings > Apps > Startup and reopen Still's Settings. The toggle should

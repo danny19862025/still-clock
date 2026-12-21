@@ -19,7 +19,7 @@ public static class Program
         Args = args;
         if (args.Contains("--help") || args.Contains("-h"))
         {
-            Console.WriteLine("Still — a futuristic desktop clock.\n\n  still              start the clock (or bring up Settings if it is already running)\n  still --settings   start with Settings open\n  still --capture    save renders of every preset and Settings to ./screenshots, then keep running\n  still --version    print the version");
+            Console.WriteLine("Still, a desktop clock.\n\n  still              start the clock (or bring up Settings if it is already running)\n  still --settings   start with Settings open\n  still --capture    save renders of every preset and Settings to ./screenshots, then keep running\n  still --version    print the version");
             return 0;
         }
         if (args.Contains("--version")) { Console.WriteLine("Still " + typeof(Program).Assembly.GetName().Version?.ToString(3)); return 0; }
@@ -57,6 +57,7 @@ public static class Program
         .ConfigureFonts(fonts => fonts.AddFontCollection(new Avalonia.Media.Fonts.EmbeddedFontCollection(
             new Uri("fonts:Still", UriKind.Absolute), new Uri("avares://still/Assets/Fonts", UriKind.Absolute))))
         .With(new X11PlatformOptions { WmClass = "still" })
+        .With(new MacOSPlatformOptions { ShowInDock = false })
         .LogToTrace();
 
     /// <summary>A second launch asks the running clock to unlock and show Settings, then exits.</summary>

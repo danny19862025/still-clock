@@ -35,7 +35,7 @@ public sealed class ClockWindow : Window
         {
             Width = 22, Height = 22, HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
             Cursor = new Cursor(StandardCursorType.BottomRightCorner), Background = Brushes.Transparent, Opacity = 0,
-            Child = new TextBlock { Text = "◢", FontSize = 15, Foreground = new SolidColorBrush(Color.FromRgb(0, 229, 255)), HorizontalAlignment = HorizontalAlignment.Center }
+            Child = new TextBlock { Text = "◢", FontSize = 15, Foreground = Ui.Solid("#E8A92C"), HorizontalAlignment = HorizontalAlignment.Center }
         };
         root.Children.Add(resizeGrip); Content = root;
 
@@ -78,7 +78,7 @@ public sealed class ClockWindow : Window
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) app.Unlock();
-            if (e.Key == Key.F2 || (e.Key == Key.OemComma && e.KeyModifiers == KeyModifiers.Control)) app.OpenSettings();
+            if (e.Key == Key.F2 || (e.Key == Key.OemComma && (e.KeyModifiers == KeyModifiers.Control || e.KeyModifiers == KeyModifiers.Meta))) app.OpenSettings();
         };
     }
 

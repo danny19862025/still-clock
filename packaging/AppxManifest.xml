@@ -25,7 +25,7 @@
     <DisplayName>__DISPLAY_NAME__</DisplayName>
     <PublisherDisplayName>__PUBLISHER_DISPLAY_NAME__</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
-    <Description>A futuristic, deeply customizable desktop clock.</Description>
+    <Description>A simple, customizable desktop clock.</Description>
   </Properties>
 
   <Dependencies>
@@ -41,7 +41,7 @@
     <Application Id="Still" Executable="Still.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="__DISPLAY_NAME__"
-        Description="A futuristic, deeply customizable desktop clock"
+        Description="A simple, customizable desktop clock"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png">

@@ -92,8 +92,8 @@ screenshots in the order given there, plus the box and poster art under Store lo
 Paste this into **Notes for certification**:
 
 > Still is a desktop clock (WPF, .NET 10, self-contained, packaged as MSIX).
-> No sign-in or test account is needed. On first launch the Settings window opens; press
-> Done to show the clock. Right-click the tray icon for all actions.
+> No sign-in or test account is needed. On first launch the clock and its Settings window
+> open together. Right-click the tray icon for all actions.
 > Internet: only used if the user turns on Weather (Settings > Weather), to fetch a forecast
 > from api.open-meteo.com every 15 minutes. Searching for a city uses Open-Meteo's
 > geocoding API. No other network access.

@@ -49,7 +49,7 @@ command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t 
 config=${XDG_CONFIG_HOME:-$HOME/.config}
 if [ "$autostart" = 1 ]; then
     mkdir -p "$config/autostart"
-    printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=Still" "Comment=Futuristic desktop clock" \
+    printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=Still" "Comment=Desktop clock" \
         "Exec=\"$app/still\"" "Icon=still" "Terminal=false" "X-GNOME-Autostart-enabled=true" "X-KDE-autostart-after=panel" \
         > "$config/autostart/still.desktop"
 fi

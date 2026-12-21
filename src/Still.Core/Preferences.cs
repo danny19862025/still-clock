@@ -5,7 +5,7 @@ namespace Still.Core;
 
 public sealed class Preferences
 {
-    public static readonly string[] Presets = ["Neon", "Flip", "Flip Light", "Spaced", "Split", "Poster", "Signature", "Midnight", "Arc", "HUD", "Holo", "Terminal", "Neon Poster", "Minimal", "Typography", "Glass"];
+    public static readonly string[] Presets = ["Flip", "Flip Light", "Minimal", "Typography", "Split", "Poster", "Signature", "Midnight", "Arc", "Spaced", "Glass", "Neon", "Neon Poster", "HUD", "Holo", "Terminal"];
     public static readonly string[] Layouts = ["Classic", "Poster", "Script", "Overlay", "Arc", "Split", "Spaced", "Flip"];
     public static readonly string[] Weights = ["Thin", "Light", "Regular", "SemiBold", "Bold"];
     public static readonly string[] Frames = ["None", "Brackets", "Outline"];
@@ -19,17 +19,15 @@ public sealed class Preferences
     /// <summary>Text/accent colour pairs offered as one-click palettes.</summary>
     public static readonly (string Name, string Text, string Accent)[] Palettes =
     [
-        ("Cyber", "#E9FDFF", "#00E5FF"), ("Synth", "#FFE6FB", "#FF2BD6"), ("Matrix", "#B8FFC9", "#00FF66"),
-        ("Solar", "#FFF1D6", "#FFB000"), ("Plasma", "#EDE4FF", "#9D6BFF"), ("Ice", "#FFFFFF", "#8FD8FF"),
-        ("Ember", "#FFE3DC", "#FF4D3D"), ("Classic", "#F5F3ED", "#B6CDBD"),
+        ("White", "#FFFFFF", "#FFFFFF"), ("Black", "#1C1C1B", "#1C1C1B"), ("Amber", "#F2EFE7", "#E8A92C"),
+        ("Sage", "#F5F3ED", "#B6CDBD"), ("Sky", "#FFFFFF", "#8CC4E8"), ("Rose", "#FFFFFF", "#F09AAE"),
+        ("Lilac", "#FFFFFF", "#BBA7E0"), ("Red", "#FFFFFF", "#F0645A"),
     ];
 
     public int Version { get; set; } = 2;
     public string Preset { get; set; } = "Minimal";
     /// <summary>Classic stacks time over date. Poster shows a huge day number with the month, time and a vertical weekday.</summary>
     public string Layout { get; set; } = "Classic";
-    /// <summary>Poster layout: fade the big day number towards its base.</summary>
-    public bool Fade { get; set; } = true;
     /// <summary>Script layout: the handwriting font used for the weekday.</summary>
     public string ScriptFont { get; set; } = "Segoe Script";
     /// <summary>Font for the small date and time lines of the Spaced layout. Empty means the main font.</summary>
@@ -59,10 +57,9 @@ public sealed class Preferences
     public string Alignment { get; set; } = "Left";
     public double Scale { get; set; } = 1;
 
-    // Futuristic effects. All default off so existing settings files keep their look.
+    // Optional effects. All default off so existing settings files keep their look.
     public bool Glow { get; set; }
     public double GlowStrength { get; set; } = .6;
-    public bool Gradient { get; set; }
     public bool Scanlines { get; set; }
     public string Frame { get; set; } = "None";
     public string SecondsIndicator { get; set; } = "None";
@@ -103,11 +100,24 @@ public sealed class Preferences
     /// <summary>Show the location name (e.g. SYDNEY) at the top of the weather panel.</summary>
     public bool WeatherShowPlace { get; set; } = true;
 
+    /// <summary>One plain sentence about a layout, shown under the layout choice in Settings.</summary>
+    public static string DescribeLayout(string layout) => layout switch
+    {
+        "Poster" => "A huge day number with the month across it and the weekday up the side.",
+        "Script" => "A tall day number with a handwritten weekday across it and the time below.",
+        "Overlay" => "A large see-through time with a handwritten weekday across it and the date below.",
+        "Arc" => "Hours over minutes above an arc and a small date. A seconds indicator sweeps the arc.",
+        "Split" => "The hour in the accent colour, then minutes with small raised seconds and a compact date.",
+        "Spaced" => "A wide, letter-spaced weekday with the full date and the time beneath.",
+        "Flip" => "Split-flap tiles with the weekday and date across the top. The tiles follow the background colour.",
+        _ => "The time with the weekday and date underneath.",
+    };
+
     /// <summary>Fresh-install appearance.</summary>
     public static Preferences CreateDefault()
     {
         var p = new Preferences();
-        p.ApplyPreset("Neon");
+        p.ApplyPreset("Flip");
         return p;
     }
 
@@ -120,17 +130,17 @@ public sealed class Preferences
         Background = "Transparent"; SurfaceColor = "#111C24"; BackgroundOpacity = .64; CornerRadius = 22; Opacity = 1;
         Alignment = "Center"; Scale = 1; Weekday = Date = true; WeekdayStyle = "Full"; DateStyle = "Long"; Uppercase = true;
         Seconds = false; Advanced = false;
-        Glow = Gradient = Scanlines = BlinkSeparator = ShowZone = false; GlowStrength = .6;
-        Frame = "None"; SecondsIndicator = "None"; Caption = ""; Layout = "Classic"; Fade = true;
+        Glow = Scanlines = BlinkSeparator = ShowZone = false; GlowStrength = .6;
+        Frame = "None"; SecondsIndicator = "None"; Caption = ""; Layout = "Classic";
         ScriptFont = "Segoe Script"; Condense = .6; DetailFont = "";
         switch (preset)
         {
             case "Flip":
             case "Flip Light":
-                // Split-flap tiles in a recessed tray, with the weekday and date across the top.
+                // Split-flap tiles in a tray, with the weekday and date across the top.
                 // The panel is the surface colour; tiles, tray and hinges are derived from it.
                 bool light = preset == "Flip Light";
-                Layout = "Flip"; Font = "Bahnschrift"; FontWeight = "SemiBold"; Fade = false; Alignment = "Left";
+                Layout = "Flip"; Font = "Bahnschrift"; FontWeight = "SemiBold"; Alignment = "Left";
                 TextColor = light ? "#161616" : "#F2EFE7"; AccentColor = light ? "#C3871A" : "#E8A92C";
                 Background = "Solid"; SurfaceColor = light ? "#F3F1EC" : "#19191B"; BackgroundOpacity = 1; CornerRadius = 20;
                 WeekdayStyle = "Full"; DateStyle = "Short";
@@ -138,62 +148,62 @@ public sealed class Preferences
             case "Spaced":
                 // A wide, letter-spaced weekday over the date and a dashed time line, all centred.
                 // Anurati when installed (it is free for personal use, so it is not bundled); otherwise the bundled Michroma.
-                Layout = "Spaced"; Font = "Anurati"; FontWeight = "Regular"; DetailFont = "Quicksand"; TextColor = "#F6F2FF"; AccentColor = "#FFC2E2";
-                Glow = true; GlowStrength = .3; Seconds = true; Fade = false; Alignment = "Center";
+                Layout = "Spaced"; Font = "Anurati"; FontWeight = "Regular"; DetailFont = "Quicksand"; TextColor = "#F6F2FF"; AccentColor = "#E9C3D2";
+                Seconds = true; Alignment = "Center";
                 break;
             case "Split":
                 // A flat translucent panel: bold accent hour, white minutes with superscript seconds, 2026-NOV-18 beneath.
-                Layout = "Split"; FontWeight = "Regular"; TextColor = "#FFFFFF"; AccentColor = "#FF006E";
+                Layout = "Split"; FontWeight = "Regular"; TextColor = "#FFFFFF"; AccentColor = "#F0645A";
                 Background = "Solid"; SurfaceColor = "#0E1A22"; BackgroundOpacity = .55; CornerRadius = 3;
-                Seconds = true; Weekday = false; Fade = false; Alignment = "Center";
+                Seconds = true; Weekday = false; Alignment = "Center";
                 break;
             case "Midnight":
                 Layout = "Overlay"; Font = "Bahnschrift"; FontWeight = "Regular"; TextColor = "#E6E6E6"; AccentColor = "#FFFFFF";
-                Fade = false; Condense = .62; Alignment = "Center";
+                Condense = .62; Alignment = "Center";
                 break;
             case "Arc":
-                Layout = "Arc"; FontWeight = "Regular"; FontSize = 80; TextColor = "#FFFFFF"; AccentColor = "#2BD9D9";
-                Fade = true; Alignment = "Center";
+                Layout = "Arc"; FontWeight = "Regular"; FontSize = 80; TextColor = "#FFFFFF"; AccentColor = "#6FC3C3";
+                Alignment = "Center";
                 break;
             case "Signature":
-                Layout = "Script"; Font = "Bahnschrift"; FontWeight = "Regular"; TextColor = "#FFFFFF"; AccentColor = "#3F6BFF";
-                Fade = false; Alignment = "Left";
+                Layout = "Script"; Font = "Bahnschrift"; FontWeight = "Regular"; TextColor = "#FFFFFF"; AccentColor = "#4F7DF3";
+                Alignment = "Left";
                 break;
             case "Poster":
-                Layout = "Poster"; Font = "Bahnschrift"; FontWeight = "Bold"; TextColor = "#FFFFFF"; AccentColor = "#C98BE3";
+                Layout = "Poster"; Font = "Bahnschrift"; FontWeight = "Bold"; TextColor = "#FFFFFF"; AccentColor = "#8496A5";
                 Alignment = "Left";
                 break;
             case "Neon Poster":
-                Layout = "Poster"; Font = "Bahnschrift"; FontWeight = "Bold"; TextColor = "#E9FDFF"; AccentColor = "#FF2BD6";
-                Glow = true; GlowStrength = .5; SecondsIndicator = "Bar"; Alignment = "Left";
+                Layout = "Poster"; Font = "Bahnschrift"; FontWeight = "Bold"; TextColor = "#FFFFFF"; AccentColor = "#B84A78";
+                Alignment = "Left";
                 break;
             case "Typography":
                 FontSize = 96; Background = "Solid"; BackgroundOpacity = 1; WeekdayStyle = "Line";
                 break;
             case "Glass":
-                Background = "Card"; TextColor = "#FF8080"; WeekdayStyle = "Short"; DateStyle = "Short";
+                Background = "Card"; TextColor = "#FFFFFF"; WeekdayStyle = "Short"; DateStyle = "Short";
                 break;
             case "Neon":
-                TextColor = "#E9FDFF"; AccentColor = "#00E5FF"; FontWeight = "Thin"; LetterSpacing = 2;
-                Glow = true; GlowStrength = .75; Seconds = true; SecondsIndicator = "Bar"; BlinkSeparator = true;
+                TextColor = "#FFFFFF"; AccentColor = "#6CC7D6"; FontWeight = "Thin"; LetterSpacing = 2;
+                Seconds = true; SecondsIndicator = "Bar"; BlinkSeparator = true;
                 WeekdayStyle = "Short"; DateStyle = "ISO";
                 break;
             case "HUD":
-                Font = "Bahnschrift"; TextColor = "#E9FDFF"; AccentColor = "#00E5FF";
-                Background = "Card"; SurfaceColor = "#04121A"; BackgroundOpacity = .55; CornerRadius = 4;
-                Frame = "Brackets"; Scanlines = true; Glow = true; GlowStrength = .45; Seconds = true;
-                SecondsIndicator = "Segments"; ShowZone = true; Caption = "SYS.CHRONO"; WeekdayStyle = "Short"; DateStyle = "ISO";
+                Font = "Bahnschrift"; TextColor = "#F2F4F5"; AccentColor = "#6CC7D6";
+                Background = "Card"; SurfaceColor = "#1B2023"; BackgroundOpacity = .85; CornerRadius = 4;
+                Frame = "Brackets"; Seconds = true;
+                SecondsIndicator = "Segments"; ShowZone = true; WeekdayStyle = "Short"; DateStyle = "ISO";
                 Alignment = "Left";
                 break;
             case "Holo":
-                TextColor = "#FF2BD6"; AccentColor = "#00E5FF"; FontWeight = "Regular"; Gradient = true; Glow = true;
-                GlowStrength = .55; Background = "Card"; SurfaceColor = "#120A24"; BackgroundOpacity = .45; CornerRadius = 28;
+                TextColor = "#FFFFFF"; AccentColor = "#BBA7E0"; FontWeight = "Regular";
+                Background = "Card"; SurfaceColor = "#26232E"; BackgroundOpacity = .85; CornerRadius = 28;
                 Frame = "Outline"; SecondsIndicator = "Dots"; WeekdayStyle = "Short"; DateStyle = "Short";
                 break;
             case "Terminal":
-                Font = "Cascadia Mono"; FontWeight = "Regular"; FontSize = 72; TextColor = "#B8FFC9"; AccentColor = "#00FF66";
-                Background = "Solid"; SurfaceColor = "#020A04"; BackgroundOpacity = .9; CornerRadius = 6; Scanlines = true;
-                Glow = true; GlowStrength = .4; Seconds = true; BlinkSeparator = true; Caption = "> now";
+                Font = "Cascadia Mono"; FontWeight = "Regular"; FontSize = 72; TextColor = "#CFE8D5"; AccentColor = "#6FBF86";
+                Background = "Solid"; SurfaceColor = "#141A16"; BackgroundOpacity = 1; CornerRadius = 6;
+                Seconds = true; BlinkSeparator = true;
                 WeekdayStyle = "Short"; DateStyle = "ISO"; Alignment = "Left";
                 break;
         }

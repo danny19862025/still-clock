@@ -3,83 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Still · A futuristic desktop clock for Windows 11 and Linux</title>
-  <meta name="description" content="Still is a futuristic, deeply customizable desktop clock widget for Windows 11 and Linux. Sixteen presets, optional calendar and live weather, no telemetry, no admin rights, free and open source.">
-  <meta name="theme-color" content="#070b14">
-  <meta property="og:title" content="Still · A futuristic desktop clock">
-  <meta property="og:description" content="A deeply customizable desktop clock for Windows 11 and Linux. Sixteen presets, optional calendar and weather. No telemetry. Free and MIT licensed.">
+  <title>Still · A desktop clock you style yourself, for Windows 11, Linux and macOS</title>
+  <meta name="description" content="Still is a free, open-source desktop clock for Windows 11, Linux and macOS. Sixteen presets to start from, optional calendar and weather, no telemetry and no admin rights.">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:title" content="Still · A desktop clock you style yourself">
+  <meta property="og:description" content="A free desktop clock for Windows 11, Linux and macOS. Sixteen presets, optional calendar and weather, no telemetry. MIT licensed.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
   <meta property="og:url" content="https://danny19862025.github.io/still-clock/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2.8.1">
+  <link rel="stylesheet" href="style.css?v=3.0.0">
 </head>
-<body class="is-loading">
-  <!-- Intro reveal -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-panel intro-top"></div>
-    <div class="intro-panel intro-bottom"></div>
-    <div class="intro-core">
-      <div class="intro-brand"><span class="brand-mark"></span><span class="intro-word">STILL</span></div>
-      <div class="intro-clock mono" id="introClock">00:00:00</div>
-      <div class="intro-line"><span id="introBar"></span></div>
-      <div class="intro-status mono" id="introStatus">SYNCING CHRONO CORE</div>
-    </div>
-  </div>
-
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V7.5M12 12l3.8 2.2"/></symbol>
+    <symbol id="i-ms" viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" fill="#f25022" stroke="none"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00" stroke="none"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef" stroke="none"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900" stroke="none"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12.5 2C9.6 2 8.2 4.1 8.2 6.8c0 .9.2 1.8.4 2.4-.9 1.1-2.3 2.9-2.8 5.2-.3 1.4.1 2.7.9 3.6-.7.4-1.3 1-1.3 1.8 0 1.2 1.4 2 3.1 2 1.3 0 2.3-.5 2.8-1.1.4.1.9.1 1.3.1.5 0 .9 0 1.3-.1.5.6 1.5 1.1 2.8 1.1 1.7 0 3.1-.8 3.1-2 0-.8-.5-1.4-1.2-1.8.8-.9 1.2-2.2.9-3.6-.5-2.3-1.9-4.1-2.8-5.2.2-.6.4-1.5.4-2.4C17.1 4.1 15.4 2 12.5 2zm-1.6 3.5c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm3.2 0c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm-1.6 2.7c.9 0 1.7.4 1.7.9 0 .6-.8 1.2-1.7 1.2s-1.7-.6-1.7-1.2c0-.5.8-.9 1.7-.9zm0 3.1c2.1 0 3.5 2.1 3.5 4.5 0 1.6-.7 2.8-1.9 3.3-.5-.3-1-.4-1.6-.4s-1.1.1-1.6.4c-1.2-.5-1.9-1.7-1.9-3.3 0-2.4 1.4-4.5 3.5-4.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 4.5v2M11.5 4.5v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
 
   <header class="nav">
-    <a class="brand" href="#top" aria-label="Still home">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span class="brand-name">STILL</span>
-      <span class="brand-sub">// CHRONO INTERFACE</span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="#presets">Presets</a>
-      <a href="#weather">Weather</a>
-      <a href="#features">Features</a>
-      <a href="#install">Install</a>
-      <a href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener">GitHub</a>
-    </nav>
-    <div class="nav-right">
-      <span class="nav-time mono" id="navTime">--:--:--</span>
-      <span class="nav-dot" aria-hidden="true">·</span>
-      <span class="nav-tz mono" id="navTz">UTC</span>
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Still home">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>Still</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#presets">Presets</a>
+        <a href="#weather">Weather</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <span class="nav-time mono" id="navTime" aria-label="Current time">--:--:--</span>
     </div>
+    <div class="minute-line" aria-hidden="true"><span id="minuteLine"></span></div>
   </header>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="eyebrow mono"><span class="pulse"></span> <span id="versionTag">Still 2.8.1</span> · Free &amp; open source</p>
-        <h1>Time, <em>beautifully</em> still.</h1>
-        <p class="lead">A futuristic, deeply customizable desktop clock for <strong>Windows&nbsp;11</strong> and <strong>Linux</strong>. A real borderless widget with sixteen presets, eight layouts, optional calendar &amp; weather, and a live settings studio. No accounts, no telemetry, no admin rights.</p>
+        <p class="version mono"><span id="versionTag">Still 3.0.0</span> · free and open source</p>
+        <h1>A desktop clock you style yourself</h1>
+        <p class="lead">A real borderless clock for Windows 11, Linux and macOS. Start from one of sixteen presets, then change the font, colours, glow, layout, calendar and weather while a live preview updates beside you. No account, no telemetry, no admin rights.</p>
 
         <div class="cta">
-          <a class="btn btn-primary" id="primaryDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" /></svg>
-            <span id="primaryLabel">Download for Windows</span>
+          <a class="btn btn-primary" id="msDownload" href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-ms"/></svg>
+            <span>Download from Microsoft</span>
           </a>
-          <a class="btn btn-ghost" id="secondaryDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz">
-            <span id="secondaryLabel">Download for Linux</span>
+          <a class="btn btn-ghost" id="exeDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Download EXE file</span>
+          </a>
+          <a class="btn btn-ghost" id="macDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg">
+            <svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg>
+            <span>Download for macOS</span>
+          </a>
+          <a class="btn btn-ghost" id="linuxDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz">
+            <svg class="icon" aria-hidden="true"><use href="#i-linux"/></svg>
+            <span>Download for Linux</span>
           </a>
         </div>
-        <p class="cta-meta mono">
+        <p class="cta-meta">
           <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">Portable ZIP</a> ·
+          <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg">macOS Intel DMG</a> ·
           <a href="https://github.com/danny19862025/still-clock/releases">All releases</a> ·
           <a href="https://github.com/danny19862025/still-clock">Source</a>
         </p>
       </div>
 
       <div class="preview has-weather" aria-label="Live preview of Still clock styles">
-        <div class="preview-head mono">
-          <span class="accent">LIVE PREVIEW</span>
+        <div class="preview-head">
+          <span>Live preview</span>
           <div class="seg" role="tablist" aria-label="Preview style">
             <button role="tab" data-face="neon" aria-selected="true">Neon</button>
             <button role="tab" data-face="flip" aria-selected="false">Flip</button>
@@ -127,51 +127,44 @@
             </div>
           </div>
 
-          <!-- Optional Weather bar inside stage -->
+          <!-- Optional weather panel inside the stage -->
           <div class="stage-weather" id="stageWeather" aria-label="Sample weather panel">
             <div class="sw-left">
-              <span class="sw-place mono">SYDNEY</span>
+              <span class="sw-place">Sydney</span>
               <div class="sw-now">
-                <svg class="sw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 7a4 4 0 0 0-7.4-1M7 19h10a4 4 0 0 0 .5-7.96A5 5 0 0 0 8 10a3.5 3.5 0 0 0-1 6.85" /></svg>
+                <svg class="sw-icon icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 7a4 4 0 0 0-7.4-1M7 19h10a4 4 0 0 0 .5-7.96A5 5 0 0 0 8 10a3.5 3.5 0 0 0-1 6.85" /></svg>
                 <span class="sw-temp">23°C</span>
-                <span class="sw-cond">Partly Cloudy</span>
+                <span class="sw-cond">Partly cloudy</span>
               </div>
             </div>
-            <div class="sw-right mono">
-              <span>☀ 05:37 · 19:59</span>
-              <span>TONIGHT · LOW 22°C · NNE 12 km/h</span>
+            <div class="sw-right">
+              <span>Sunrise <span class="mono">05:37</span> · sunset <span class="mono">19:59</span></span>
+              <span>Tonight low 22°C · NNE 12 km/h</span>
             </div>
           </div>
         </div>
 
-        <div class="preview-foot mono">
-          <span><span id="faceName">NEON</span> / 1.00× / <span id="faceSurface">TRANSPARENT</span> / <span id="faceFx">FX GLOW</span><span id="faceWeather"> / WEATHER</span></span>
-          <button class="weather-toggle mono" id="weatherToggle" type="button" aria-pressed="true">+ WEATHER</button>
+        <div class="preview-foot">
+          <span id="faceMeta">Neon · transparent · glow</span>
+          <button class="toggle" id="weatherToggle" type="button" aria-pressed="true">Weather</button>
         </div>
       </div>
     </section>
 
-    <!-- STRIP -->
-    <section class="strip mono" aria-label="Highlights">
-      <div class="strip-track" id="stripTrack">
-        <span>16 PRESETS</span><span>8 LAYOUTS</span><span>OPTIONAL WEATHER</span><span>CALENDAR WIDGET</span><span>WINDOWS 11 + LINUX</span><span>NO TELEMETRY</span><span>NO ADMIN / ROOT</span><span>MIT LICENCE</span><span>.NET 10 LTS</span><span>THEME SHARING</span>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats" aria-label="Still by the numbers">
-      <div class="stat"><span class="stat-n mono" data-count="16">0</span><span class="stat-l">Presets</span></div>
-      <div class="stat"><span class="stat-n mono" data-count="8">0</span><span class="stat-l">Layouts</span></div>
-      <div class="stat"><span class="stat-n mono" data-count="6">0</span><span class="stat-l">Studio Pages</span></div>
-      <div class="stat"><span class="stat-n mono" data-count="0">0</span><span class="stat-l">Trackers</span></div>
+    <!-- FACTS -->
+    <section class="facts" aria-label="Still at a glance">
+      <div><span class="fact-n">16</span><span class="fact-l">Presets to start from</span></div>
+      <div><span class="fact-n">8</span><span class="fact-l">Layouts, from Classic to Flip</span></div>
+      <div><span class="fact-n">6</span><span class="fact-l">Settings pages</span></div>
+      <div><span class="fact-n">0</span><span class="fact-l">Trackers or accounts</span></div>
     </section>
 
     <!-- PRESETS -->
     <section class="section" id="presets">
       <div class="section-head">
-        <p class="kicker mono">// 01 PRESETS</p>
-        <h2>Sixteen starting points.</h2>
-        <p class="sub">Every preset is only a starting point. Change any colour, font, layout or effect afterwards. These are actual renders exported from the app.</p>
+        <p class="kicker">Presets</p>
+        <h2>Sixteen starting points</h2>
+        <p class="sub">Each preset is only a starting point. Change any colour, font, layout or effect afterwards. These are real renders exported from the app.</p>
       </div>
       <div class="gallery" id="gallery"></div>
       <p class="fine">The backdrop behind each clock is illustrative.</p>
@@ -180,43 +173,41 @@
     <!-- WEATHER -->
     <section class="section" id="weather">
       <div class="section-head">
-        <p class="kicker mono">// 02 WEATHER</p>
-        <h2>Weather, right beside the time.</h2>
-        <p class="sub">Turn on <strong>Settings &gt; Weather</strong> to add local conditions, sunrise and sunset, and tonight's forecast to any preset. Off by default — powered by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> with no account required.</p>
+        <p class="kicker">Weather</p>
+        <h2>Weather beside the time</h2>
+        <p class="sub">Turn on Settings › Weather to add local conditions, sunrise and sunset, and tonight's forecast to any preset. It's off by default and comes from <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, with no account needed.</p>
       </div>
 
       <div class="weather-grid">
-        <figure class="card weather-card reveal reveal-scale" style="--d:0ms" tabindex="0" data-img="images/weather-neon.png" data-name="Neon with Weather">
-          <div class="weather-img"><img src="images/weather-neon.png" alt="Neon clock preset with the weather panel below showing Sydney 26°C Partly Cloudy, sunrise, sunset, and tonight's low and wind" loading="lazy" width="555" height="687"></div>
+        <figure class="card weather-card" tabindex="0" data-img="images/weather-neon.png" data-name="Neon with weather below">
+          <div class="weather-img"><img src="images/weather-neon.png" alt="Neon clock preset with the weather panel below showing Sydney 26°C Partly Cloudy, sunrise, sunset, and tonight's low and wind" loading="lazy" width="525" height="657"></div>
           <figcaption class="card-body">
-            <div class="card-name">NEON + WEATHER BELOW</div>
-            <div class="card-desc">Location name in your accent colour, day/night line icons, temperature, sunrise &amp; sunset, and tonight's low and wind.</div>
+            <div class="card-name">Neon, weather below</div>
+            <div class="card-desc">The place name in your accent colour, day and night icons, temperature, sunrise and sunset, and tonight's low and wind.</div>
           </figcaption>
-          <span class="shine"></span>
         </figure>
 
-        <figure class="card weather-card reveal reveal-scale" style="--d:110ms" tabindex="0" data-img="images/weather-flip-light.png" data-name="Flip Light with Weather on the right">
+        <figure class="card weather-card" tabindex="0" data-img="images/weather-flip-light.png" data-name="Flip Light with weather on the right">
           <div class="weather-img"><img src="images/weather-flip-light.png" alt="Flip Light split-flap clock preset with the weather panel placed to the right" loading="lazy" width="1011" height="497"></div>
           <figcaption class="card-body">
-            <div class="card-name">FLIP LIGHT + WEATHER RIGHT</div>
-            <div class="card-desc">Place the weather panel below or to the right of your clock and calendar — matching your font, colours and glow automatically.</div>
+            <div class="card-name">Flip Light, weather on the right</div>
+            <div class="card-desc">Put the panel below or to the right of your clock and calendar. It picks up your font, colours and glow.</div>
           </figcaption>
-          <span class="shine"></span>
         </figure>
       </div>
 
-      <div class="weather-pills">
-        <div class="weather-pill reveal" style="--d:0ms">
+      <div class="notes">
+        <div>
           <h3>Any city or town</h3>
-          <p>Starts on Sydney. Search any location under <strong>Change location</strong>, press Enter, and pick the right match.</p>
+          <p>Starts on Sydney. Search for any place under Change location, press Enter, and pick the right match.</p>
         </div>
-        <div class="weather-pill reveal" style="--d:80ms">
-          <h3>Toggle every part</h3>
-          <p>Independently show or hide the location name (such as <code>SYDNEY</code>), sunrise &amp; sunset, and tonight's 6 pm–6 am summary.</p>
+        <div>
+          <h3>Show only what you want</h3>
+          <p>Show or hide the place name, sunrise and sunset, and tonight's 6 pm to 6 am summary, each on its own.</p>
         </div>
-        <div class="weather-pill reveal" style="--d:160ms">
-          <h3>Private &amp; optional</h3>
-          <p>Off by default. Refreshes from Open-Meteo every 15 minutes sending only coordinates — never included in a copied theme.</p>
+        <div>
+          <h3>Private and optional</h3>
+          <p>Off by default. When on, Still sends only coordinates to Open-Meteo every 15 minutes. Your location is never included in a copied theme.</p>
         </div>
       </div>
     </section>
@@ -224,77 +215,75 @@
     <!-- FEATURES -->
     <section class="section" id="features">
       <div class="section-head">
-        <p class="kicker mono">// 03 FEATURES</p>
-        <h2>A settings studio, not a config file.</h2>
-        <p class="sub">Six pages, a live preview and instant saving. Basic customization never needs markup.</p>
+        <p class="kicker">Features</p>
+        <h2>A settings window, not a config file</h2>
+        <p class="sub">Six pages, a live preview and instant saving. You never need to touch a text file to change the look.</p>
       </div>
 
       <div class="features">
         <article class="feature">
           <span class="num mono">01</span>
           <h3>Theme</h3>
-          <p>A live gallery of all sixteen presets, one-click palettes (Cyber, Synth, Matrix, Solar, Plasma, Ice, Ember, Classic) and Dark, Light or Match system settings.</p>
+          <p>A live gallery of all sixteen presets, one-click palettes (White, Black, Amber, Sage, Sky, Rose, Lilac, Red) and dark, light or match-Windows settings.</p>
         </article>
         <article class="feature">
           <span class="num mono">02</span>
           <h3>Style</h3>
-          <p>Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip. Fonts, weight, spacing, hex colours, 12/24-hour, seconds, date formats, scale and opacity.</p>
+          <p>Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip. Fonts, weight, spacing, hex colours, 12 or 24 hours, seconds, date formats, scale and opacity.</p>
         </article>
         <article class="feature">
           <span class="num mono">03</span>
           <h3>Effects</h3>
-          <p>Neon glow, gradient text, seconds indicators, blinking separators, frames, captions, time-zone tags, glass surfaces, corner radius and CRT scanlines.</p>
+          <p>Seconds indicators, blinking separators, card and solid backgrounds, corner radius, frames, header text, time-zone tags, scanlines and an optional glow.</p>
         </article>
         <article class="feature">
           <span class="num mono">04</span>
           <h3>Calendar</h3>
-          <p>An optional Month, Week or Strip calendar below or beside the clock, with week numbers, dimmed weekends and today marked in your accent colour.</p>
+          <p>A month, week or strip calendar below or beside the clock, with week numbers, dimmed weekends and today marked in your accent colour.</p>
         </article>
         <article class="feature">
           <span class="num mono">05</span>
           <h3>Weather</h3>
-          <p>An optional Open-Meteo weather panel with city search, location name, day/night line icons, sunrise &amp; sunset, tonight's low &amp; wind, and Below or Right placement.</p>
+          <p>An Open-Meteo weather panel with city search, place name, day and night icons, sunrise and sunset, tonight's low and wind, below or to the right.</p>
         </article>
         <article class="feature">
           <span class="num mono">06</span>
           <h3>Advanced</h3>
-          <p>Lock, click-through, always-on-top, launch at sign-in, per-display placement and a safe custom text template with placeholders like <code>{time}</code>.</p>
+          <p>Lock, click-through, always on top, launch at sign-in, placement per display and a safe text template with placeholders like <code>{time}</code>.</p>
         </article>
-        <article class="feature feature-wide">
-          <span class="num mono">↔</span>
-          <div>
-            <h3>Theme sharing</h3>
-            <p><em>Copy theme</em> puts a single <code>still-theme:</code> line on your clipboard. Paste it on another PC, on Windows or Linux, to carry the look across — your window position and weather location stay private on your PC.</p>
-          </div>
+        <article class="feature">
+          <span class="num mono">07</span>
+          <h3>Theme sharing</h3>
+          <p>Copy theme puts a single <code>still-theme:</code> line on your clipboard. Paste it on another computer, Windows, Linux or macOS, to carry the look across. Your window position and weather location stay on your machine.</p>
         </article>
       </div>
 
-      <figure class="shot" id="settingsShot" data-img="images/settings-v2.8.png" data-name="Still Settings — Poster, Calendar & Weather">
-        <div class="shot-head mono">
-          <span class="accent" id="shotTitle">STILL SETTINGS · 01 THEME — POSTER, CALENDAR &amp; WEATHER</span>
+      <figure class="shot" id="settingsShot" data-img="images/settings-v2.8.png" data-name="Still settings: Poster, calendar and weather">
+        <div class="shot-head">
+          <span id="shotTitle">Theme page, with Poster, a week calendar and weather</span>
           <div class="seg" id="shotSeg" role="tablist" aria-label="Settings screenshot view">
-            <button role="tab" data-shot="theme" aria-selected="true">01 Theme</button>
-            <button role="tab" data-shot="weather" aria-selected="false">05 Weather</button>
+            <button role="tab" data-shot="theme" aria-selected="true">Theme</button>
+            <button role="tab" data-shot="weather" aria-selected="false">Weather</button>
           </div>
         </div>
         <button class="shot-btn" id="shotZoom" type="button" aria-label="Open full-size Settings screenshot">
-          <img id="settingsShotImg" src="images/settings-v2.8.png" alt="Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview alongside all six settings tabs" width="1024" height="787">
+          <img id="settingsShotImg" src="images/settings-v2.8.png" alt="Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages" width="1350" height="1170">
         </button>
-        <figcaption class="mono">CLICK SCREENSHOT TO ZOOM · SIX SETTINGS PAGES (CTRL+1–6)</figcaption>
+        <figcaption>Click the screenshot to zoom. In the app, <kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>6</kbd> switches pages.</figcaption>
       </figure>
     </section>
 
-    <!-- PRIVACY -->
+    <!-- PRINCIPLES -->
     <section class="section" id="privacy">
       <div class="section-head">
-        <p class="kicker mono">// 04 PRINCIPLES</p>
-        <h2>Quiet by design.</h2>
+        <p class="kicker">Principles</p>
+        <h2>Quiet by design</h2>
       </div>
       <div class="principles">
-        <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS. WPF on Windows, Avalonia on Linux, one shared core. No browser engine running on your desktop.</p></div>
-        <div class="principle"><h3>Online only when you ask</h3><p>No server, account or telemetry. Still only contacts GitHub when you press <strong>Check for updates</strong>, or Open-Meteo every 15 minutes if you turn on optional <strong>Weather</strong> (coordinates only).</p></div>
-        <div class="principle"><h3>No elevated privileges</h3><p>Installs for your user only. No administrator or root rights, ever. Preferences stay in a single local JSON file.</p></div>
-        <div class="principle"><h3>Accurate and light</h3><p>Reads the system clock on every refresh instead of counting. Ticks per minute unless seconds are visible, and not at all when hidden.</p></div>
+        <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS. WPF on Windows, Avalonia on Linux and macOS, one shared core. No browser engine running on your desktop.</p></div>
+        <div class="principle"><h3>Online only when you ask</h3><p>No server, account or telemetry. Still only contacts GitHub when you press Check for updates, and Open-Meteo every 15 minutes if you turn on Weather (coordinates only).</p></div>
+        <div class="principle"><h3>No elevated rights</h3><p>Installs for your user only. No administrator or root rights. Preferences stay in one local JSON file.</p></div>
+        <div class="principle"><h3>Accurate and light</h3><p>Reads the system clock on every refresh instead of counting. Ticks once a minute unless seconds are visible, and not at all when hidden.</p></div>
         <div class="principle"><h3>Verified updates</h3><p>On Windows, updates are checked against the release's published SHA-256 checksums before Setup runs.</p></div>
         <div class="principle"><h3>Open source</h3><p>Every line is on GitHub under the MIT licence. Read it, build it, fork it.</p></div>
       </div>
@@ -303,23 +292,39 @@
     <!-- INSTALL -->
     <section class="section" id="install">
       <div class="section-head">
-        <p class="kicker mono">// 05 INSTALL</p>
-        <h2>Running in under a minute.</h2>
+        <p class="kicker">Install</p>
+        <h2>Running in under a minute</h2>
       </div>
 
       <div class="install">
         <div class="seg seg-lg" role="tablist" aria-label="Operating system">
           <button role="tab" data-os="windows" aria-selected="true">Windows 11</button>
+          <button role="tab" data-os="macos" aria-selected="false">macOS</button>
           <button role="tab" data-os="linux" aria-selected="false">Linux</button>
         </div>
 
         <div class="os-panel active" data-os="windows">
           <ol class="steps">
-            <li><span class="step-n mono">01</span><div><h3>Download Setup</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe"><code>Still-Setup-win-x64.exe</code></a> from the latest release. The installer includes .NET.</p></div></li>
+            <li><span class="step-n mono">01</span><div><h3>Download Setup</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe"><code>Still-Setup-win-x64.exe</code></a> from the latest release. The installer includes .NET. Or get Still from the <a href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p></div></li>
             <li><span class="step-n mono">02</span><div><h3>Run it</h3><p>Still installs for your Windows user with a Start menu shortcut. No administrator rights needed. If an older Still is running, exit it from its tray icon first.</p></div></li>
-            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Launch Still and choose a look such as Neon, HUD, Holo or Flip. Drag the clock to move it; double-click it to open Settings.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still and choose a look such as Flip, Minimal, Poster or Split. Drag the clock to move it, and double-click it to open Settings.</p></div></li>
           </ol>
-          <p class="fine">Targets Intel/AMD x64 Windows 11. Prefer no installer? Extract the <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">portable ZIP</a> to a permanent folder and run <code>Still.exe</code>. The release is unsigned; checksums are in <code>SHA256SUMS.txt</code>.</p>
+          <p class="fine">For Intel and AMD x64 Windows 11. Prefer no installer? Extract the <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">portable ZIP</a> to a permanent folder and run <code>Still.exe</code>. The release is unsigned; checksums are in <code>SHA256SUMS.txt</code>.</p>
+        </div>
+
+        <div class="os-panel" data-os="macos">
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Download the DMG</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg"><code>Still-macos-arm64.dmg</code></a> for Apple Silicon (M1–M4), or <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg"><code>Still-macos-x64.dmg</code></a> for Intel Macs. Each disk image is self-contained with .NET included.</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Drag to Applications</h3>
+              <p>Open the downloaded DMG and drag <strong>Still</strong> into <strong>Applications</strong>. Because the release is unsigned, remove the Gatekeeper quarantine attribute once in Terminal before opening it:</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">Copy</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine /Applications/Still.app</code></pre>
+              </div>
+              <p>No administrator rights needed if you drag Still into <code>~/Applications</code> instead.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still from Applications or Spotlight. Still lives in your menu bar (no Dock icon), appears on every Space, and uses <kbd>Cmd</kbd> + <kbd>1</kbd>–<kbd>6</kbd> in Settings.</p></div></li>
+          </ol>
+          <p class="fine">Requires macOS 12 or newer. Preferences stay in <code>~/Library/Application Support/still</code>. To remove Still, drag it to the Trash or run <code>/Applications/Still.app/Contents/Resources/uninstall.sh</code> (add <code>--purge</code> to delete your settings too). Checksums are in <code>SHA256SUMS.txt</code>.</p>
         </div>
 
         <div class="os-panel" data-os="linux">
@@ -327,13 +332,13 @@
             <li><span class="step-n mono">01</span><div><h3>Download</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz"><code>Still-linux-x64.tar.gz</code></a>, a single self-contained executable with .NET included.</p></div></li>
             <li><span class="step-n mono">02</span><div><h3>Install for your user</h3>
               <div class="code">
-                <button class="copy mono" data-copy="tar -xzf Still-linux-x64.tar.gz &amp;&amp; cd Still-linux-x64 &amp;&amp; ./install.sh">COPY</button>
+                <button class="copy" data-copy="tar -xzf Still-linux-x64.tar.gz &amp;&amp; cd Still-linux-x64 &amp;&amp; ./install.sh">Copy</button>
 <pre><code><span class="c">$</span> tar -xzf Still-linux-x64.tar.gz
 <span class="c">$</span> cd Still-linux-x64
 <span class="c">$</span> ./install.sh</code></pre>
               </div>
-              <p>No root. Installs to <code>~/.local/opt/still</code>, adds a <code>still</code> command and a menu entry, and starts at login (use <code>--no-autostart</code> to skip).</p></div></li>
-            <li><span class="step-n mono">03</span><div><h3>Enjoy</h3><p>Tested on Arch Linux with KDE Plasma 6 (Wayland). Works on any compositing X11 or Wayland desktop. GNOME needs the AppIndicator extension for the tray icon.</p></div></li>
+              <p>No root. Installs to <code>~/.local/opt/still</code>, adds a <code>still</code> command and a menu entry, and starts at login (add <code>--no-autostart</code> to skip that).</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Tested on Arch Linux with KDE Plasma 6 (Wayland). Works on any compositing X11 or Wayland desktop. GNOME needs the AppIndicator extension for the tray icon.</p></div></li>
           </ol>
           <p class="fine">To remove Still, run <code>~/.local/opt/still/uninstall.sh</code> (add <code>--purge</code> to delete your settings too).</p>
         </div>
@@ -344,12 +349,14 @@
     <section class="section support">
       <div class="support-card">
         <div>
-          <p class="kicker mono">// SUPPORT</p>
-          <h2>Made by Danny Rudd.</h2>
-          <p class="sub">If Still brightens your desktop, you can buy me a coffee. Bug reports and ideas are welcome on GitHub.</p>
+          <h2>Made by Danny Rudd</h2>
+          <p class="sub">Still is free. If it lives on your desktop, you can buy me a coffee. Bug reports and ideas are welcome on GitHub.</p>
         </div>
         <div class="support-actions">
-          <a class="btn btn-coffee" href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+          <a class="btn btn-ghost" href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg>
+            Buy me a coffee
+          </a>
           <a class="btn btn-ghost" href="https://github.com/danny19862025/still-clock/issues" target="_blank" rel="noopener">Report an issue</a>
         </div>
       </div>
@@ -358,201 +365,148 @@
     <!-- MORE APPS BY DANNY -->
     <section class="section dma-still-section" id="more-apps" aria-labelledby="more-apps-title">
       <div class="section-head">
-        <p class="kicker mono">// MORE BY DANNY</p>
-        <h2 id="more-apps-title">Find more apps I built.</h2>
-        <p class="sub">Every project below is free, open-source, and has its own dedicated website &mdash; starting with the desktop companions that pair best with Still.</p>
+        <p class="kicker">More by Danny</p>
+        <h2 id="more-apps-title">Other apps I built</h2>
+        <p class="sub">All free and open source, each with its own website. The first three sit well beside Still on the desktop.</p>
       </div>
 
       <div class="dma-group">
-        <div class="dma-group-head reveal">
-          <span class="dma-group-label"><span class="dma-related-dot" aria-hidden="true"></span>Related &middot; Desktop Companions</span>
-          <span class="dma-group-sub">Native widgets that pair right alongside Still</span>
+        <div class="dma-group-head">
+          <span class="dma-group-label">Desktop companions</span>
+          <span class="dma-group-sub">Native widgets that pair with Still</span>
         </div>
         <div class="dma-grid">
-            <article class="dma-card is-related reveal" style="--d:80ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
-                <p>Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard, and per-app volume mixer.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
+              <span class="dma-kind">Widget</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
+              <p>A Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard and a per-app volume mixer.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card is-related reveal" style="--d:160ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
-                <p>Always-on-top quiet telemetry widget showing game FPS, CPU &amp; GPU temps, fan speeds, and Bluetooth batteries.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+              <span class="dma-kind">Monitor</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
+              <p>An always-on-top widget showing game FPS, CPU and GPU temperatures, fan speeds and Bluetooth batteries.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card is-related reveal" style="--d:240ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg></div>
-                <span class="dma-badge is-related">Related</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h3>
-                <p>Favourite apps and minimized window preview cards tucked cleanly into one edge sidebar, inspired by Stage Manager.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg></div>
+              <span class="dma-kind">Sidebar</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h3>
+              <p>Favourite apps and preview cards of minimized windows in one sidebar on the screen edge, inspired by Stage Manager.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
         </div>
       </div>
 
       <div class="dma-group">
-        <div class="dma-group-head reveal">
-          <span class="dma-group-label">More Apps &amp; Websites</span>
-          <span class="dma-group-sub">File tools, Linux utilities, and system configurations</span>
+        <div class="dma-group-head">
+          <span class="dma-group-label">More apps and websites</span>
+          <span class="dma-group-sub">File tools, Linux utilities and system configs</span>
         </div>
         <div class="dma-grid">
-            <article class="dma-card reveal" style="--d:70ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
-                <span class="dma-badge">Files</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
-                <p>Fast, modern file manager with tabs, multiple views, instant fuzzy search, quick preview, themes, and locked folders.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Windows</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+              <span class="dma-kind">Files</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
+              <p>A file manager with tabs, several views, fuzzy search, quick preview, themes and locked folders.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card reveal" style="--d:140ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-emerald" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg></div>
-                <span class="dma-badge">Converter</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h3>
-                <p>Native Rust + GTK 4 radial drag-and-drop file converter and tool wheel for images, audio, video, docs, and archives.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span><span class="dma-chip">Windows</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg></div>
+              <span class="dma-kind">Converter</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h3>
+              <p>A Rust and GTK 4 radial drag-and-drop converter for images, audio, video, documents and archives.</p>
+            </div>
+            <div class="dma-card-foot"><span>Linux · Windows</span><a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card reveal" style="--d:210ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-                <span class="dma-badge">Launcher</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
-                <p>Fast native Rust + GTK 4 Linux launcher for apps, files, calculations, clipboard pins, and local AI from one shortcut.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+              <span class="dma-kind">Launcher</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
+              <p>A Rust and GTK 4 Linux launcher for apps, files, calculations, clipboard pins and local AI, from one shortcut.</p>
+            </div>
+            <div class="dma-card-foot"><span>Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card reveal" style="--d:280ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-indigo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
-                <span class="dma-badge">System</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a></h3>
-                <p>Rust + GTK 4 software browser and system manager for Arch Linux covering Pacman, AUR, Flatpak, GitHub builds, and backups.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Arch Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
+              <span class="dma-kind">System</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a></h3>
+              <p>A Rust and GTK 4 software browser and system manager for Arch Linux: Pacman, AUR, Flatpak, GitHub builds and backups.</p>
+            </div>
+            <div class="dma-card-foot"><span>Arch Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card reveal" style="--d:350ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-violet" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
-                <span class="dma-badge">Dotfiles</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS &amp; Dotfiles</a></h3>
-                <p>Declarative NixOS Flakes, Home Manager, Hyprland &amp; GNOME desktop configs, automated backups, and k3s homelab setup.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">NixOS</span><span class="dma-chip">Linux</span></div>
-                <div class="dma-links">
-                  <a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <span class="dma-visit" aria-hidden="true">Website &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+              <span class="dma-kind">Dotfiles</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS and dotfiles</a></h3>
+              <p>Declarative NixOS flakes, Home Manager, Hyprland and GNOME configs, automated backups and a k3s homelab.</p>
+            </div>
+            <div class="dma-card-foot"><span>NixOS · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
 
-            <article class="dma-card dma-card-all reveal" style="--d:420ms">
-              <div class="dma-card-top">
-                <div class="dma-icon tone-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
-                <span class="dma-badge">@danny19862025</span>
-              </div>
-              <div class="dma-card-body">
-                <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All Projects on GitHub</a></h3>
-                <p>Explore every repository, release binary, and upcoming open-source experiment directly on my GitHub profile.</p>
-              </div>
-              <div class="dma-card-foot">
-                <div class="dma-chips"><span class="dma-chip">Open Source</span></div>
-                <div class="dma-links">
-                  <span class="dma-visit" aria-hidden="true">Explore &nearr;</span>
-                </div>
-              </div>
-            </article>
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
+              <span class="dma-kind mono">@danny19862025</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">All projects on GitHub</a></h3>
+              <p>Every repository, release and experiment on my GitHub profile.</p>
+            </div>
+            <div class="dma-card-foot"><span>Open source</span></div>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer mono">
-    <span>◆ STILL · MIT LICENCE · © Danny Rudd · <a href="#more-apps">More Apps</a></span>
+  <footer class="footer">
+    <span>Still · MIT licence · © Danny Rudd</span>
     <span>Inspired by <a href="https://github.com/MarcinOrlowski/html-clock-plasmoid" target="_blank" rel="noopener">HTML Clock for Plasma</a></span>
   </footer>
 
   <dialog class="lightbox" id="lightbox">
-    <button class="lb-close" aria-label="Close" id="lbClose">✕</button>
+    <button class="lb-close" aria-label="Close" id="lbClose"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     <img id="lbImg" alt="">
     <p class="lb-cap" id="lbCap"></p>
   </dialog>
 
-  <script src="app.js?v=2.8.1"></script>
+  <script src="app.js?v=3.0.0"></script>
 </body>
 </html>

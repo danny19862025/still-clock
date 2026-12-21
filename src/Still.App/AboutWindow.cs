@@ -1,17 +1,15 @@
 using System.Diagnostics;
 using System.Windows.Automation;
 using System.Windows.Input;
-using System.Windows.Data;
 using VectorPath = System.Windows.Shapes.Path;
 
 namespace Still.App;
 
-/// <summary>About Still: the version, who made it, the GitHub repository, Buy Me a Coffee and Report a problem.</summary>
-/// <remarks>The Windows app has no update check: the Microsoft Store delivers updates.</remarks>
+/// <summary>About Still: the version, who made it, and links to the source, the issue tracker and Buy Me a Coffee.</summary>
+/// <remarks>The Store edition has no update check: the Microsoft Store delivers updates.</remarks>
 public sealed class AboutWindow : Window
 {
     public static Version CurrentVersion => typeof(AboutWindow).Assembly.GetName().Version is { } v ? new Version(v.Major, v.Minor, Math.Max(0, v.Build)) : new Version(0, 0, 0);
-    private static readonly FontFamily Mono = new("Cascadia Mono, Consolas");
 
     public AboutWindow()
     {
@@ -20,84 +18,54 @@ public sealed class AboutWindow : Window
         Icon = System.Windows.Media.Imaging.BitmapFrame.Create(new Uri("pack://application:,,,/still.ico"));
         WindowStyle = WindowStyle.None; ResizeMode = ResizeMode.NoResize;
         WindowFrame.Apply(this, resizable: false);
-        SizeToContent = SizeToContent.Height; Width = 760;
+        SizeToContent = SizeToContent.Height; Width = 480;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        FontFamily = new FontFamily("Segoe UI Variable Text, Segoe UI");
+        FontFamily = Ui.Font;
         Background = Ui.Window;
         // The window border comes from WindowFrame (DWM), so no WPF border is drawn here.
 
-        var root = new DockPanel { Background = Ui.Window };
+        var root = new Grid { Background = Ui.Window };
         Content = root;
-
-        // Header bar: title and a close button.
-        var header = new Border { Background = Ui.Titlebar, BorderBrush = Ui.Line, BorderThickness = new Thickness(0, 0, 0, 1), Height = 48 };
-        DockPanel.SetDock(header, Dock.Top); root.Children.Add(header);
-        var headerGrid = new Grid(); header.Child = headerGrid;
-        headerGrid.Children.Add(new TextBlock { Text = "About Still", FontSize = 14, FontWeight = FontWeights.SemiBold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center });
-        var closeX = new Button { Content = "×", Width = 46, FontSize = 20, Padding = new Thickness(0), Background = Brushes.Transparent, BorderThickness = new Thickness(0), HorizontalAlignment = HorizontalAlignment.Right, ToolTip = "Close About" };
-        AutomationProperties.SetName(closeX, "Close About");
-        closeX.Click += (_, _) => Close();
-        headerGrid.Children.Add(closeX);
-        header.MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); };
-
-        var body = new StackPanel { Margin = new Thickness(30, 24, 30, 24) };
+        root.MouseLeftButtonDown += (_, e) => { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); };
+        var body = new StackPanel { Margin = new Thickness(32, 32, 32, 28) };
         root.Children.Add(body);
+        var close = Ui.WindowButton("\uE8BB", "Close", Close);
+        close.HorizontalAlignment = HorizontalAlignment.Right;
+        root.Children.Add(close);
 
-        // Hero: icon, name, version, author.
-        var hero = new DockPanel { Margin = new Thickness(0, 0, 0, 18) };
-        var icon = ClockBadge(72);
-        ((FrameworkElement)icon).Margin = new Thickness(0, 0, 20, 0);
-        DockPanel.SetDock(icon, Dock.Left); hero.Children.Add(icon);
-        var identity = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-        identity.Children.Add(new TextBlock { Text = "Still", FontSize = 30, FontWeight = FontWeights.SemiBold });
-        identity.Children.Add(new TextBlock { Text = $"Version {CurrentVersion.ToString(3)}", FontFamily = Mono, FontSize = 12.5, Foreground = Ui.Muted, Margin = new Thickness(0, 2, 0, 4) });
-        identity.Children.Add(new TextBlock { Text = $"Created by {Links.Author}", FontSize = 15, FontWeight = FontWeights.SemiBold, Foreground = Ui.Accent });
-        hero.Children.Add(identity);
-        body.Children.Add(hero);
-
-        // Overview: description beside the links.
-        var overview = new Grid { Margin = new Thickness(0, 0, 0, 22) };
-        overview.ColumnDefinitions.Add(new ColumnDefinition()); overview.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        overview.Children.Add(new TextBlock
+        body.Children.Add(Identity());
+        body.Children.Add(new TextBlock
         {
-            Text = "A futuristic, deeply customizable desktop clock. Pick from presets, poster and script layouts, glow, frames and a calendar, then make it yours.\n\n" +
-                   "No account or telemetry. Still goes online only if you turn on Weather, to download a forecast from Open-Meteo every 15 minutes.",
-            TextWrapping = TextWrapping.Wrap, Foreground = Ui.Ink, FontSize = 13.5, LineHeight = 21, Margin = new Thickness(0, 0, 24, 0)
+            Text = "A desktop clock for Windows, Linux and macOS. No account and no tracking. Still goes online only if you turn on weather (Open-Meteo). Updates come from the Microsoft Store.",
+            TextWrapping = TextWrapping.Wrap, LineHeight = 21, Margin = new Thickness(0, 20, 0, 24)
         });
-        var links = new StackPanel { VerticalAlignment = VerticalAlignment.Top, MinWidth = 250 };
-        Grid.SetColumn(links, 1); overview.Children.Add(links);
-        var repo = LinkButton(GitHubIcon(20), "still-clock · GitHub", Links.Repository, "Open Still's source code on GitHub");
-        links.Children.Add(repo);
-        var coffee = LinkButton(CoffeeIcon(22), "Buy Me a Coffee", Links.Coffee, "Support Danny on Buy Me a Coffee");
-        coffee.Background = new SolidColorBrush(Color.FromRgb(0xFF, 0xDD, 0x00)); coffee.Foreground = new SolidColorBrush(Color.FromRgb(0x1A, 0x14, 0x0A));
-        coffee.BorderBrush = new SolidColorBrush(Color.FromRgb(0xE6, 0xC2, 0x00)); coffee.FontWeight = FontWeights.SemiBold;
-        coffee.Margin = new Thickness(0, 10, 0, 0);
-        AutomationProperties.SetName(coffee, "Buy Me a Coffee — support Danny");
-        links.Children.Add(coffee);
-        var issues = LinkButton(null, "Report a problem ↗", Links.Issues, "Open the issue tracker on GitHub");
-        issues.Margin = new Thickness(0, 10, 0, 0);
-        links.Children.Add(issues);
-        body.Children.Add(overview);
-
-        body.Children.Add(new TextBlock { Text = "Inspired by HTML Clock for Plasma by Marcin Orlowski (MIT). MIT licence.", Foreground = Ui.Muted, FontSize = 11.5, Margin = new Thickness(0, 4, 0, 0), TextWrapping = TextWrapping.Wrap });
-
-        var close = new Button { Content = "_Close", Width = 120, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 18, 0, 0) };
-        close.Click += (_, _) => Close();
-        body.Children.Add(close);
+        var links = new WrapPanel();
+        var source = LinkButton("Source code", Links.Repository);
+        links.Children.Add(source);
+        links.Children.Add(LinkButton("Report a problem", Links.Issues));
+        links.Children.Add(LinkButton("Buy me a coffee", Links.Coffee));
+        body.Children.Add(links);
+        body.Children.Add(new TextBlock { Text = "MIT licence. Inspired by HTML Clock for Plasma by Marcin Orlowski.", Foreground = Ui.Muted, FontSize = 12, Margin = new Thickness(0, 16, 0, 0), TextWrapping = TextWrapping.Wrap });
 
         PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
-        Loaded += (_, _) => close.Focus();
+        Loaded += (_, _) => source.Focus();
     }
 
-    private Button LinkButton(UIElement? icon, string text, string url, string tooltip)
+    private static StackPanel Identity()
     {
-        var content = new StackPanel { Orientation = Orientation.Horizontal };
-        if (icon != null) { content.Children.Add(icon); }
-        content.Children.Add(new TextBlock { Text = text, Margin = new Thickness(icon != null ? 10 : 0, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center });
-        // Follow the button's own text colour (the yellow coffee button uses dark text).
-        ((TextBlock)content.Children[^1]).SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(Button), 1) });
-        var button = new Button { Content = content, HorizontalContentAlignment = HorizontalAlignment.Left, ToolTip = tooltip + "\n" + url, Padding = new Thickness(14, 8, 14, 8) };
-        AutomationProperties.SetName(button, text.Replace(" ↗", "") + " (opens in your browser)");
+        var identity = new StackPanel { Orientation = Orientation.Horizontal };
+        identity.Children.Add(ClockBadge(52));
+        var text = new StackPanel { Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        text.Children.Add(new TextBlock { Text = "Still", FontSize = 24, FontWeight = FontWeights.SemiBold });
+        text.Children.Add(new TextBlock { Text = $"Version {CurrentVersion.ToString(3)}, by {Links.Author}", FontSize = 13, Foreground = Ui.Muted });
+        identity.Children.Add(text);
+        return identity;
+    }
+
+    private static Button LinkButton(string text, string url)
+    {
+        var button = new Button { Content = text, ToolTip = url, Margin = new Thickness(0, 0, 8, 8) };
+        AutomationProperties.SetName(button, text + " (opens in your browser)");
         AutomationProperties.SetHelpText(button, url);
         button.Click += (_, _) => Open(url);
         return button;
@@ -111,39 +79,18 @@ public sealed class AboutWindow : Window
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
     }
 
-    /// <summary>A crisp vector version of the app icon: a glowing clock ring on a dark tile.</summary>
-    public static UIElement ClockBadge(double size)
+    /// <summary>A vector version of the app icon: clock hands in a plain ring on a flat tile.</summary>
+    private static Viewbox ClockBadge(double size)
     {
-        var accent = Color.FromRgb(0x00, 0xE5, 0xFF);
         var canvas = new Canvas { Width = 64, Height = 64 };
-        canvas.Children.Add(new System.Windows.Shapes.Rectangle { Width = 64, Height = 64, RadiusX = 15, RadiusY = 15, Fill = new LinearGradientBrush(Color.FromRgb(0x0B, 0x18, 0x2A), Color.FromRgb(0x16, 0x0B, 0x2E), 45) });
-        var ring = new System.Windows.Shapes.Ellipse { Width = 40, Height = 40, Stroke = new SolidColorBrush(accent), StrokeThickness = 3, Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = accent, ShadowDepth = 0, BlurRadius = 10, Opacity = .8 } };
-        Canvas.SetLeft(ring, 12); Canvas.SetTop(ring, 12); canvas.Children.Add(ring);
-        canvas.Children.Add(new VectorPath { Data = Geometry.Parse("M32 21v11l7 5"), Stroke = Brushes.White, StrokeThickness = 3.2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, StrokeLineJoin = PenLineJoin.Round });
-        var dot = new System.Windows.Shapes.Ellipse { Width = 5, Height = 5, Fill = new SolidColorBrush(accent) };
-        Canvas.SetLeft(dot, 29.5); Canvas.SetTop(dot, 29.5); canvas.Children.Add(dot);
+        canvas.Children.Add(new System.Windows.Shapes.Rectangle { Width = 64, Height = 64, RadiusX = 14, RadiusY = 14, Fill = Ui.Solid("#2A2A2A") });
+        var ring = new System.Windows.Shapes.Ellipse { Width = 42, Height = 42, Stroke = Ui.Solid("#F1F1F0"), StrokeThickness = 4 };
+        Canvas.SetLeft(ring, 11); Canvas.SetTop(ring, 11); canvas.Children.Add(ring);
+        canvas.Children.Add(Hand("M32 32V20", "#F1F1F0"));
+        canvas.Children.Add(Hand("M32 32H41", "#E8A92C"));
         return new Viewbox { Child = canvas, Width = size, Height = size };
     }
 
-    // Icons drawn as vectors, matching ArchEasy's cup and the GitHub mark.
-    public static UIElement CoffeeIcon(double size)
-    {
-        var canvas = new Canvas { Width = 32, Height = 32 };
-        var cup = Geometry.Parse("M7 11h17v11a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z");
-        var steam = Geometry.Parse("M24 13h2a4 4 0 0 1 0 8h-2M11 7c-3-3 3-3 0-6M17 7c-3-3 3-3 0-6");
-        var saucer = Geometry.Parse("M5 30h22");
-        var brown = new SolidColorBrush(Color.FromRgb(0x9B, 0x69, 0x37));
-        canvas.Children.Add(new VectorPath { Data = cup, Fill = new SolidColorBrush(Color.FromRgb(0xFF, 0xDD, 0x00)), Stroke = new SolidColorBrush(Color.FromRgb(0x30, 0x27, 0x19)), StrokeThickness = 2 });
-        canvas.Children.Add(new VectorPath { Data = steam, Stroke = brown, StrokeThickness = 2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round });
-        canvas.Children.Add(new VectorPath { Data = saucer, Stroke = brown, StrokeThickness = 2, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round });
-        return new Viewbox { Child = canvas, Width = size, Height = size };
-    }
-
-    public static UIElement GitHubIcon(double size)
-    {
-        var mark = Geometry.Parse("M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z");
-        var path = new VectorPath { Data = mark, Fill = Ui.Ink };
-        var canvas = new Canvas { Width = 16, Height = 16 }; canvas.Children.Add(path);
-        return new Viewbox { Child = canvas, Width = size, Height = size };
-    }
+    private static VectorPath Hand(string path, string color) =>
+        new() { Data = Geometry.Parse(path), Stroke = Ui.Solid(color), StrokeThickness = 4, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round };
 }

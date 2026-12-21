@@ -4,21 +4,21 @@ Copy each section into the matching field in Partner Center > Store listings.
 Character limits are shown in brackets.
 
 ## Product name [256]
-Still
+still clock
 
 ## Short title [50] (optional)
 Still – desktop clock
 
 ## Short description [1000] (optional, shown at the top on some layouts)
-A futuristic, customizable clock for your Windows desktop, with optional weather and a calendar.
+A simple, customizable clock for your Windows desktop, with optional weather and a calendar.
 
 ## Description [10,000]
 Still is a calm, good-looking clock that sits on your desktop and stays out of your way.
 
-Pick one of sixteen looks, from a glowing neon readout to a split-flap board, a bold poster date or handwritten script, then make it yours. Change the font, colours, glow, frame, size and layout, and Still shows you a live preview as you go.
+Pick one of sixteen looks, from a split-flap board to a bold poster date, handwritten script or a plain readout, then make it yours. Change the font, colours, size and layout, and Still shows you a live preview as you go.
 
 WHAT YOU CAN DO
-• Choose from 16 presets: Neon, Flip, Flip Light, Spaced, Split, Poster, Signature, Midnight, Arc, HUD, Holo, Terminal, Neon Poster, Minimal, Typography and Glass
+• Choose from 16 presets: Flip, Flip Light, Minimal, Typography, Split, Poster, Signature, Midnight, Arc, Spaced, Glass, Neon, Neon Poster, HUD, Holo and Terminal
 • Show seconds, the date, the week number and a 12- or 24-hour clock
 • Add a month, week or strip calendar below or beside the time
 • Turn on weather for any city: temperature, conditions, sunrise and sunset, and tonight's low and wind
@@ -33,11 +33,21 @@ No account, no ads and no tracking. Still only goes online if you turn on Weathe
 Still is open source under the MIT licence: github.com/danny19862025/still-clock
 
 ## What's new in this version [1500]
-First release on the Microsoft Store. Updates now arrive through the Store.
+Still has a full redesign: flat, quiet and simpler to use.
+
+• New Settings window: a page list on the left, a live preview on every page and plain, easy-to-scan options
+• All sixteen presets redrawn in calmer solid colours, with no gradients. Glow is now off unless you turn it on
+• Flip is the new starting look for new installs
+• New one-click colours: White, Black, Amber, Sage, Sky, Rose, Lilac and Red
+• Fixed the Arc layout's date overlapping the minutes
+• Settings switches now work with screen readers
+• New app icon
+
+Your settings are kept. The Gradient text and Fade options have been removed, so a look that used them now shows in solid colours. Pick your preset again to get its new version.
 
 ## Product features [up to 20, 200 each]
-1. 16 presets, from neon glow to split-flap
-2. Customize fonts, colours, glow, frames and size
+1. 16 presets, from split-flap to handwritten
+2. Customize layout, fonts, colours and size
 3. Optional weather for any city, from Open-Meteo
 4. Month, week or strip calendar beside the clock
 5. Stay on top, lock in place or click-through
@@ -50,14 +60,14 @@ First release on the Microsoft Store. Updates now arrive through the Store.
 desktop clock
 clock widget
 flip clock
-neon clock
+minimal clock
 weather widget
 calendar widget
 always on top clock
 
 ## Screenshots (desktop, 1920x1080)
 Upload in this order from packaging/store/screenshots. Captions [200]:
-1. 01-still.png: A futuristic, customizable clock for your desktop
+1. 01-still.png: A simple, customizable clock for your desktop
 2. 02-presets.png: Sixteen looks to start from
 3. 03-flip.png: A split-flap clock, dark or light
 4. 04-weather.png: Optional weather for any city

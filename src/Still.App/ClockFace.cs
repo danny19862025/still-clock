@@ -273,16 +273,10 @@ public sealed class ClockFace : FrameworkElement
     private void RenderScript(DrawingContext dc, Color text, Color accent, Brush inkBrush)
     {
         double cond = p.Condense;
-        Brush numBrush = p.Gradient
-            ? Frozen(new LinearGradientBrush(text, accent, 90) { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, sY), EndPoint = new Point(0, sY + sNumH) })
-            : Frozen(new SolidColorBrush(text));
-        if (p.Fade)
-            dc.PushOpacityMask(new LinearGradientBrush(new GradientStopCollection { new(Colors.Black, 0), new(Color.FromArgb(225, 0, 0, 0), .45), new(Color.FromArgb(28, 0, 0, 0), 1) }, 90)
-            { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, sY), EndPoint = new Point(0, sY + sNumH) });
+        Brush numBrush = Frozen(new SolidColorBrush(text));
         dc.PushTransform(new ScaleTransform(cond, 1, sNumX, 0));
         DrawStable(dc, sDay, sNumSize, numBrush, sNumX, sY - sNumTop, extra: sNumExtra);
         dc.Pop();
-        if (p.Fade) dc.Pop();
 
         if (sMonth.Length > 0)
         {
@@ -353,16 +347,11 @@ public sealed class ClockFace : FrameworkElement
     private void RenderOverlay(DrawingContext dc, Color text, Color accent, Brush? dim)
     {
         double cond = p.Condense;
-        Brush timeBrush = p.Gradient
-            ? Frozen(new LinearGradientBrush(Alpha(text, .55), Alpha(accent, .55), 0) { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(oX, 0), EndPoint = new Point(oX + oW, 0) })
-            : Frozen(new SolidColorBrush(Alpha(text, .42)));
-        if (p.Fade)
-            dc.PushOpacityMask(new LinearGradientBrush(Colors.Black, Color.FromArgb(40, 0, 0, 0), 90) { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, oY), EndPoint = new Point(0, oY + oH) });
+        Brush timeBrush = Frozen(new SolidColorBrush(Alpha(text, .42)));
         dc.PushTransform(new ScaleTransform(cond, 1, oX, 0));
         double actual = StableWidth(oTime, oSize, oExtra) * cond;
         DrawStable(dc, oTime, oSize, timeBrush, oX + (oW - actual) / 2 / cond, oY - oTop, dim, oExtra);
         dc.Pop();
-        if (p.Fade) dc.Pop();
         if (oWeekday != null)
         {
             oWeekday.SetForegroundBrush(Frozen(new SolidColorBrush(accent)));
@@ -505,8 +494,7 @@ public sealed class ClockFace : FrameworkElement
         bool lightPanel = (surf.R * .299 + surf.G * .587 + surf.B * .114) / 255 > .5;
         Color tray = Mix(surf, Colors.Black, lightPanel ? .5 : .45);
         Color trayEdge = Mix(surf, Colors.Black, lightPanel ? .62 : .75);
-        Color tileTop = lightPanel ? Mix(surf, Colors.White, .75) : Mix(surf, Colors.White, .09);
-        Color tileBottom = lightPanel ? Mix(surf, Colors.White, .45) : Mix(surf, Colors.White, .035);
+        Color tileColor = lightPanel ? Mix(surf, Colors.White, .7) : Mix(surf, Colors.White, .08);
         Color hinge = lightPanel ? Mix(surf, Colors.Black, .2) : Mix(surf, Colors.White, .2);
 
         // Header: weekday in the accent colour, then the date (and AM/PM); a pin when always-on-top is on.
@@ -534,8 +522,7 @@ public sealed class ClockFace : FrameworkElement
 
         // Tiles: each digit on its own card with a split line and hinge tabs; the colon on a narrow card.
         double x = fTrayX + fPad, top = fTrayY + fPad, mid = top + fTileH / 2, tileR = mainSize * .055;
-        var tileFill = Frozen(new LinearGradientBrush(tileTop, tileBottom, 90));
-        var lowerShade = Frozen(new SolidColorBrush(Color.FromArgb((byte)(lightPanel ? 14 : 22), 0, 0, 0)));
+        var tileFill = Frozen(new SolidColorBrush(tileColor));
         var textBrush = Frozen(new SolidColorBrush(text));
         var splitPen = new Pen(Frozen(new SolidColorBrush(Color.FromArgb((byte)(lightPanel ? 90 : 200), 0, 0, 0))), Math.Max(1, 1.6 * s));
         var hingeBrush = Frozen(new SolidColorBrush(hinge));
@@ -545,9 +532,6 @@ public sealed class ClockFace : FrameworkElement
             double w = c == ':' ? fColonW : fTileW;
             var tile = new Rect(x, top, w, fTileH);
             dc.DrawRoundedRectangle(tileFill, null, tile, tileR, tileR);
-            dc.PushClip(new RectangleGeometry(tile, tileR, tileR));
-            dc.DrawRectangle(lowerShade, null, new Rect(x, mid, w, fTileH / 2));
-            dc.Pop();
             if (c == ':')
             {
                 double dot = mainSize * .1;
@@ -953,7 +937,7 @@ public sealed class ClockFace : FrameworkElement
         aHourY = y; aMinY = y + aH + gap;
 
         aRx = aW * .66; aRy = aH * .62;
-        double apex = aMinY + aH * .66;
+        double apex = aMinY + aH + mainSize * .2;
         aCy = apex + aRy;
         double endY = aCy - aRy * Math.Cos(ArcSpan / 2);
         double arcHalf = aRx * Math.Sin(ArcSpan / 2);
@@ -998,24 +982,12 @@ public sealed class ClockFace : FrameworkElement
     {
         double s = p.Scale;
         DrawStable(dc, aHour, aSize, inkBrush, aCx - StableWidth(aHour, aSize) / 2, aHourY - aTop);
-        if (p.Fade)
-            dc.PushOpacityMask(new LinearGradientBrush(new GradientStopCollection { new(Colors.Black, 0), new(Color.FromArgb(170, 0, 0, 0), .5), new(Color.FromArgb(12, 0, 0, 0), 1) }, 90)
-            { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, aMinY), EndPoint = new Point(0, aMinY + aH) });
         DrawStable(dc, aMinute, aSize, inkBrush, aCx - StableWidth(aMinute, aSize) / 2, aMinY - aTop);
-        if (p.Fade) dc.Pop();
 
-        // The arc: bright at the left, tapering to the right, with a soft drawn halo.
         double progress = p.SecondsIndicator == "None" ? 1 : (now.Second + 1) / 60.0;
-        var sweep = new LinearGradientBrush(new GradientStopCollection { new(accent, 0), new(accent, .55), new(Alpha(accent, .15), 1) }, 0)
-        { MappingMode = BrushMappingMode.Absolute, StartPoint = ArcPoint(0), EndPoint = ArcPoint(1) };
         if (p.SecondsIndicator != "None")
             dc.DrawGeometry(null, new Pen(new SolidColorBrush(Alpha(accent, .16)), 3 * s) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round }, ArcGeometry(0, 1));
-        var lit = ArcGeometry(0, progress);
-        foreach (var (width, alpha) in new[] { (16.0, .07), (9.0, .14), (4.0, 1.0) })
-        {
-            Brush b = alpha >= 1 ? sweep : new SolidColorBrush(Alpha(accent, alpha));
-            dc.DrawGeometry(null, new Pen(b, width * s) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, lit);
-        }
+        dc.DrawGeometry(null, new Pen(Frozen(new SolidColorBrush(accent)), 3 * s) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, ArcGeometry(0, progress));
         if (aDate.Length > 0)
             DrawStable(dc, aDate, aDateSize, Frozen(new SolidColorBrush(accent)), aCx - StableWidth(aDate, aDateSize) / 2, aDateY);
     }
@@ -1066,15 +1038,8 @@ public sealed class ClockFace : FrameworkElement
     private void RenderPoster(DrawingContext dc, Color text, Color accent, Brush inkBrush, Brush? dim)
     {
         double s = p.Scale;
-        // Big day number: accent colour (or a text-to-accent sweep), optionally fading towards its base.
-        Brush numBrush = p.Gradient
-            ? Frozen(new LinearGradientBrush(accent, text, 0) { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(pNumX, 0), EndPoint = new Point(pNumX + StableWidth("88", pNumSize, pNumExtra), 0) })
-            : Frozen(new SolidColorBrush(accent));
-        if (p.Fade)
-            dc.PushOpacityMask(new LinearGradientBrush(new GradientStopCollection { new(Colors.Black, 0), new(Color.FromArgb(225, 0, 0, 0), .45), new(Color.FromArgb(28, 0, 0, 0), 1) }, 90)
-            { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(0, pY), EndPoint = new Point(0, pY + pNumH) });
+        Brush numBrush = Frozen(new SolidColorBrush(accent));
         DrawStable(dc, pDay, pNumSize, numBrush, pNumX, pY - pNumTop, extra: pNumExtra);
-        if (p.Fade) dc.Pop();
 
         // Weekday reads bottom-to-top beside the number.
         if (pWeekday.Length > 0)
@@ -1098,9 +1063,7 @@ public sealed class ClockFace : FrameworkElement
         var bounds = new Rect(0, 0, Width, Height);
         var text = Hex(p.TextColor);
         var accent = p.UseAccent ? Hex(p.AccentColor) : text;
-        Brush inkBrush = p.Gradient
-            ? Frozen(new LinearGradientBrush(new GradientStopCollection { new(text, 0), new(Mix(text, accent, .5), .55), new(accent, 1) }) { MappingMode = BrushMappingMode.Absolute, StartPoint = new Point(padding, 0), EndPoint = new Point(padding + clockWidth, mainSize) })
-            : Frozen(new SolidColorBrush(text));
+        Brush inkBrush = Frozen(new SolidColorBrush(text));
         Brush accentBrush = Frozen(new SolidColorBrush(accent));
         double radius = Math.Min(p.CornerRadius * p.Scale, Math.Min(Width, Height) / 2);
         var card = new Rect(.5, .5, Math.Max(0, Width - 1), Math.Max(0, Height - 1));
@@ -1112,14 +1075,8 @@ public sealed class ClockFace : FrameworkElement
             if (p.Background != "Transparent")
             {
                 var baseColor = Hex(p.SurfaceColor);
-                double alpha = p.BackgroundOpacity;
-                Brush fill = p.Background == "Solid"
-                    ? new SolidColorBrush(Alpha(baseColor, alpha))
-                    : new LinearGradientBrush(Alpha(Mix(baseColor, Colors.White, .1), alpha), Alpha(Mix(baseColor, Colors.Black, .15), alpha), 90);
-                var edge = p.Frame == "None" ? new Pen(new SolidColorBrush(Color.FromArgb(44, 230, 245, 235)), 1) : null;
-                dc.DrawRoundedRectangle(fill, edge, card, radius, radius);
-                if (p.Background == "Card")
-                    dc.DrawLine(new Pen(new SolidColorBrush(Color.FromArgb(32, 240, 255, 246)), 1), new Point(Math.Max(radius, 8), 1.5), new Point(Width - Math.Max(radius, 8), 1.5));
+                var edge = p.Background == "Card" && p.Frame == "None" ? new Pen(new SolidColorBrush(Color.FromArgb(44, 235, 235, 235)), 1) : null;
+                dc.DrawRoundedRectangle(new SolidColorBrush(Alpha(baseColor, p.BackgroundOpacity)), edge, card, radius, radius);
             }
         }
 

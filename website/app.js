@@ -167,8 +167,16 @@
 
   /* ---------- OS-aware downloads ---------- */
   const ua = navigator.userAgent;
-  if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
-    const msBtn = $("#msDownload");
+  const msBtn = $("#msDownload");
+  if (/Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad|iPod/i.test(ua)) {
+    const macBtn = $("#macDownload");
+    if (msBtn && macBtn) {
+      msBtn.classList.replace("btn-primary", "btn-ghost");
+      macBtn.classList.replace("btn-ghost", "btn-primary");
+    }
+    const macTab = $(".install .seg button[data-os='macos']");
+    macTab && macTab.click();
+  } else if (/Linux/i.test(ua) && !/Android/i.test(ua)) {
     const linuxBtn = $("#linuxDownload");
     if (msBtn && linuxBtn) {
       msBtn.classList.replace("btn-primary", "btn-ghost");

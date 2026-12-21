@@ -86,13 +86,13 @@
 
   const shotMeta = {
     theme: {
-      src: "images/settings-v2.8.png", width: 1024, height: 787,
+      src: "images/settings-v2.8.png", width: 1350, height: 1170,
       title: "Theme page, with Poster, a week calendar and weather",
       name: "Still settings: Poster, calendar and weather",
-      alt: "Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview alongside all six settings tabs",
+      alt: "Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages",
     },
     weather: {
-      src: "images/settings-weather.png", width: 1680, height: 1290,
+      src: "images/settings-weather.png", width: 1350, height: 1170,
       title: "Weather page, with place search and options",
       name: "Still settings: Weather page",
       alt: "Still settings window on the Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options",
@@ -111,19 +111,19 @@
 
   /* ---------- Gallery ---------- */
   const presets = [
-    ["neon", "Neon", "Thin glowing digits, a sweeping seconds bar, a blinking colon and an ISO date. The default."],
-    ["flip", "Flip", "A charcoal split-flap clock. Each digit on its own tile with hinge tabs."],
+    ["neon", "Neon", "Thin digits, a sweeping seconds bar, a blinking colon and an ISO date."],
+    ["flip", "Flip", "A charcoal split-flap clock. Each digit on its own tile with hinge tabs. The default."],
     ["flip-light", "Flip Light", "The split-flap layout in warm white."],
-    ["spaced", "Spaced", "A wide, letter-spaced weekday, full date and time between two rules with a soft pink glow."],
-    ["poster", "Poster", "Editorial: a huge fading day number with the bold month running across it."],
+    ["spaced", "Spaced", "A wide, letter-spaced weekday, full date and time between two rules."],
+    ["poster", "Poster", "A huge day number with the bold month running across it."],
     ["signature", "Signature", "A tall day number with a handwritten blue weekday sweeping across."],
     ["midnight", "Midnight", "A big see-through condensed time with a white handwritten weekday."],
-    ["arc", "Arc", "Hours stacked over fading minutes under a glowing teal arc."],
-    ["split", "Split", "A flat translucent panel with a bold hot-pink hour and raised seconds."],
-    ["neon-poster", "Neon Poster", "The Poster layout in hot magenta with glow and a seconds bar."],
-    ["hud", "HUD", "A scanlined instrument panel with corner brackets and segmented seconds."],
-    ["holo", "Holo", "Magenta-to-cyan gradient digits in an outlined glass card."],
-    ["terminal", "Terminal", "Glowing green monospace on a CRT panel with a > now prompt."],
+    ["arc", "Arc", "Hours stacked over minutes, with a teal arc and the date beneath."],
+    ["split", "Split", "A flat translucent panel with a bold red hour and raised seconds."],
+    ["neon-poster", "Neon Poster", "The Poster layout in magenta."],
+    ["hud", "HUD", "A dark card with corner brackets and segmented seconds."],
+    ["holo", "Holo", "White digits in a lilac-outlined card."],
+    ["terminal", "Terminal", "Soft green monospace on a solid dark panel."],
   ];
   $("#gallery").innerHTML = presets.map(([id, name, desc]) => `
     <figure class="card" tabindex="0" data-img="images/preset-${id}.png" data-name="${name}">

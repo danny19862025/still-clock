@@ -1,10 +1,13 @@
-Still 2.9.0 brings native macOS support alongside Windows 11 and Linux.
+Still 3.0.0 is a full redesign: flat, quiet and simpler to use.
 
-- **macOS desktop app:** native Avalonia build for macOS 12+ with Apple Silicon (`Still-macos-arm64.dmg`) and Intel (`Still-macos-x64.dmg`) disk images, self-contained with .NET included.
-- **macOS integration:** LaunchAgent auto-start option, preferences stored in `~/Library/Application Support/still`, and an included `uninstall.sh` script inside the app bundle.
-- **Update checker:** detects macOS architecture and points to the matching `.dmg` release asset.
+- **New Settings window:** a page list on the left, a live preview above every page, and plain rows for each option. Options that only suit one layout appear when you pick it. About matches, in dark and light.
+- **Flat clock faces:** all sixteen presets are redrawn in calmer solid colours, with no gradients or fades. None of them glows by default; turn on Glow on the Effects page if you like it.
+- **Flip is the new default** for new installs and for Reset to defaults.
+- **New one-click colours:** White, Black, Amber, Sage, Sky, Rose, Lilac and Red.
+- **Fixed:** the Arc layout's date no longer overlaps the minutes, and on Windows the Settings switches now work with screen readers.
+- **New app icon.**
 
-Existing Windows and Linux preferences are kept.
+Your settings are kept. The Gradient text and Fade options have been removed, so a look that used them now shows in solid colours. Your clock's saved colours and glow stay as they are; pick its preset again to get the new version.
 
 Windows: open About and press Check for updates, or download Still-Setup-win-x64.exe and run Setup.
 

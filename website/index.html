@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
   <meta property="og:url" content="https://danny19862025.github.io/still-clock/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2.8.6">
+  <link rel="stylesheet" href="style.css?v=3.0.0">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,7 +47,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-copy">
-        <p class="version mono"><span id="versionTag">Still 2.9.0</span> · free and open source</p>
+        <p class="version mono"><span id="versionTag">Still 3.0.0</span> · free and open source</p>
         <h1>A desktop clock you style yourself</h1>
         <p class="lead">A real borderless clock for Windows 11, Linux and macOS. Start from one of sixteen presets, then change the font, colours, glow, layout, calendar and weather while a live preview updates beside you. No account, no telemetry, no admin rights.</p>
 
@@ -180,7 +180,7 @@
 
       <div class="weather-grid">
         <figure class="card weather-card" tabindex="0" data-img="images/weather-neon.png" data-name="Neon with weather below">
-          <div class="weather-img"><img src="images/weather-neon.png" alt="Neon clock preset with the weather panel below showing Sydney 26°C Partly Cloudy, sunrise, sunset, and tonight's low and wind" loading="lazy" width="555" height="687"></div>
+          <div class="weather-img"><img src="images/weather-neon.png" alt="Neon clock preset with the weather panel below showing Sydney 26°C Partly Cloudy, sunrise, sunset, and tonight's low and wind" loading="lazy" width="525" height="657"></div>
           <figcaption class="card-body">
             <div class="card-name">Neon, weather below</div>
             <div class="card-desc">The place name in your accent colour, day and night icons, temperature, sunrise and sunset, and tonight's low and wind.</div>
@@ -224,7 +224,7 @@
         <article class="feature">
           <span class="num mono">01</span>
           <h3>Theme</h3>
-          <p>A live gallery of all sixteen presets, one-click palettes (Cyber, Synth, Matrix, Solar, Plasma, Ice, Ember, Classic) and dark, light or match-Windows settings.</p>
+          <p>A live gallery of all sixteen presets, one-click palettes (White, Black, Amber, Sage, Sky, Rose, Lilac, Red) and dark, light or match-Windows settings.</p>
         </article>
         <article class="feature">
           <span class="num mono">02</span>
@@ -234,7 +234,7 @@
         <article class="feature">
           <span class="num mono">03</span>
           <h3>Effects</h3>
-          <p>Neon glow, gradient digits, seconds indicators, blinking separators, frames, captions, time-zone tags, glass surfaces, corner radius and CRT scanlines.</p>
+          <p>Seconds indicators, blinking separators, card and solid backgrounds, corner radius, frames, header text, time-zone tags, scanlines and an optional glow.</p>
         </article>
         <article class="feature">
           <span class="num mono">04</span>
@@ -267,7 +267,7 @@
           </div>
         </div>
         <button class="shot-btn" id="shotZoom" type="button" aria-label="Open full-size Settings screenshot">
-          <img id="settingsShotImg" src="images/settings-v2.8.png" alt="Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview alongside all six settings tabs" width="1024" height="787">
+          <img id="settingsShotImg" src="images/settings-v2.8.png" alt="Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages" width="1350" height="1170">
         </button>
         <figcaption>Click the screenshot to zoom. In the app, <kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>6</kbd> switches pages.</figcaption>
       </figure>
@@ -307,7 +307,7 @@
           <ol class="steps">
             <li><span class="step-n mono">01</span><div><h3>Download Setup</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe"><code>Still-Setup-win-x64.exe</code></a> from the latest release. The installer includes .NET. Or get Still from the <a href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p></div></li>
             <li><span class="step-n mono">02</span><div><h3>Run it</h3><p>Still installs for your Windows user with a Start menu shortcut. No administrator rights needed. If an older Still is running, exit it from its tray icon first.</p></div></li>
-            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still and choose a look such as Neon, HUD, Holo or Flip. Drag the clock to move it, and double-click it to open Settings.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still and choose a look such as Flip, Minimal, Poster or Split. Drag the clock to move it, and double-click it to open Settings.</p></div></li>
           </ol>
           <p class="fine">For Intel and AMD x64 Windows 11. Prefer no installer? Extract the <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">portable ZIP</a> to a permanent folder and run <code>Still.exe</code>. The release is unsigned; checksums are in <code>SHA256SUMS.txt</code>.</p>
         </div>
@@ -507,6 +507,6 @@
     <p class="lb-cap" id="lbCap"></p>
   </dialog>
 
-  <script src="app.js?v=2.8.6"></script>
+  <script src="app.js?v=3.0.0"></script>
 </body>
 </html>

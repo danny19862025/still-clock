@@ -15,13 +15,7 @@ public sealed class ClockFace : Panel
         public override void Render(DrawingContext context) => draw(context);
     }
 
-    // The fading number lives on its own layer with a control-level opacity mask: drawing-context
-    // opacity masks mis-scale later drawing on HiDPI renders in Avalonia 11.
-    private readonly Layer surface, faded, ink, overlay;
-    private (double Top, double Height, (byte Alpha, double Offset)[] Stops)? fadeMask;
-    private bool fadePass;
-    /// <summary>True while drawing the element that may fade: on the fade layer when fading, otherwise with the rest of the ink.</summary>
-    private bool FadedPart => fadeMask == null ? !fadePass : fadePass;
+    private readonly Layer surface, ink, overlay;
     private readonly List<Line> lines = [];
     private Preferences p = new();
     private DateTime now;
@@ -35,8 +29,8 @@ public sealed class ClockFace : Panel
 
     public ClockFace()
     {
-        surface = new Layer(RenderSurface); faded = new Layer(dc => { if (fadeMask != null) DrawInk(dc, true); }); ink = new Layer(dc => DrawInk(dc, false)); overlay = new Layer(RenderOverlay);
-        Children.Add(surface); Children.Add(faded); Children.Add(ink); Children.Add(overlay);
+        surface = new Layer(RenderSurface); ink = new Layer(DrawInk); overlay = new Layer(RenderOverlay);
+        Children.Add(surface); Children.Add(ink); Children.Add(overlay);
     }
 
     public void Update(Preferences preferences, DateTime time)
@@ -136,16 +130,7 @@ public sealed class ClockFace : Panel
         Opacity = p.Opacity;
         var accent = p.UseAccent ? Hex(p.AccentColor) : Hex(p.TextColor);
         ink.Effect = p.Glow ? new DropShadowEffect { Color = accent, OffsetX = 0, OffsetY = 0, BlurRadius = GlowRadius(), Opacity = .45 + .55 * p.GlowStrength } : null;
-        faded.Effect = p.Glow ? new DropShadowEffect { Color = accent, OffsetX = 0, OffsetY = 0, BlurRadius = GlowRadius(), Opacity = .45 + .55 * p.GlowStrength } : null;
-        (byte, double)[] numberFade = [(255, 0), (225, .45), (28, 1)];
-        fadeMask = !p.Fade ? null
-            : poster ? (pY, pNumH, numberFade)
-            : scriptLayout ? (sY, sNumH, numberFade)
-            : overlayLayout ? (oY, oH, [(255, 0), (40, 1)])
-            : arcLayout ? (aMinY, aH, [(255, 0), (170, .5), (12, 1)])
-            : null;
-        faded.OpacityMask = fadeMask is { } m ? Gradient(new Point(0, m.Top), new Point(0, m.Top + m.Height), m.Stops.Select(t => (Color.FromArgb(t.Alpha, 0, 0, 0), t.Offset)).ToArray()) : null;
-        surface.InvalidateVisual(); faded.InvalidateVisual(); ink.InvalidateVisual(); overlay.InvalidateVisual();
+        surface.InvalidateVisual(); ink.InvalidateVisual(); overlay.InvalidateVisual();
         InvalidateMeasure();
     }
 
@@ -166,21 +151,6 @@ public sealed class ClockFace : Panel
     private static Color Alpha(Color c, double a) => Color.FromArgb((byte)Math.Clamp(a * 255, 0, 255), c.R, c.G, c.B);
     private static Color Mix(Color a, Color b, double t) => Color.FromRgb((byte)(a.R + (b.R - a.R) * t), (byte)(a.G + (b.G - a.G) * t), (byte)(a.B + (b.B - a.B) * t));
     private static IBrush Solid(Color c) => new ImmutableSolidColorBrush(c);
-    private static RelativePoint At(double x, double y) => new(x, y, RelativeUnit.Absolute);
-    private static RelativePoint At(Point point) => new(point, RelativeUnit.Absolute);
-
-    /// <summary>A gradient in the face's own coordinates (WPF's BrushMappingMode.Absolute).</summary>
-    private static LinearGradientBrush Gradient(Point start, Point end, params (Color Color, double Offset)[] stops)
-    {
-        var brush = new LinearGradientBrush { StartPoint = At(start), EndPoint = At(end) };
-        foreach (var (color, offset) in stops) brush.GradientStops.Add(new GradientStop(color, offset));
-        return brush;
-    }
-    private static LinearGradientBrush Vertical(Color top, Color bottom) => new()
-    {
-        StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative), EndPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
-        GradientStops = { new GradientStop(top, 0), new GradientStop(bottom, 1) }
-    };
 
     private static Matrix About(Matrix m, double x, double y) => Matrix.CreateTranslation(-x, -y) * m * Matrix.CreateTranslation(x, y);
     private static Matrix Rotate(double degrees, double x, double y) => About(Matrix.CreateRotation(degrees * Math.PI / 180), x, y);
@@ -207,20 +177,10 @@ public sealed class ClockFace : Panel
             double advance = Advance(c, size, extra);
             var glyph = Glyph(c.ToString(), size, Brushes.White);
             var at = new Point(x + (advance - Tracking(size) - extra - glyph.WidthIncludingTrailingWhitespace) / 2, y);
-            glyph.SetForegroundBrush(Local(c == ':' && dimColon != null ? dimColon : brush, at));
+            glyph.SetForegroundBrush(c == ':' && dimColon != null ? dimColon : brush);
             dc.DrawText(glyph, at);
             x += advance;
         }
-    }
-
-    // Avalonia draws each text run in its own translated space, so a face-wide gradient
-    // (WPF's BrushMappingMode.Absolute) has to be shifted into the glyph's coordinates.
-    private static IBrush Local(IBrush brush, Point origin)
-    {
-        if (brush is not LinearGradientBrush g || g.StartPoint.Unit != RelativeUnit.Absolute) return brush;
-        var local = new LinearGradientBrush { StartPoint = At(g.StartPoint.Point - origin), EndPoint = At(g.EndPoint.Point - origin) };
-        foreach (var stop in g.GradientStops) local.GradientStops.Add(new GradientStop(stop.Color, stop.Offset));
-        return local;
     }
 
     // Ink (not line-box) top offset and height of a sample glyph, so poster parts align to visible edges.
@@ -299,11 +259,9 @@ public sealed class ClockFace : Panel
     private void RenderScript(DrawingContext dc, Color text, Color accent, IBrush inkBrush)
     {
         double cond = p.Condense;
-        IBrush numBrush = p.Gradient ? Gradient(new Point(0, sY), new Point(0, sY + sNumH), (text, 0), (accent, 1)) : Solid(text);
-        if (FadedPart)
-            using (dc.PushTransform(ScaleX(cond, sNumX, 0)))
-                DrawStable(dc, sDay, sNumSize, numBrush, sNumX, sY - sNumTop, extra: sNumExtra);
-        if (fadePass) return;
+        IBrush numBrush = Solid(text);
+        using (dc.PushTransform(ScaleX(cond, sNumX, 0)))
+            DrawStable(dc, sDay, sNumSize, numBrush, sNumX, sY - sNumTop, extra: sNumExtra);
 
         if (sMonth.Length > 0)
         {
@@ -370,14 +328,12 @@ public sealed class ClockFace : Panel
     private void RenderOverlayLayout(DrawingContext dc, Color text, Color accent, IBrush? dim)
     {
         double cond = p.Condense;
-        IBrush timeBrush = p.Gradient ? Gradient(new Point(oX, 0), new Point(oX + oW, 0), (Alpha(text, .55), 0), (Alpha(accent, .55), 1)) : Solid(Alpha(text, .42));
-        if (FadedPart)
+        IBrush timeBrush = Solid(Alpha(text, .42));
         using (dc.PushTransform(ScaleX(cond, oX, 0)))
         {
             double actual = StableWidth(oTime, oSize, oExtra) * cond;
             DrawStable(dc, oTime, oSize, timeBrush, oX + (oW - actual) / 2 / cond, oY - oTop, dim, oExtra);
         }
-        if (fadePass) return;
         if (oWeekday != null)
         {
             oWeekday.SetForegroundBrush(Solid(accent));
@@ -516,8 +472,7 @@ public sealed class ClockFace : Panel
         bool lightPanel = (surf.R * .299 + surf.G * .587 + surf.B * .114) / 255 > .5;
         Color tray = Mix(surf, Colors.Black, lightPanel ? .5 : .45);
         Color trayEdge = Mix(surf, Colors.Black, lightPanel ? .62 : .75);
-        Color tileTop = lightPanel ? Mix(surf, Colors.White, .75) : Mix(surf, Colors.White, .09);
-        Color tileBottom = lightPanel ? Mix(surf, Colors.White, .45) : Mix(surf, Colors.White, .035);
+        Color tileColor = lightPanel ? Mix(surf, Colors.White, .7) : Mix(surf, Colors.White, .08);
         Color hinge = lightPanel ? Mix(surf, Colors.Black, .2) : Mix(surf, Colors.White, .2);
 
         // Header: weekday in the accent colour, then the date (and AM/PM); a pin when always-on-top is on.
@@ -544,7 +499,7 @@ public sealed class ClockFace : Panel
 
         // Tiles: each digit on its own card with a split line and hinge tabs; the colon on a narrow card.
         double x = fTrayX + fPad, top = fTrayY + fPad, mid = top + fTileH / 2, tileR = mainSize * .055;
-        var lowerShade = Solid(Color.FromArgb((byte)(lightPanel ? 14 : 22), 0, 0, 0));
+        var tileFill = Solid(tileColor);
         var textBrush = Solid(text);
         var splitPen = new Pen(Solid(Color.FromArgb((byte)(lightPanel ? 90 : 200), 0, 0, 0)), Math.Max(1, 1.6 * s));
         var hingeBrush = Solid(hinge);
@@ -553,9 +508,7 @@ public sealed class ClockFace : Panel
         {
             double w = c == ':' ? fColonW : fTileW;
             var tile = new Rect(x, top, w, fTileH);
-            dc.DrawRectangle(Gradient(new Point(0, top), new Point(0, top + fTileH), (tileTop, 0), (tileBottom, 1)), null, tile, tileR, tileR);
-            using (dc.PushClip(new RoundedRect(tile, tileR)))
-                dc.DrawRectangle(lowerShade, null, new Rect(x, mid, w, fTileH / 2));
+            dc.DrawRectangle(tileFill, null, tile, tileR, tileR);
             if (c == ':')
             {
                 double dot = mainSize * .1;
@@ -945,7 +898,7 @@ public sealed class ClockFace : Panel
         aHourY = y; aMinY = y + aH + gap;
 
         aRx = aW * .66; aRy = aH * .62;
-        double apex = aMinY + aH * .66;
+        double apex = aMinY + aH + mainSize * .2;
         aCy = apex + aRy;
         double endY = aCy - aRy * Math.Cos(ArcSpan / 2);
         double arcHalf = aRx * Math.Sin(ArcSpan / 2);
@@ -988,21 +941,13 @@ public sealed class ClockFace : Panel
     private void RenderArc(DrawingContext dc, Color accent, IBrush inkBrush)
     {
         double s = p.Scale;
-        if (FadedPart) DrawStable(dc, aMinute, aSize, inkBrush, aCx - StableWidth(aMinute, aSize) / 2, aMinY - aTop);
-        if (fadePass) return;
         DrawStable(dc, aHour, aSize, inkBrush, aCx - StableWidth(aHour, aSize) / 2, aHourY - aTop);
+        DrawStable(dc, aMinute, aSize, inkBrush, aCx - StableWidth(aMinute, aSize) / 2, aMinY - aTop);
 
-        // The arc: bright at the left, tapering to the right, with a soft drawn halo.
         double progress = p.SecondsIndicator == "None" ? 1 : (now.Second + 1) / 60.0;
-        var sweep = Gradient(ArcPoint(0), ArcPoint(1), (accent, 0), (accent, .55), (Alpha(accent, .15), 1));
         if (p.SecondsIndicator != "None")
             dc.DrawGeometry(null, new Pen(Solid(Alpha(accent, .16)), 3 * s, lineCap: PenLineCap.Round), ArcGeometry(0, 1));
-        var lit = ArcGeometry(0, progress);
-        foreach (var (width, alpha) in new[] { (16.0, .07), (9.0, .14), (4.0, 1.0) })
-        {
-            IBrush b = alpha >= 1 ? sweep : Solid(Alpha(accent, alpha));
-            dc.DrawGeometry(null, new Pen(b, width * s, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), lit);
-        }
+        dc.DrawGeometry(null, new Pen(Solid(accent), 3 * s, lineCap: PenLineCap.Round, lineJoin: PenLineJoin.Round), ArcGeometry(0, progress));
         if (aDate.Length > 0)
             DrawStable(dc, aDate, aDateSize, Solid(accent), aCx - StableWidth(aDate, aDateSize) / 2, aDateY);
     }
@@ -1058,12 +1003,8 @@ public sealed class ClockFace : Panel
     private void RenderPoster(DrawingContext dc, Color text, Color accent, IBrush inkBrush, IBrush? dim)
     {
         double s = p.Scale;
-        // Big day number: accent colour (or an accent-to-text sweep), optionally fading towards its base.
-        IBrush numBrush = p.Gradient
-            ? Gradient(new Point(pNumX, 0), new Point(pNumX + StableWidth("88", pNumSize, pNumExtra), 0), (accent, 0), (text, 1))
-            : Solid(accent);
-        if (FadedPart) DrawStable(dc, pDay, pNumSize, numBrush, pNumX, pY - pNumTop, extra: pNumExtra);
-        if (fadePass) return;
+        IBrush numBrush = Solid(accent);
+        DrawStable(dc, pDay, pNumSize, numBrush, pNumX, pY - pNumTop, extra: pNumExtra);
 
         // Weekday reads bottom-to-top beside the number.
         if (pWeekday.Length > 0)
@@ -1098,41 +1039,28 @@ public sealed class ClockFace : Panel
         dc.DrawRectangle(Solid(Color.FromArgb(1, 0, 0, 0)), null, new Rect(0, 0, Width, Height));
         if (p.Background == "Transparent") return;
         var baseColor = Hex(p.SurfaceColor);
-        double alpha = p.BackgroundOpacity;
-        IBrush fill = p.Background == "Solid"
-            ? Solid(Alpha(baseColor, alpha))
-            : Vertical(Alpha(Mix(baseColor, Colors.White, .1), alpha), Alpha(Mix(baseColor, Colors.Black, .15), alpha));
-        var edge = p.Frame == "None" ? new Pen(Solid(Color.FromArgb(44, 230, 245, 235)), 1) : null;
-        dc.DrawRectangle(fill, edge, card, radius, radius);
-        if (p.Background == "Card")
-            dc.DrawLine(new Pen(Solid(Color.FromArgb(32, 240, 255, 246)), 1), new Point(Math.Max(radius, 8), 1.5), new Point(Width - Math.Max(radius, 8), 1.5));
+        var edge = p.Background == "Card" && p.Frame == "None" ? new Pen(Solid(Color.FromArgb(44, 235, 235, 235)), 1) : null;
+        dc.DrawRectangle(Solid(Alpha(baseColor, p.BackgroundOpacity)), edge, card, radius, radius);
     }
 
-    private void DrawInk(DrawingContext dc, bool fadeLayer)
+    private void DrawInk(DrawingContext dc)
     {
         if (!double.IsFinite(Width) || !double.IsFinite(Height)) return;
-        fadePass = fadeLayer;
-        try
-        {
-            var (text, accent, radius, card) = Palette();
-            if (!fadeLayer) DrawFrame(dc, accent, card, radius);
-            // A wide calendar below centres the clock above it.
-            using (dc.PushTransform(Matrix.CreateTranslation(clockShift, 0))) DrawInkCore(dc);
-            if (!fadeLayer && calendarOn) RenderCalendar(dc, text, accent);
-            if (!fadeLayer && weatherOn) RenderWeather(dc, text, accent);
-        }
-        finally { fadePass = false; }
+        var (text, accent, radius, card) = Palette();
+        DrawFrame(dc, accent, card, radius);
+        // A wide calendar below centres the clock above it.
+        using (dc.PushTransform(Matrix.CreateTranslation(clockShift, 0))) DrawInkCore(dc);
+        if (calendarOn) RenderCalendar(dc, text, accent);
+        if (weatherOn) RenderWeather(dc, text, accent);
     }
 
     private void DrawInkCore(DrawingContext dc)
     {
         var (text, accent, radius, card) = Palette();
-        IBrush inkBrush = p.Gradient
-            ? Gradient(new Point(padding, 0), new Point(padding + clockWidth, mainSize), (text, 0), (Mix(text, accent, .5), .55), (accent, 1))
-            : Solid(text);
+        IBrush inkBrush = Solid(text);
         IBrush accentBrush = Solid(accent);
         IBrush? dim = p.BlinkSeparator && now.Second % 2 == 1 ? Solid(Alpha(text, .22)) : null;
-        foreach (var line in fadePass ? [] : lines)
+        foreach (var line in lines)
         {
             var brush = line.Accent ? accentBrush : inkBrush;
             switch (line.Role)
@@ -1155,7 +1083,7 @@ public sealed class ClockFace : Panel
                     break;
             }
         }
-        if (indicatorY >= 0 && !fadePass) DrawIndicator(dc, accent, padding, clockWidth, indicatorY);
+        if (indicatorY >= 0) DrawIndicator(dc, accent, padding, clockWidth, indicatorY);
         if (poster) RenderPoster(dc, text, accent, inkBrush, dim);
         if (scriptLayout) RenderScript(dc, text, accent, inkBrush);
         if (overlayLayout) RenderOverlayLayout(dc, text, accent, dim);

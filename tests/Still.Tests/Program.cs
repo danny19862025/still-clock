@@ -68,7 +68,7 @@ try
     {
         var defaults = store.Load();
         True(!defaults.Locked && !defaults.ClickThrough && !defaults.LaunchAtLogin && !defaults.Topmost);
-        Equal("Neon", defaults.Preset); True(defaults.Glow);
+        Equal("Flip", defaults.Preset); True(!defaults.Glow);
     });
     Test("older settings files keep their look: new effects default off", () =>
     {
@@ -76,7 +76,7 @@ try
         File.WriteAllText(store.FilePath, "{\"Version\":1,\"Preset\":\"Glass\",\"Background\":\"Card\",\"TextColor\":\"#FF8080\"}");
         var loaded = store.Load();
         Equal("Glass", loaded.Preset); Equal("#FF8080", loaded.TextColor);
-        True(!loaded.Glow && !loaded.Gradient && !loaded.Scanlines && !loaded.BlinkSeparator);
+        True(!loaded.Glow && !loaded.Scanlines && !loaded.BlinkSeparator);
         Equal("None", loaded.Frame); Equal("None", loaded.SecondsIndicator); Equal(1d, loaded.Opacity);
     });
     Test("preferences persist appearance and physical display identity", () =>
@@ -90,7 +90,7 @@ try
     Test("damaged JSON is preserved and defaults recover", () =>
     {
         File.WriteAllText(store.FilePath, "{ broken");
-        Equal("Neon", store.Load().Preset); True(store.Notice != null);
+        Equal("Flip", store.Load().Preset); True(store.Notice != null);
         Equal("{ broken", File.ReadAllText(store.FilePath + ".damaged"));
     });
     Test("null and invalid fields normalize safely", () =>
@@ -137,7 +137,7 @@ finally { if (Directory.Exists(directory)) Directory.Delete(directory, true); }
 Test("poster layout: presets, normalization and older files", () =>
 {
     var poster = new Preferences(); poster.ApplyPreset("Poster");
-    Equal("Poster", poster.Layout); True(poster.Fade);
+    Equal("Poster", poster.Layout);
     poster.ApplyPreset("Neon"); Equal("Classic", poster.Layout);
     var bad = new Preferences { Layout = "Spiral" }; bad.Normalize(); Equal("Classic", bad.Layout);
     var legacy = System.Text.Json.JsonSerializer.Deserialize<Preferences>("{\"Preset\":\"Glass\"}")!; legacy.Normalize();
@@ -146,7 +146,7 @@ Test("poster layout: presets, normalization and older files", () =>
 Test("script layout: preset, clamped width and safe font fallback", () =>
 {
     var sig = new Preferences(); sig.ApplyPreset("Signature");
-    Equal("Script", sig.Layout); Equal("Segoe Script", sig.ScriptFont); True(!sig.Fade);
+    Equal("Script", sig.Layout); Equal("Segoe Script", sig.ScriptFont);
     var bad = new Preferences { Layout = "Script", Condense = 9, ScriptFont = "" }; bad.Normalize();
     Equal(1d, bad.Condense); Equal("Segoe Script", bad.ScriptFont);
     bad.Condense = double.NaN; bad.Normalize(); Equal(.6, bad.Condense);
@@ -154,7 +154,7 @@ Test("script layout: preset, clamped width and safe font fallback", () =>
 Test("overlay and arc presets select their layouts", () =>
 {
     var look = new Preferences(); look.ApplyPreset("Midnight"); Equal("Overlay", look.Layout);
-    look.ApplyPreset("Arc"); Equal("Arc", look.Layout); True(look.Fade);
+    look.ApplyPreset("Arc"); Equal("Arc", look.Layout);
 });
 Test("ordinal dates in English, plain dates elsewhere", () =>
 {
@@ -192,7 +192,7 @@ Test("typed hex colours: with or without #, short form, any case", () =>
 Test("split preset: bold accent hour layout on a flat panel", () =>
 {
     var split = new Preferences(); split.ApplyPreset("Split"); split.Normalize();
-    Equal("Split", split.Layout); Equal("Solid", split.Background); Equal("#FF006E", split.AccentColor);
+    Equal("Split", split.Layout); Equal("Solid", split.Background); Equal("#F0645A", split.AccentColor);
     True(split.Seconds && split.Date && !split.Weekday);
     split.ApplyPreset("Neon"); Equal("Classic", split.Layout);
     var odd = new Preferences { Layout = "Split" }; odd.Normalize(); Equal("Split", odd.Layout);

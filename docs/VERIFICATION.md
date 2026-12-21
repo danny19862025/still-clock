@@ -1,3 +1,11 @@
+## Version 3.0.0 validation
+
+- Windows 11: Release builds of the Windows and Linux/macOS apps succeeded with no warnings. All 50 core regression tests passed.
+- `Still.exe --verify` renders of every preset, the weather and calendar samples, all six Settings pages and About were inspected, with Settings also inspected in light mode.
+- UI automation drove the real Settings window with a throwaway profile: presets, all layouts, background and glow options, hex entry, calendar, weather, lock and restore, appearance and About.
+- The Linux Settings, About and preset renders were inspected from a Windows run of the Avalonia app, with its Unix-only file permission call removed in a scratch copy.
+- Not exercised: the app on a real Linux or macOS desktop, dragging and the scale grip, and the installer build.
+
 ## Version 2.8.1 validation
 
 - Windows 11: Release builds of the Windows and Linux apps succeeded. All 50 core regression tests passed, including short place names.

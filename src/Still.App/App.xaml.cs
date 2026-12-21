@@ -29,7 +29,7 @@ public partial class ClockApplication : Application
         if (!first) { System.Windows.MessageBox.Show("Still is already running. Use its clock icon in the notification area to open Settings or unlock it.", "Still"); Shutdown(); return; }
         started = true;
         Preferences = Store.Load();
-        if (e.Args.Contains("--verify")) Preferences.ApplyPreset("Neon");
+        if (e.Args.Contains("--verify")) Preferences.ApplyPreset("Flip");
         if (!AppFonts.IsAvailable(Preferences.Font)) Preferences.Font = "Segoe UI";
         // Read our per-user Run entry rather than trusting a stale JSON preference.
         Preferences.LaunchAtLogin = LoginEnabled();
@@ -166,7 +166,7 @@ public partial class ClockApplication : Application
     {
         using var stream = GetResourceStream(new Uri("pack://application:,,,/still.ico")).Stream;
         trayIcon = new System.Drawing.Icon(stream);
-        tray = new Forms.NotifyIcon { Icon = trayIcon, Text = "Still • futuristic desktop clock", Visible = true };
+        tray = new Forms.NotifyIcon { Icon = trayIcon, Text = "Still", Visible = true };
         var menu = new Forms.ContextMenuStrip();
         menu.Items.Add("Settings…", null, (_, _) => Dispatcher.Invoke(OpenSettings));
         var show = menu.Items.Add("Hide clock", null, (_, _) => Dispatcher.Invoke(ToggleVisibility));
@@ -231,8 +231,8 @@ public partial class ClockApplication : Application
     {
         string dir = Path.Combine(AppContext.BaseDirectory, "screenshots"); Directory.CreateDirectory(dir);
         // Every preset, plus Flip with always-on-top on (it shows a pin) and in 12-hour time.
-        var renders = Preferences.Presets.Select(name => (name, file: name.ToLowerInvariant(), extra: ""))
-            .Append(("Flip", "flip-pinned-12h", "pinned")).Append(("Flip Light", "flip-light-calendar", "calendar")).Append(("Neon", "neon-weather", "weather")).Append(("Flip Light", "flip-light-weather-right", "weather-right"));
+        var renders = Preferences.Presets.Select(name => (name, file: "preset-" + name.ToLowerInvariant().Replace(' ', '-'), extra: ""))
+            .Append(("Flip", "flip-pinned-12h", "pinned")).Append(("Flip Light", "flip-light-calendar", "calendar")).Append(("Neon", "weather-neon", "weather")).Append(("Flip Light", "weather-flip-light", "weather-right"));
         // A fixed sample forecast, so the weather renders never depend on the network.
         var sampleWeather = new WeatherReport(25.5, 2, true, new DateTime(2026, 11, 12, 5, 37, 0), new DateTime(2026, 11, 12, 19, 59, 0), 61, 21.6, 12.4, "NNE", "Sydney", new DateTime(2026, 11, 12, 9, 40, 0));
         foreach (var (preset, file, extra) in renders)
@@ -242,15 +242,22 @@ public partial class ClockApplication : Application
             if (extra == "calendar") p.ShowCalendar = true;
             if (extra.StartsWith("weather")) { p.ShowWeather = true; p.WeatherPlacement = extra == "weather-right" ? "Right" : "Below"; WeatherState.Set(sampleWeather, "Sample forecast"); }
             var face = new ClockFace(); face.Update(p, new DateTime(2026, 11, 12, 9, 41, 28));
-            var background = new Border { Background = new LinearGradientBrush(Color.FromRgb(8, 14, 30), Color.FromRgb(40, 18, 60), 35), Padding = new Thickness(48), Child = face };
+            var background = new Border { Background = Ui.Stage, Padding = new Thickness(48), Child = face };
             background.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity)); background.Arrange(new Rect(background.DesiredSize)); background.UpdateLayout();
             SaveVisual(background, Path.Combine(dir, file + ".png"));
         }
         OpenSettings(); settings!.UpdateLayout();
-        SaveVisual(settings.Content as FrameworkElement ?? settings, Path.Combine(dir, "settings.png"));
-        settings.Go("Weather"); settings.UpdateLayout();
-        SaveVisual(settings.Content as FrameworkElement ?? settings, Path.Combine(dir, "settings-weather.png"));
-        settings.Go("Theme");
+        foreach (string page in new[] { "Style", "Effects", "Calendar", "Weather", "Advanced", "Theme" })
+        {
+            Preferences.ShowCalendar = false; Preferences.ShowWeather = page == "Weather"; Preferences.WeatherPlacement = "Right";
+            Apply(); settings.Go(page); settings.UpdateLayout();
+            SaveVisual((FrameworkElement)settings.Content, Path.Combine(dir, page == "Theme" ? "settings.png" : $"settings-{page.ToLowerInvariant()}.png"));
+        }
+        // The same window with a calendar and weather in the preview.
+        Preferences.ApplyPreset("Poster"); Preferences.ShowCalendar = Preferences.ShowWeather = true;
+        Preferences.CalendarStyle = "Week"; Preferences.WeatherPlacement = "Right";
+        Apply(); settings.Go("Theme"); settings.UpdateLayout();
+        SaveVisual((FrameworkElement)settings.Content, Path.Combine(dir, "settings-overview.png"));
         OpenAbout(); about!.UpdateLayout();
         SaveVisual(about.Content as FrameworkElement ?? about, Path.Combine(dir, "about.png"));
         if (Environment.GetCommandLineArgs().Contains("--verify")) { ExitApp(); return; }

@@ -42,7 +42,7 @@ public partial class ClockApplication : Application
         var args = lifetime.Args ?? [];
         started = true;
         Preferences = Store.Load();
-        if (Program.Verify) Preferences.ApplyPreset("Neon");
+        if (Program.Verify) Preferences.ApplyPreset("Flip");
         // Read the autostart entry rather than trusting a stale JSON preference.
         Preferences.LaunchAtLogin = LinuxDesktop.LoginEnabled();
         Ui.Apply(this, args.Contains("--light") ? "Light" : Preferences.UiTheme);
@@ -187,7 +187,7 @@ public partial class ClockApplication : Application
         Item("Buy Me a Coffee…", () => AboutWindow.Open(Links.Coffee));
         menu.Items.Add(new NativeMenuItemSeparator());
         Item("Exit Still", ExitApp);
-        tray = new TrayIcon { Icon = AppIcon, ToolTipText = "Still • futuristic desktop clock", Menu = menu, IsVisible = true };
+        tray = new TrayIcon { Icon = AppIcon, ToolTipText = "Still", Menu = menu, IsVisible = true };
         tray.Clicked += (_, _) => OpenSettings();
         TrayIcon.SetIcons(this, [tray]);
     }
@@ -243,14 +243,10 @@ public partial class ClockApplication : Application
             var face = new ClockFace(); face.Update(p, new DateTime(2026, 11, 12, 9, 41, 28));
             var background = new Border
             {
-                Background = new LinearGradientBrush
-                {
-                    StartPoint = new RelativePoint(0, 0, RelativeUnit.Relative), EndPoint = new RelativePoint(1, .7, RelativeUnit.Relative),
-                    GradientStops = { new GradientStop(Color.FromRgb(8, 14, 30), 0), new GradientStop(Color.FromRgb(40, 18, 60), 1) }
-                },
+                Background = Ui.Stage,
                 Padding = new Thickness(48), Child = face, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top
             };
-            SaveVisual(background, Path.Combine(dir, preset.ToLowerInvariant().Replace(' ', '-') + ".png"));
+            SaveVisual(background, Path.Combine(dir, "preset-" + preset.ToLowerInvariant().Replace(' ', '-') + ".png"));
         }
         OpenSettings();
         await System.Threading.Tasks.Task.Delay(1500);

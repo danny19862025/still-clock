@@ -2,23 +2,26 @@ namespace Still.Core;
 
 /// <summary>
 /// Colours for the Settings and About windows (not the clock itself). Values are #RRGGBB or #AARRGGBB.
-/// The live preview stage and preset cards stay dark in both modes: they stand in for a wallpaper.
+/// Neutral greys with one accent, the amber of the Flip clock's weekday.
 /// </summary>
 public sealed record UiPalette(
     bool IsLight,
     string Window, string Titlebar, string Control, string Hover, string Border, string Line,
-    string Ink, string Muted, string Accent, string OnAccent, string Warning, string SelectedTint, string Scrollbar)
+    string Ink, string Muted, string Accent, string OnAccent, string Warning, string SelectedTint, string Track)
 {
-    public static readonly UiPalette Dark = new(false,
-        Window: "#05080F", Titlebar: "#070C16", Control: "#0A1220", Hover: "#0D2B3D", Border: "#1D3448", Line: "#162838",
-        Ink: "#E6F7FF", Muted: "#7F9BB0", Accent: "#00E5FF", OnAccent: "#000000", Warning: "#FF2BD6",
-        SelectedTint: "#1C00E5FF", Scrollbar: "#1D3448");
+    /// <summary>The flat backdrop behind clock previews, in both modes. It stands in for a wallpaper.</summary>
+    public const string Stage = "#4A4E51";
 
-    // Accent is a deeper cyan so text and focus rings keep at least 4.5:1 contrast on white.
+    public static readonly UiPalette Dark = new(false,
+        Window: "#1B1B1B", Titlebar: "#222222", Control: "#2A2A2A", Hover: "#353535", Border: "#4A4A4A", Line: "#303030",
+        Ink: "#F1F1F0", Muted: "#A8A8A5", Accent: "#E8A92C", OnAccent: "#1B1B1B", Warning: "#FF8F80",
+        SelectedTint: "#353535", Track: "#6E6E6E");
+
+    // Accent is a deeper amber so text and focus rings keep at least 4.5:1 contrast on white.
     public static readonly UiPalette Light = new(true,
-        Window: "#F3F6FA", Titlebar: "#FFFFFF", Control: "#FFFFFF", Hover: "#E2F4F8", Border: "#C3D1DD", Line: "#D5DFE8",
-        Ink: "#0B1A26", Muted: "#4E6577", Accent: "#00778A", OnAccent: "#FFFFFF", Warning: "#B0127F",
-        SelectedTint: "#1A00778A", Scrollbar: "#B5C4D1");
+        Window: "#FAFAFA", Titlebar: "#F0F0F0", Control: "#FFFFFF", Hover: "#E6E6E6", Border: "#BDBDBD", Line: "#DEDEDE",
+        Ink: "#1C1C1C", Muted: "#5C5C5C", Accent: "#8A5A00", OnAccent: "#FFFFFF", Warning: "#B3261E",
+        SelectedTint: "#DEDEDE", Track: "#8A8A8A");
 
     /// <summary>Resolves a <see cref="Preferences.UiTheme"/> value; System follows the platform's light/dark setting.</summary>
     public static UiPalette For(string? mode, bool systemPrefersLight) => mode switch

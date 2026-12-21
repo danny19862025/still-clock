@@ -57,6 +57,7 @@ public static class Program
         .ConfigureFonts(fonts => fonts.AddFontCollection(new Avalonia.Media.Fonts.EmbeddedFontCollection(
             new Uri("fonts:Still", UriKind.Absolute), new Uri("avares://still/Assets/Fonts", UriKind.Absolute))))
         .With(new X11PlatformOptions { WmClass = "still" })
+        .With(new MacOSPlatformOptions { ShowInDock = false })
         .LogToTrace();
 
     /// <summary>A second launch asks the running clock to unlock and show Settings, then exits.</summary>

@@ -21,6 +21,8 @@ public static class UpdateChecker
     public const string LatestApi = "https://api.github.com/repos/danny19862025/still-clock/releases/latest";
     public const string InstallerName = "Still-Setup-win-x64.exe";
     public const string LinuxArchiveName = "Still-linux-x64.tar.gz";
+    public const string MacArm64DmgName = "Still-macos-arm64.dmg";
+    public const string MacX64DmgName = "Still-macos-x64.dmg";
     private const string DownloadPrefix = "https://github.com/danny19862025/still-clock/releases/download/";
     private const long MaxInstallerBytes = 300L * 1024 * 1024;
 

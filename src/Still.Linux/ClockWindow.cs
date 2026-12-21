@@ -78,7 +78,7 @@ public sealed class ClockWindow : Window
         KeyDown += (_, e) =>
         {
             if (e.Key == Key.Escape) app.Unlock();
-            if (e.Key == Key.F2 || (e.Key == Key.OemComma && e.KeyModifiers == KeyModifiers.Control)) app.OpenSettings();
+            if (e.Key == Key.F2 || (e.Key == Key.OemComma && (e.KeyModifiers == KeyModifiers.Control || e.KeyModifiers == KeyModifiers.Meta))) app.OpenSettings();
         };
     }
 

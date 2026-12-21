@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "2.8.1"
+  #define AppVersion "2.9.0"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\artifacts\Still-win-x64"

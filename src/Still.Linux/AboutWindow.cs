@@ -103,7 +103,8 @@ public sealed class AboutWindow : Window
     public static void Open(string url)
     {
         if (!url.StartsWith("https://", StringComparison.Ordinal)) return;
-        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("xdg-open", url) { UseShellExecute = false }); }
+        string opener = OperatingSystem.IsMacOS() ? "open" : "xdg-open";
+        try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(opener, url) { UseShellExecute = false }); }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { }
     }
 
@@ -122,7 +123,10 @@ public sealed class AboutWindow : Window
                 latest = release;
                 download.Content = $"_Get Still {release.Version.ToString(3)}";
                 download.IsVisible = true;
-                SetStatus(UpdateChecker.Summary(release, CurrentVersion) + $" Download {UpdateChecker.LinuxArchiveName}, extract it and run ./install.sh to update.", false);
+                string how = OperatingSystem.IsMacOS()
+                    ? $" Download {(System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture == System.Runtime.InteropServices.Architecture.Arm64 ? UpdateChecker.MacArm64DmgName : UpdateChecker.MacX64DmgName)}, open it and drag Still to Applications to update."
+                    : $" Download {UpdateChecker.LinuxArchiveName}, extract it and run ./install.sh to update.";
+                SetStatus(UpdateChecker.Summary(release, CurrentVersion) + how, false);
             }
             else SetStatus(UpdateChecker.Summary(release, CurrentVersion), false);
         }

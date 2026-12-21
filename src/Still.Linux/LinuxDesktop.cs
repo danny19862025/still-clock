@@ -54,25 +54,64 @@ internal static class LinuxDesktop
         return list;
     }
 
-    // ---- XDG autostart ----
+    // ---- Autostart (XDG on Linux, LaunchAgent on macOS) ----
     private static string AutostartFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "autostart", "still.desktop");
+    private static string LaunchAgentFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "LaunchAgents", "io.github.danny19862025.still.plist");
     private static string Executable => Environment.ProcessPath ?? "still";
     private static string ExecLine => "Exec=\"" + Executable.Replace("\\", "\\\\").Replace("\"", "\\\"").Replace("`", "\\`").Replace("$", "\\$") + "\"";
+    private static string EscapeXml(string s) => s.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace("\"", "&quot;").Replace("'", "&apos;");
 
     internal static bool LoginEnabled()
     {
-        try { return File.Exists(AutostartFile) && File.ReadLines(AutostartFile).Contains(ExecLine); }
+        try
+        {
+            if (OperatingSystem.IsMacOS())
+                return File.Exists(LaunchAgentFile) && File.ReadAllText(LaunchAgentFile).Contains($"<string>{EscapeXml(Executable)}</string>", StringComparison.Ordinal);
+            return File.Exists(AutostartFile) && File.ReadLines(AutostartFile).Contains(ExecLine);
+        }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
     }
 
     internal static void SetLogin(bool enabled)
     {
+        if (OperatingSystem.IsMacOS())
+        {
+            if (!enabled) { if (File.Exists(LaunchAgentFile)) File.Delete(LaunchAgentFile); return; }
+            Directory.CreateDirectory(Path.GetDirectoryName(LaunchAgentFile)!);
+            File.WriteAllText(LaunchAgentFile, string.Join('\n',
+                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+                "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">",
+                "<plist version=\"1.0\">",
+                "<dict>",
+                "  <key>Label</key>",
+                "  <string>io.github.danny19862025.still</string>",
+                "  <key>ProgramArguments</key>",
+                "  <array>",
+                $"    <string>{EscapeXml(Executable)}</string>",
+                "  </array>",
+                "  <key>RunAtLoad</key>",
+                "  <true/>",
+                "</dict>",
+                "</plist>", ""));
+            return;
+        }
         if (!enabled) { if (File.Exists(AutostartFile)) File.Delete(AutostartFile); return; }
         Directory.CreateDirectory(Path.GetDirectoryName(AutostartFile)!);
         File.WriteAllText(AutostartFile, string.Join('\n',
             "[Desktop Entry]", "Type=Application", "Name=Still", "Comment=Futuristic desktop clock", ExecLine,
             "Icon=still", "Terminal=false", "X-GNOME-Autostart-enabled=true", "X-KDE-autostart-after=panel", ""));
     }
+
+    // ---- macOS AppKit window hints via ObjC runtime ----
+    [DllImport("/usr/lib/libobjc.dylib", EntryPoint = "objc_getClass")] private static extern IntPtr ObjcGetClass(string name);
+    [DllImport("/usr/lib/libobjc.dylib", EntryPoint = "sel_registerName")] private static extern IntPtr SelRegisterName(string name);
+    [DllImport("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")] private static extern void ObjcSendVoid(IntPtr receiver, IntPtr selector);
+    [DllImport("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")] private static extern IntPtr ObjcSendPtr(IntPtr receiver, IntPtr selector);
+    [DllImport("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")] private static extern void ObjcSendByte(IntPtr receiver, IntPtr selector, byte value);
+    [DllImport("/usr/lib/libobjc.dylib", EntryPoint = "objc_msgSend")] private static extern void ObjcSendUlong(IntPtr receiver, IntPtr selector, ulong value);
+
+    private static IntPtr NSWindowHandle(Window window) =>
+        window.TryGetPlatformHandle() is { HandleDescriptor: "NSWindow" } handle ? handle.Handle : IntPtr.Zero;
 
     // ---- X11 window hints (Avalonia runs through X11/XWayland) ----
     [DllImport("libX11.so.6")] private static extern IntPtr XOpenDisplay(IntPtr name);
@@ -107,6 +146,19 @@ internal static class LinuxDesktop
     /// <summary>Keeps the widget out of the taskbar, pager and Alt+Tab, and on every virtual desktop.</summary>
     internal static void ApplyWidgetHints(Window window)
     {
+        if (OperatingSystem.IsMacOS())
+        {
+            IntPtr nsWindow = NSWindowHandle(window);
+            if (nsWindow == IntPtr.Zero) return;
+            try
+            {
+                // CanJoinAllSpaces (1 << 0) | Stationary (1 << 4) | IgnoresCycle (1 << 6)
+                ObjcSendUlong(nsWindow, SelRegisterName("setCollectionBehavior:"), (1UL << 0) | (1UL << 4) | (1UL << 6));
+                ObjcSendByte(nsWindow, SelRegisterName("setHasShadow:"), 0);
+            }
+            catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { }
+            return;
+        }
         IntPtr d = Connection(), w = Xid(window);
         if (d == IntPtr.Zero || w == IntPtr.Zero) return;
         try
@@ -128,6 +180,7 @@ internal static class LinuxDesktop
     /// </summary>
     internal static void PinToAllDesktopsOnKde()
     {
+        if (OperatingSystem.IsMacOS()) return;
         string desktop = Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "";
         if (!desktop.Contains("KDE", StringComparison.OrdinalIgnoreCase)) return;
         int pid = Environment.ProcessId;
@@ -171,6 +224,22 @@ internal static class LinuxDesktop
     /// </summary>
     internal static void BringToFront(Window window, bool activate)
     {
+        if (OperatingSystem.IsMacOS())
+        {
+            try
+            {
+                if (activate)
+                {
+                    IntPtr nsAppClass = ObjcGetClass("NSApplication");
+                    IntPtr sharedApp = nsAppClass != IntPtr.Zero ? ObjcSendPtr(nsAppClass, SelRegisterName("sharedApplication")) : IntPtr.Zero;
+                    if (sharedApp != IntPtr.Zero) ObjcSendByte(sharedApp, SelRegisterName("activateIgnoringOtherApps:"), 1);
+                }
+                IntPtr nsWindow = NSWindowHandle(window);
+                if (nsWindow != IntPtr.Zero) ObjcSendVoid(nsWindow, SelRegisterName("orderFrontRegardless"));
+            }
+            catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { }
+            return;
+        }
         IntPtr d = Connection(), w = Xid(window);
         if (d == IntPtr.Zero || w == IntPtr.Zero) return;
         try
@@ -185,6 +254,7 @@ internal static class LinuxDesktop
     /// <summary>Before the widget is mapped: ask to be placed on all virtual desktops (EWMH honours this at map time).</summary>
     internal static void PrepareWidget(Window window)
     {
+        if (OperatingSystem.IsMacOS()) return;
         IntPtr d = Connection(), w = Xid(window);
         if (d == IntPtr.Zero || w == IntPtr.Zero) return;
         try
@@ -210,9 +280,20 @@ internal static class LinuxDesktop
         XSendEvent(d, XDefaultRootWindow(d), false, new IntPtr((1 << 20) | (1 << 19)), ref message);
     }
 
-    /// <summary>Click-through: an empty X11 input shape passes the pointer to windows beneath. Returns false if unavailable.</summary>
+    /// <summary>Click-through: an empty X11 input shape on Linux, or NSWindow.ignoresMouseEvents on macOS. Returns false if unavailable.</summary>
     internal static bool SetClickThrough(Window window, bool clickThrough)
     {
+        if (OperatingSystem.IsMacOS())
+        {
+            IntPtr nsWindow = NSWindowHandle(window);
+            if (nsWindow == IntPtr.Zero) return !clickThrough;
+            try
+            {
+                ObjcSendByte(nsWindow, SelRegisterName("setIgnoresMouseEvents:"), (byte)(clickThrough ? 1 : 0));
+                return true;
+            }
+            catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return !clickThrough; }
+        }
         IntPtr d = Connection(), w = Xid(window);
         if (d == IntPtr.Zero || w == IntPtr.Zero) return !clickThrough;
         try

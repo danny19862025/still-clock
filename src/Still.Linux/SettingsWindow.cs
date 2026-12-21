@@ -110,7 +110,7 @@ public sealed class SettingsWindow : Window
             string name = Pages[i];
             var button = new Button { Content = $"0{i + 1} {name.ToUpperInvariant()}", FontFamily = Mono, Margin = new Thickness(0, 0, 3, 0), Padding = new Thickness(2, 11), FontSize = 11, BorderThickness = new Thickness(0, 0, 0, 2), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center, CornerRadius = new CornerRadius(0) };
             AutomationProperties.SetName(button, name);
-            ToolTip.SetTip(button, $"Ctrl+{i + 1}");
+            ToolTip.SetTip(button, $"{(OperatingSystem.IsMacOS() ? "Cmd" : "Ctrl")}+{i + 1}");
             button.Click += (_, _) => ShowPage(name); nav.Children.Add(button); navigation[name] = button;
         }
         scroll.Content = panel; scroll.VerticalScrollBarVisibility = ScrollBarVisibility.Auto; scroll.HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled;
@@ -136,7 +136,7 @@ public sealed class SettingsWindow : Window
         {
             if (e.Key == Key.Escape) { Close(); e.Handled = true; }
             if (e.Key == Key.F1) { app.OpenAbout(); e.Handled = true; }
-            if (e.KeyModifiers == KeyModifiers.Control && e.Key >= Key.D1 && e.Key < Key.D1 + Pages.Length)
+            if ((e.KeyModifiers == KeyModifiers.Control || e.KeyModifiers == KeyModifiers.Meta) && e.Key >= Key.D1 && e.Key < Key.D1 + Pages.Length)
             { ShowPage(Pages[e.Key - Key.D1]); e.Handled = true; }
         };
         app.Updated += OnUpdated;
@@ -340,7 +340,7 @@ public sealed class SettingsWindow : Window
         }
         panel.Children.Add(palettes);
 
-        Section("Share a theme", "Copy your look as text to keep a backup or send to a friend. Themes work between the Windows and Linux versions. Position and desktop behaviour stay on this computer.");
+        Section("Share a theme", "Copy your look as text to keep a backup or send to a friend. Themes work between the Windows, Linux and macOS versions. Position and desktop behaviour stay on this computer.");
         var share = new UniformGrid { Columns = 2 };
         var feedback = Copy(""); feedback.Margin = new Thickness(0, 4, 0, 0);
         var copy = new Button { Content = "Copy theme", Margin = new Thickness(0, 0, 8, 0), HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Center };
@@ -566,7 +566,9 @@ public sealed class SettingsWindow : Window
         Section("Startup");
         var login = Check("Launch Still when I log in", P.LaunchAtLogin, v => app.SetLogin(v));
         login.IsCheckedChanged += (_, _) => { if (syncing) return; syncing = true; login.IsChecked = P.LaunchAtLogin; syncing = false; UpdateStatus(); };
-        panel.Children.Add(Copy("Optional and off initially. Adds an autostart entry in ~/.config/autostart that points at this copy of Still. No root access is needed."));
+        panel.Children.Add(Copy(OperatingSystem.IsMacOS()
+            ? "Optional and off initially. Adds a LaunchAgent in ~/Library/LaunchAgents that points at this copy of Still. No administrator access is needed."
+            : "Optional and off initially. Adds an autostart entry in ~/.config/autostart that points at this copy of Still. No root access is needed."));
         Section("Your displays");
         foreach (var d in LinuxDesktop.Displays(app.Clock))
         {
@@ -575,7 +577,7 @@ public sealed class SettingsWindow : Window
             panel.Children.Add(button);
         }
         panel.Children.Add(Copy("Position is remembered per saved display. If that display disconnects, Still moves to the primary display and stays within its working area."));
-        Section("About Still", $"Still {AboutWindow.CurrentVersion.ToString(3)} · A futuristic desktop clock for Linux by {Links.Author}\nAvalonia port of the Windows app, inspired by HTML Clock for Plasma by Marcin Orlowski (MIT). Bundled fonts are under the SIL Open Font License. See THIRD-PARTY-NOTICES.md for attribution.");
+        Section("About Still", $"Still {AboutWindow.CurrentVersion.ToString(3)} · A futuristic desktop clock for {(OperatingSystem.IsMacOS() ? "macOS" : "Linux")} by {Links.Author}\nAvalonia port of the Windows app, inspired by HTML Clock for Plasma by Marcin Orlowski (MIT). Bundled fonts are under the SIL Open Font License. See THIRD-PARTY-NOTICES.md for attribution.");
         var aboutButton = new Button { Content = "About, updates and support…" };
         aboutButton.Click += (_, _) => app.OpenAbout();
         panel.Children.Add(aboutButton);

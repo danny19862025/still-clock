@@ -19,7 +19,7 @@ public sealed partial class SettingsWindow
         if (subtitle != null) Note(subtitle);
     }
 
-    private void Note(string text) { var t = Copy(text); t.Margin = new Thickness(0, 0, 0, 8); panel.Children.Add(t); }
+    private TextBlock Note(string text) { var t = Copy(text); t.Margin = new Thickness(0, 0, 0, 8); panel.Children.Add(t); return t; }
 
     private void Row(string name, Control content, Control target)
     {

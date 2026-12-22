@@ -11,6 +11,7 @@ namespace Still.Linux;
 public sealed partial class SettingsWindow
 {
     private CancellationTokenSource? placeSearch;
+    private TextBlock? weatherStatus;
 
     private void WeatherPage()
     {
@@ -19,7 +20,7 @@ public sealed partial class SettingsWindow
         Note($"While this is on, Still gets a forecast from {Weather.Provider} every 15 minutes. It is free and needs no account. Only the location below is sent.");
         if (P.ShowWeather)
         {
-            Note(WeatherState.Status);
+            weatherStatus = Note(WeatherState.Status);
             var refresh = new Button { Content = "_Refresh now" };
             refresh.Click += async (_, _) => { if (app.Forecasts != null) await app.Forecasts.RefreshAsync(); };
             panel.Children.Add(refresh);

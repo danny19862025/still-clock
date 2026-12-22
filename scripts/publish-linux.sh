@@ -14,6 +14,8 @@ python3 tests/install_no_start.py
 
 "$dotnet" build tests/Still.Tests -c Release --disable-build-servers -m:1
 "$dotnet" tests/Still.Tests/bin/Release/net10.0/Still.Tests.dll
+"$dotnet" build tests/Still.Linux.Tests -c Release --disable-build-servers -m:1
+"$dotnet" tests/Still.Linux.Tests/bin/Release/net10.0/Still.Linux.Tests.dll
 
 name="Still-$runtime"
 out="$root/artifacts/$name"

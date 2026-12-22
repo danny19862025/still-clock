@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/still-core"]
+
+[workspace.package]
+version = "4.0.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/danny19862025/still-clock"
+
+[workspace.dependencies]
+still-core = { path = "crates/still-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "std", "serde"] }
+
+[profile.release]
+lto = "thin"
+strip = true
+panic = "abort"

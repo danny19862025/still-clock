@@ -1,0 +1,18 @@
+[package]
+name = "still-face"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Lays out and paints the Still clock face"
+
+[dependencies]
+still-core.workspace = true
+chrono.workspace = true
+tiny-skia = "0.12"
+ttf-parser = "0.25"
+rustybuzz = "0.20"
+memmap2 = "0.9"
+
+[dev-dependencies]
+serde_json.workspace = true

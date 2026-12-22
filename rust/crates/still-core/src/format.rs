@@ -55,7 +55,7 @@ fn value(token: &str, t: NaiveDateTime, p: &Preferences, c: &Culture) -> String 
         "second" => format!("{:02}", t.second()),
         "ampm" if !p.hour24 => c.ampm(t).to_string(),
         "weekday" => c.day(t.date()).to_string(),
-        "day" => format!("{:02}", t.day()),
+        "day" => format!("{:02}", c.day_number(t.date())),
         "month" => c.month(t.date()).to_string(),
         "year" => c.year(t.date()),
         "date" => long_date(t.date(), c),
@@ -74,7 +74,7 @@ pub fn hour_minute(t: NaiveDateTime, p: &Preferences) -> String {
 
 /// "12 November 2026"
 pub fn long_date(d: NaiveDate, c: &Culture) -> String {
-    format!("{} {} {}", d.day(), c.dated_month(d), c.year(d))
+    format!("{} {} {}", c.day_number(d), c.dated_month(d), c.year(d))
 }
 
 pub fn needs_seconds(p: &Preferences) -> bool {
@@ -93,7 +93,7 @@ pub fn date_parts(d: NaiveDate, p: &Preferences, c: &Culture) -> (String, String
     };
     let date = match p.date_style.as_str() {
         _ if !p.date => String::new(),
-        "Short" => format!("{} {}", d.day(), c.dated_short_month(d)),
+        "Short" => format!("{} {}", c.day_number(d), c.dated_short_month(d)),
         "ISO" => d.format("%Y-%m-%d").to_string(),
         "Numeric" => c.numeric_date(d),
         _ => long_date(d, c),
@@ -127,7 +127,7 @@ pub fn stacked_time(t: NaiveDateTime, p: &Preferences, c: &Culture) -> (String, 
 
 /// "September 28, 2026" where the region writes the month first; "28 September 2026" elsewhere.
 pub fn full_date(d: NaiveDate, c: &Culture) -> String {
-    if c.month_first { format!("{} {}, {}", c.dated_month(d), d.day(), c.year(d)) } else { long_date(d, c) }
+    if c.month_first { format!("{} {}, {}", c.dated_month(d), c.day_number(d), c.year(d)) } else { long_date(d, c) }
 }
 
 /// "27th February 2026" in English; "27 Februar 2026" in other languages.

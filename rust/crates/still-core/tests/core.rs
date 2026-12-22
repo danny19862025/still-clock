@@ -210,10 +210,14 @@ fn forecast(time: &str, code: i32, is_day: i32) -> String {
     let t = at(2026, 1, 2, 20, 5, 6); let d = t.date(); let mut wrong = vec![];
     for line in include_str!("regions.txt").lines() {
         let name = line.split('|').next().unwrap(); let c = Culture::named(name);
-        let ours = format!("{name}|{}|{} {}|{} {} {}|{}|{}", format::long_date(d, &c), d.day(), c.dated_short_month(d), c.short_day(d), c.month(d), c.day(d), c.ampm(t), c.numeric_date(d));
+        let ours = format!("{name}|{}|{} {}|{} {} {}|{}|{}", format::long_date(d, &c), c.day_number(d), c.dated_short_month(d), c.short_day(d), c.month(d), c.day(d), c.ampm(t), c.numeric_date(d));
         // .NET repeats an invisible right-to-left mark in Arabic numeric dates.
         let visible = |s: &str| s.replace('\u{200f}', "");
         if visible(&ours) != visible(line) { wrong.push(format!("{line}\n{ours}")); }
     }
     assert!(wrong.is_empty(), "{}\n{}", wrong.len(), wrong.join("\n"));
+}
+#[test] fn persian_new_years() {
+    let fa = Culture::named("fa_IR");
+    for (d, y) in [(day(2025, 3, 21), "1404"), (day(2026, 3, 21), "1405"), (day(2029, 3, 20), "1408"), (day(2030, 3, 21), "1409")] { assert_eq!((fa.day_number(d), fa.year(d).as_str(), fa.day_number(d.pred_opt().unwrap()) >= 29), (1, y, true), "{d}"); }
 }

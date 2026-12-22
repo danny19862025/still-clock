@@ -73,16 +73,24 @@ impl Culture {
 
     pub fn day(&self, d: NaiveDate) -> &'static str { self.days[d.weekday().num_days_from_sunday() as usize] }
     pub fn short_day(&self, d: NaiveDate) -> &'static str { self.short_days[d.weekday().num_days_from_sunday() as usize] }
-    pub fn month(&self, d: NaiveDate) -> &'static str { self.months[d.month0() as usize] }
-    pub fn short_month(&self, d: NaiveDate) -> &'static str { self.short_months[d.month0() as usize] }
-    pub fn dated_month(&self, d: NaiveDate) -> &'static str { self.dated_months[d.month0() as usize] }
-    pub fn dated_short_month(&self, d: NaiveDate) -> &'static str { self.dated_short_months[d.month0() as usize] }
-    pub fn year(&self, d: NaiveDate) -> String { format!("{:04}", d.year() + self.year_offset) }
+    pub fn month(&self, d: NaiveDate) -> &'static str { self.months[self.parts(d).1 as usize - 1] }
+    pub fn short_month(&self, d: NaiveDate) -> &'static str { self.short_months[self.parts(d).1 as usize - 1] }
+    pub fn dated_month(&self, d: NaiveDate) -> &'static str { self.dated_months[self.parts(d).1 as usize - 1] }
+    pub fn dated_short_month(&self, d: NaiveDate) -> &'static str { self.dated_short_months[self.parts(d).1 as usize - 1] }
+    pub fn year(&self, d: NaiveDate) -> String { format!("{:04}", self.parts(d).0) }
+    /// Day of the month in the region's own calendar.
+    pub fn day_number(&self, d: NaiveDate) -> u32 { self.parts(d).2 }
+
+    /// Year, month and day in the region's calendar.
+    fn parts(&self, d: NaiveDate) -> (i32, u32, u32) {
+        if matches!(self.name, "fa_IR" | "fa_AF" | "ps_AF" | "uz_AF" | "ckb_IR" | "lrc_IR" | "mzn_IR") { persian(d) } else { (d.year() + self.year_offset, d.month(), d.day()) }
+    }
     pub fn ampm(&self, t: NaiveDateTime) -> &'static str { if t.hour() < 12 { self.am } else { self.pm } }
     pub fn is_english(&self) -> bool { self.name.starts_with("en_") }
 
     /// The regional all-number date, such as 11/12/2026 or 12.11.2026.
     pub fn numeric_date(&self, d: NaiveDate) -> String {
+        let (year, month, day) = self.parts(d);
         let mut out = String::new();
         let mut chars = self.numeric.chars().peekable();
         while let Some(c) = chars.next() {
@@ -91,15 +99,15 @@ impl Culture {
                 run += 1;
             }
             match (c, run) {
-                ('d', 1) => out += &d.day().to_string(),
-                ('d', _) => out += &format!("{:02}", d.day()),
-                ('M', 1) => out += &d.month().to_string(),
-                ('M', 2) => out += &format!("{:02}", d.month()),
+                ('d', 1) => out += &day.to_string(),
+                ('d', _) => out += &format!("{day:02}"),
+                ('M', 1) => out += &month.to_string(),
+                ('M', 2) => out += &format!("{month:02}"),
                 ('M', _) => out += self.dated_short_month(d),
-                ('y', 1 | 2) => out += &format!("{:02}", (d.year() + self.year_offset) % 100),
+                ('y', 1 | 2) => out += &format!("{:02}", year % 100),
                 ('y', _) => out += &self.year(d),
                 ('\'', _) => out.extend(chars.by_ref().take_while(|&q| q != '\'')),
-                ('g', _) => {}
+                ('g', _) => out += if self.year_offset > 0 { "พ.ศ." } else if year < 1900 { "AP" } else { "" },
                 _ => out.push(c),
             }
         }
@@ -109,4 +117,17 @@ impl Culture {
 
 fn weekday(from_sunday: usize) -> Weekday {
     [Weekday::Sun, Weekday::Mon, Weekday::Tue, Weekday::Wed, Weekday::Thu, Weekday::Fri, Weekday::Sat][from_sunday % 7]
+}
+
+/// The Solar Hijri date, used in Iran and Afghanistan (33-year leap cycle, valid for this era).
+fn persian(d: NaiveDate) -> (i32, u32, u32) {
+    // Days since 1 Farvardin 1399 (20 March 2020); 1399 opens a run of leap years 1399, 1403, 1408, 1412...
+    let epoch = NaiveDate::from_ymd_opt(2020, 3, 20).unwrap_or_default();
+    let mut days = (d - epoch).num_days();
+    let mut year = 1399;
+    let length = |y: i32| if matches!(y.rem_euclid(33), 1 | 5 | 9 | 13 | 17 | 22 | 26 | 30) { 366 } else { 365 };
+    while days < 0 { year -= 1; days += length(year); }
+    while days >= length(year) { days -= length(year); year += 1; }
+    let days = days as u32;
+    if days < 186 { (year, days / 31 + 1, days % 31 + 1) } else { (year, (days - 186) / 30 + 7, (days - 186) % 30 + 1) }
 }

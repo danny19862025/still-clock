@@ -29,7 +29,7 @@ fn en() -> Culture { Culture::named("en_US") }
 }
 #[test] fn extreme_settings_stay_finite() {
     for layout in LAYOUTS { for (size, scale, spacing, condense) in [(32., 0.5, -4., 0.35), (160., 2., 24., 1.)] { for indicator in INDICATORS { for frame in FRAMES {
-        let mut p = Preferences::default(); p.layout = layout.to_string(); p.font_size = size; p.scale = scale; p.letter_spacing = spacing; p.condense = condense; p.seconds_indicator = indicator.to_string(); p.frame = frame.to_string(); p.topmost = true; p.show_zone = true; p.caption = "Bridge".into(); p.weekday = false; p.date = false;
+        let mut p = Preferences { layout: layout.to_string(), ..Preferences::default() }; p.font_size = size; p.scale = scale; p.letter_spacing = spacing; p.condense = condense; p.seconds_indicator = indicator.to_string(); p.frame = frame.to_string(); p.topmost = true; p.show_zone = true; p.caption = "Bridge".into(); p.weekday = false; p.date = false;
         let (w, h) = scene(&p, now(), &en()).size(); assert!(w.is_finite() && h.is_finite() && w > 0.0 && h > 0.0, "{layout}");
     } } } }
 }
@@ -39,7 +39,7 @@ fn en() -> Culture { Culture::named("en_US") }
 }
 /// Inter has no Japanese or Arabic glyphs; an installed font or a box must stand in without a panic.
 #[test] fn other_scripts_do_not_break_layouts() {
-    for name in ["ja_JP", "ar_EG", "hi_IN", "ru_RU", "th_TH"] { for layout in LAYOUTS { let mut p = Preferences::default(); p.layout = layout.to_string(); p.show_calendar = true; assert!(ink(&p, &Culture::named(name)) > 300, "{name} {layout}"); } }
+    for name in ["ja_JP", "ar_EG", "hi_IN", "ru_RU", "th_TH"] { for layout in LAYOUTS { let p = Preferences { layout: layout.to_string(), show_calendar: true, ..Preferences::default() }; assert!(ink(&p, &Culture::named(name)) > 300, "{name} {layout}"); } }
 }
 #[test] fn custom_text_and_weather() {
     let mut p = Preferences::preset("Terminal"); p.advanced = true; p.template = "é\n{weekday}\n🎉".into(); assert!(ink(&p, &en()) > 500);

@@ -86,8 +86,12 @@ struct App {
     save: Option<Instant>,
     moved: Option<Instant>,
     hints: Option<Instant>,
-    /// Moves reported before this time are our own.
+    /// The user dragged the clock since its place was last saved.
+    dragged: bool,
+    /// Moves reported before this time are our own, or the desktop rearranging windows.
     placing: Instant,
+    /// The displays at the last look, to notice one being plugged in or removed.
+    known: Vec<DisplayArea>,
 }
 
 pub fn run(instance: &Instance, open_settings: bool) -> Result<(), EventLoopError> {
@@ -112,7 +116,7 @@ pub fn run(instance: &Instance, open_settings: bool) -> Result<(), EventLoopErro
         }),
         visible: false, open_settings, startup_notice: None, interaction_notice: None,
         hovered: false, pointer: PhysicalPosition::default(), press: Press::None, last_click: None, modifiers: ModifiersState::default(),
-        tick: None, save: None, moved: None, hints: None, placing: Instant::now(),
+        tick: None, save: None, moved: None, hints: None, dragged: false, placing: Instant::now(), known: Vec::new(),
     };
     events.run_app(&mut app)
 }
@@ -159,7 +163,7 @@ impl App {
 
     fn displays(&self) -> Vec<DisplayArea> {
         let Some(face) = &self.face else { return Vec::new() };
-        self.desktop.displays(face.window.available_monitors(), face.window.primary_monitor())
+        self.desktop.displays(&face.window)
     }
 
     /// Draws the current moment, resizing the window when the look changed. Returns true if the size changed.
@@ -194,6 +198,7 @@ impl App {
     fn refresh_time(&mut self) {
         self.tick = None;
         if !self.visible { return; }
+        self.check_displays();
         if self.draw() { self.restore_position(); }
         // Timers pause while the computer sleeps, so never wait more than a few seconds:
         // the clock catches up promptly after waking or a time change.
@@ -246,9 +251,26 @@ impl App {
         }
     }
 
+    /// Notices a changed set of displays, and puts the clock where it belongs on the new one.
+    fn check_displays(&mut self) -> bool {
+        let displays = self.displays();
+        if displays == self.known { return false; }
+        self.known = displays;
+        self.restore_position();
+        self.placing = Instant::now() + Duration::from_secs(2);
+        self.publish();
+        true
+    }
+
     fn capture_position(&mut self) {
         self.moved = None;
+        let dragged = std::mem::take(&mut self.dragged);
+        if self.check_displays() { return; }
         let displays = self.displays();
+        // The desktop moves windows off a display that was unplugged. That is not the user's choice,
+        // so keep the saved place and return to it when the display comes back.
+        let away = self.prefs.position.as_ref().is_some_and(|p| !displays.iter().any(|d| d.name == p.display));
+        if away && !dragged { return; }
         let Some(face) = &self.face else { return };
         if !self.visible { return; }
         let Ok(at) = face.window.outer_position() else { return };
@@ -348,11 +370,11 @@ impl App {
                 let words = if self.prefs.hour24 { format!("{:02}:{:02}", time.hour(), time.minute()) } else { format!("{}:{:02} {}", time.hour12().1, time.minute(), self.culture.ampm(time)) };
                 if self.forecast.finished(generation, report, &words, &self.prefs) { self.refresh_time(); self.publish(); }
             }
-            Command::FromSettings(message) => self.from_settings(message),
+            Command::FromSettings(message) => self.settings_message(message),
         }
     }
 
-    fn from_settings(&mut self, message: ToClock) {
+    fn settings_message(&mut self, message: ToClock) {
         match message {
             ToClock::Change { number, prefs } => {
                 self.seen = number;
@@ -433,7 +455,7 @@ impl App {
             Press::Waiting(from) if (at.x - from.x).hypot(at.y - from.y) >= 4.0 => {
                 self.press = Press::None;
                 self.last_click = None;
-                let _ = face.window.drag_window();
+                self.dragged = face.window.drag_window().is_ok();
             }
             Press::Waiting(_) => {}
             Press::Scaling { start, scale } => {

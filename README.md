@@ -10,8 +10,9 @@
 A simple, customizable desktop clock for Windows 11, Linux and macOS.
 
 Still is an actual borderless desktop widget with a separate settings window
-and notification-area (system tray / menu bar) menu. C# / .NET 10 LTS: WPF on Windows,
-Avalonia on Linux and macOS, sharing one core. No web view, server, account, telemetry,
+and notification-area (system tray / menu bar) menu. The Linux edition is written in Rust
+and uses about 12 MB of memory. Windows and macOS use C# / .NET 10 LTS (WPF and
+Avalonia). All three read the same settings and themes. No web view, server, account, telemetry,
 plugins, or administrator/root privileges. Still goes online only when you
 press **Check for updates** (GitHub) or turn on **Weather** (Open-Meteo, every
 15 minutes, sending only the location you chose).
@@ -76,14 +77,16 @@ download to upgrade; a running Still is closed (saving its settings) and restart
 To remove Still, run `~/.local/opt/still/uninstall.sh` (add `--purge` to also delete
 your settings). You can also run `./still` straight from the extracted folder.
 
-The download is one self-contained executable that includes .NET, so nothing else
-needs installing. It targets Intel/AMD x64. It is tested on Arch Linux with KDE Plasma 6
+The download is one small native executable. It needs fontconfig and glibc 2.35 or
+newer, which desktop distributions from 2022 onwards include. It targets Intel/AMD x64. It is tested on Arch Linux with KDE Plasma 6
 (Wayland), and should work on any distribution with a compositing X11 or Wayland
 desktop. Still uses X11 through XWayland on Wayland sessions, which Plasma, GNOME and
 most other desktops provide by default.
 
 Linux notes:
 
+- **Memory:** the clock is one small process. Settings and each weather download run as
+  separate short-lived processes, so their memory is returned as soon as they finish.
 - **Tray icon:** Still uses the standard StatusNotifierItem tray. KDE Plasma shows it
   out of the box; GNOME needs the *AppIndicator and KStatusNotifierItem Support*
   extension. Without a tray, launch Still again (from the menu or with `still`): a
@@ -348,26 +351,28 @@ Windows checklist as well.
 
 ### Linux
 
-Use the .NET 10 SDK on Linux x64 or arm64:
+Use a current stable Rust toolchain, a C compiler, `pkg-config` and the fontconfig
+development files, on Linux x64 or arm64:
 
 ```sh
-dotnet run --project src/Still.Linux -c Release          # run from source
-bash scripts/publish-linux.sh linux-x64                   # tests + artifacts/Still-linux-x64.tar.gz
+cd rust && cargo run --release -p still          # run from source
+bash scripts/publish-linux.sh                    # tests + artifacts/Still-linux-<arch>.tar.gz
 ```
 
 The release workflow builds the Linux package on Ubuntu alongside the Windows
 installer and attaches both to each GitHub release.
 
-`still --capture` saves renders of all sixteen presets and Settings to `screenshots/`
-in the current folder. Avalonia's offscreen renderer does not draw the neon glow,
-so captures show presets without it; the glow does appear on the desktop.
+`still --capture` saves renders of all sixteen presets to `screenshots/` in the
+current folder.
 
 ## Source and attribution
 
 `src/Still.Core` is the platform-independent settings/formatting/placement code.
 `src/Still.App` contains the WPF UI, Win32 interaction and tray integration.
-`src/Still.Linux` is the Avalonia port for Linux: the same renderer, settings pages,
-tray menu and behaviour, with X11/XDG integration in `LinuxDesktop.cs`.
+`src/Still.Linux` is the Avalonia edition that the macOS app is built from.
+`rust/` is the Linux edition: `still-core` (settings, wording, dates, weather),
+`still-face` (draws the clock) and `still` (the clock window, tray, and Settings made
+with [Slint](https://slint.dev)).
 `tests/Still.Tests` runs core regression tests on Linux or Windows.
 
 Inspired by [HTML Clock for Plasma](https://github.com/MarcinOrlowski/html-clock-plasmoid).

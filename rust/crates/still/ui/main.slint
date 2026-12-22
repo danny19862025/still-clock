@@ -1,3 +1,4 @@
+import { AboutSlint } from "std-widgets.slint";
 import { Theme, Focus, Copy, FocusRing, Button, Switch, Slider, Field, Chooser, ColorField, Editor } from "widgets.slint";
 export { Theme }
 
@@ -301,6 +302,9 @@ export component AboutWindow inherits Window {
             }
             Rectangle { height: 16px; }
             Copy { text: "MIT licence. Inspired by HTML Clock for Plasma by Marcin Orlowski. Bundled fonts use the SIL Open Font License."; font-size: 12px; }
+            Rectangle { height: 20px; }
+            // Slint's royalty-free licence asks for this mark in About.
+            HorizontalLayout { alignment: start; AboutSlint { width: 128px; height: 84px; } }
         }
     }
 }

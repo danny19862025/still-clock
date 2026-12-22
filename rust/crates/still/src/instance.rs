@@ -8,14 +8,14 @@ pub fn runtime_dir() -> PathBuf {
 
 /// Holds the lock while the clock runs; the system releases it even after a crash.
 pub struct Instance {
-    _lock: File,
+    lock: File,
     socket: PathBuf,
 }
 
 pub fn acquire(dir: &Path) -> Option<Instance> {
     let lock = File::options().read(true).write(true).create(true).truncate(false).open(dir.join("still.lock")).ok()?;
     lock.try_lock().ok()?;
-    Some(Instance { _lock: lock, socket: dir.join("still.sock") })
+    Some(Instance { lock, socket: dir.join("still.sock") })
 }
 
 impl Instance {
@@ -37,7 +37,11 @@ impl Instance {
 }
 
 impl Drop for Instance {
-    fn drop(&mut self) { let _ = fs::remove_file(&self.socket); }
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.socket);
+        // Closing the file is not enough: a program being started at this moment briefly shares it.
+        let _ = self.lock.unlock();
+    }
 }
 
 /// Tells the running clock something; false if none answers.

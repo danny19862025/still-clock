@@ -225,7 +225,7 @@ impl Ui {
         let next = pages::rows(self.page.get(), &prefs, &self.faces, &self.context.borrow());
         let mut shown = self.shown.borrow_mut();
         // Keep the rows before and after the first structural difference; replace the ones between.
-        let alike = |a: &pages::Row, b: &pages::Row| a.kind == b.kind && a.id == b.id && (a.id != "" || a.label == b.label);
+        let alike = |a: &pages::Row, b: &pages::Row| a.kind == b.kind && a.id == b.id && (!a.id.is_empty() || a.label == b.label);
         let head = shown.iter().zip(&next).take_while(|(a, b)| alike(a, b)).count();
         let tail = shown[head..].iter().rev().zip(next[head..].iter().rev()).take_while(|(a, b)| alike(a, b)).count();
         let (old_end, new_end) = (shown.len() - tail, next.len() - tail);

@@ -1,3 +1,11 @@
+## Version 4.0.0 validation
+
+- Linux (Arch, KDE Plasma 6): 45 Rust tests passed, covering settings from the C# app, wording for 548 regions against .NET's answers, every preset and layout, and every Settings control at its limits.
+- 64 clock renders were compared with the C# edition: every size is identical, and the largest differences seen were in how text edges are smoothed.
+- Memory of the packaged clock (proportional set size): 12 MB with Settings closed, with or without calendar, weather and seconds; the 3.0.0 clock on the same PC used 164 MB. It was steady over a minute of per-second updates.
+- Driven with simulated mouse and keyboard in a private KWin session: drag, resize, right-click menu, lock, click-through, hide and show, second launch, all six Settings pages, colour picker, clipboard, reset, light mode, custom text, live weather and place search, update check, tray menu, and unplugging and reconnecting a second display.
+- Not exercised: GNOME and other desktops, a native X11 session, fractional scaling, arm64, screen readers, and the F1 key. Windows and macOS code is unchanged apart from the version number.
+
 ## Version 3.0.0 validation
 
 - Windows 11: Release builds of the Windows and Linux/macOS apps succeeded with no warnings. All 50 core regression tests passed.

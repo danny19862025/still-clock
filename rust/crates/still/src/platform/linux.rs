@@ -50,22 +50,36 @@ impl Desktop {
         Desktop { x: x11rb::connect(None).ok().map(|(c, screen)| { let root = c.setup().roots[screen].root; (c, root) }) }
     }
 
-    /// Displays with the space left by panels, in the order the desktop lists them.
-    pub fn displays(&self, monitors: impl Iterator<Item = MonitorHandle>, primary: Option<MonitorHandle>) -> Vec<DisplayArea> {
+    /// Displays with the space left by panels. Asks the X server each time, because winit keeps
+    /// listing a display after it is unplugged; winit's list only supplies each display's scale.
+    pub fn displays(&self, window: &Window) -> Vec<DisplayArea> {
+        let known: Vec<MonitorHandle> = window.available_monitors().collect();
+        let mut displays = self.monitors().unwrap_or_default();
+        if displays.is_empty() {
+            let primary = window.primary_monitor();
+            displays = known.iter().map(|m| (m.name().unwrap_or_default(), m.position().into(), m.size().into(), primary.as_ref() == Some(m))).collect();
+        }
         let work = self.work_area();
-        monitors.enumerate().map(|(i, m)| {
-            let (p, s) = (m.position(), m.size());
-            let (mut x, mut y, mut w, mut h) = (p.x as f64, p.y as f64, s.width as f64, s.height as f64);
+        displays.into_iter().enumerate().map(|(i, (name, (mut x, mut y), (mut w, mut h), primary))| {
             if let Some((wx, wy, ww, wh)) = work {
                 let (left, top) = (x.max(wx), y.max(wy));
                 let (right, bottom) = ((x + w).min(wx + ww), (y + h).min(wy + wh));
                 if right > left && bottom > top { (x, y, w, h) = (left, top, right - left, bottom - top); }
             }
-            DisplayArea {
-                name: m.name().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| format!("display-{}", i + 1)),
-                x, y, width: w, height: h, scale: m.scale_factor().max(0.1), primary: primary.as_ref() == Some(&m),
-            }
+            let scale = known.iter().find(|m| m.name().as_deref() == Some(&name)).map_or(window.scale_factor(), |m| m.scale_factor()).max(0.1);
+            DisplayArea { name: if name.trim().is_empty() { format!("display-{}", i + 1) } else { name }, x, y, width: w, height: h, scale, primary }
         }).collect()
+    }
+
+    #[allow(clippy::type_complexity)]
+    fn monitors(&self) -> Option<Vec<(String, (f64, f64), (f64, f64), bool)>> {
+        use x11rb::protocol::randr::ConnectionExt as _;
+        let (c, root) = self.x.as_ref()?;
+        let reply = c.randr_get_monitors(*root, true).ok()?.reply().ok()?;
+        Some(reply.monitors.iter().map(|m| {
+            let name = c.get_atom_name(m.name).ok().and_then(|n| n.reply().ok()).map(|n| String::from_utf8_lossy(&n.name).into_owned()).unwrap_or_default();
+            (name, (m.x as f64, m.y as f64), (m.width as f64, m.height as f64), m.primary)
+        }).collect())
     }
 
     fn work_area(&self) -> Option<(f64, f64, f64, f64)> {

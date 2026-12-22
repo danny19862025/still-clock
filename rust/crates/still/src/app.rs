@@ -451,7 +451,8 @@ impl App {
         let Some(face) = &self.face else { return };
         let Ok(origin) = face.window.outer_position() else { return };
         let (x, y) = (origin.x as f64 + self.pointer.x, origin.y as f64 + self.pointer.y);
-        let menu = Menu::new(&self.fonts, &["Settings…", "Unlock and restore interaction", "Lock position", "Hide clock", "Exit Still"], face.window.scale_factor(), self.prefs.ui_theme == "Light");
+        let light = self.prefs.ui_theme == "Light" || self.prefs.ui_theme == "System" && platform::prefers_light();
+        let menu = Menu::new(&self.fonts, &["Settings…", "Unlock and restore interaction", "Lock position", "Hide clock", "Exit Still"], face.window.scale_factor(), light);
         let (w, h) = menu.size();
         let (x, y) = match placement::containing(&displays, x, y, 1.0, 1.0) {
             Some(d) => (x.min(d.x + d.width - w as f64).max(d.x), y.min(d.y + d.height - h as f64).max(d.y)),

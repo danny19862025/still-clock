@@ -11,6 +11,7 @@ mod net;
 mod platform;
 mod settings;
 mod tray;
+mod ui;
 
 const HELP: &str = "Still, a desktop clock.
 
@@ -31,7 +32,7 @@ fn main() {
     } else if args.first().is_some_and(|a| a == "--fetch-weather") {
         net::fetch_weather(&args[1..])
     } else if args.first().is_some_and(|a| a == "--settings-ui") {
-        std::io::copy(&mut std::io::stdin(), &mut std::io::stderr()).map_or(1, |_| 0)
+        ui::run()
     } else if has("--capture") {
         capture::run()
     } else {

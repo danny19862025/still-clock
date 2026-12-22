@@ -1,0 +1,446 @@
+// The controls used by Settings and About. Colours come from Theme, which Rust fills from the palette.
+
+export global Theme {
+    in property <brush> window: #1B1B1B;
+    in property <brush> sidebar: #222222;
+    in property <brush> control: #2A2A2A;
+    in property <brush> hover: #353535;
+    in property <brush> border: #4A4A4A;
+    in property <brush> line: #303030;
+    in property <brush> ink: #F1F1F0;
+    in property <brush> muted: #A8A8A5;
+    in property <brush> accent: #E8A92C;
+    in property <brush> on-accent: #1B1B1B;
+    in property <brush> warning: #FF8F80;
+    in property <brush> selected: #353535;
+    in property <brush> track: #6E6E6E;
+    in property <brush> stage: #4A4E51;
+    // Display pixels per logical pixel, for pictures drawn at their exact size.
+    in property <float> pixels: 1;
+    in property <string> mono: "Share Tech Mono";
+}
+
+// Where keyboard focus last went, so the page can scroll it into view.
+export global Focus {
+    in-out property <length> left;
+    in-out property <length> top;
+    in-out property <length> height;
+    in-out property <int> moves;
+    public function show(x: length, y: length, h: length) { root.left = x; root.top = y; root.height = h; root.moves += 1; }
+}
+
+export component Copy inherits Text {
+    color: Theme.muted;
+    font-size: 13px;
+    wrap: word-wrap;
+}
+
+export component FocusRing inherits Rectangle {
+    in property <bool> on;
+    border-width: root.on ? 2px : 0px;
+    border-color: Theme.accent;
+    border-radius: 6px;
+}
+
+export component Button inherits Rectangle {
+    in property <string> text;
+    in property <bool> flat;
+    in property <bool> active;
+    in property <bool> strong;
+    in property <bool> mono;
+    in property <bool> left;
+    in property <bool> enabled: true;
+    in property <string> hint;
+    callback clicked();
+    callback pressed-with-pointer();
+    public function take-focus() { keys.focus(); }
+    forward-focus: keys;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-description: root.hint;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.clicked(); }
+    height: 34px;
+    min-width: label.preferred-width + (root.mono ? 18px : 28px);
+    border-radius: 6px;
+    border-width: root.flat ? 0px : 1px;
+    border-color: root.strong || root.active ? Theme.accent : Theme.border;
+    background: root.active && root.flat ? Theme.selected : area.has-hover && root.enabled ? Theme.hover : root.flat ? transparent : Theme.control;
+    opacity: root.enabled ? 1 : 0.5;
+    label := Text {
+        x: root.left || root.flat ? 12px : (parent.width - self.width) / 2;
+        width: root.left || root.flat ? parent.width - 20px : self.preferred-width;
+        text: root.text;
+        color: Theme.ink;
+        font-size: root.mono ? 13px : 14px;
+        font-family: root.mono ? Theme.mono : "";
+        font-weight: root.active && root.flat ? 600 : 400;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    keys := FocusScope {
+        enabled: root.enabled;
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == " ") { root.clicked(); return accept; }
+            reject
+        }
+        changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+    }
+    area := TouchArea { enabled: root.enabled; clicked => { root.clicked(); } }
+    FocusRing { on: keys.has-focus; }
+}
+
+export component Switch inherits Rectangle {
+    in property <string> label;
+    in property <bool> on;
+    in property <bool> enabled: true;
+    callback toggled(bool);
+    accessible-role: switch;
+    accessible-label: root.label;
+    accessible-checkable: true;
+    accessible-checked: root.on;
+    accessible-enabled: root.enabled;
+    accessible-action-default => { root.toggled(!root.on); }
+    forward-focus: keys;
+    min-height: max(34px, words.preferred-height);
+    opacity: root.enabled ? 1 : 0.45;
+    words := Text {
+        x: 0; width: parent.width - 60px; height: parent.height;
+        text: root.label; color: Theme.ink; font-size: 14px; wrap: word-wrap; vertical-alignment: center;
+    }
+    Rectangle {
+        x: parent.width - self.width; width: 40px; height: 20px; border-radius: 10px;
+        background: root.on ? Theme.accent : transparent;
+        border-width: root.on ? 0px : 1px; border-color: Theme.track;
+        Rectangle {
+            x: root.on ? 24px : 4px; width: 12px; height: 12px; border-radius: 6px;
+            background: root.on ? Theme.on-accent : Theme.muted;
+            animate x { duration: 120ms; easing: ease-out; }
+        }
+        Rectangle { x: -4px; y: -4px; width: 48px; height: 28px; border-radius: 14px; border-width: keys.has-focus ? 2px : 0px; border-color: Theme.ink; }
+    }
+    keys := FocusScope {
+        enabled: root.enabled;
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == Key.Return || e.text == " ") { root.toggled(!root.on); return accept; }
+            reject
+        }
+        changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+    }
+    TouchArea { enabled: root.enabled; clicked => { root.toggled(!root.on); } }
+}
+
+export component Slider inherits Rectangle {
+    in property <string> label;
+    in property <float> value;
+    in property <float> min;
+    in property <float> max;
+    in property <float> step;
+    in property <string> text;
+    callback changed-to(float);
+    private property <float> part: root.max > root.min ? clamp((root.value - root.min) / (root.max - root.min), 0, 1) : 0;
+    function set(v: float) {
+        // Snap to whole steps, but always allow both ends.
+        root.changed-to(v >= root.max ? root.max : v <= root.min ? root.min : root.min + round((v - root.min) / root.step) * root.step);
+    }
+    accessible-role: slider;
+    accessible-label: root.label;
+    accessible-value: root.text;
+    accessible-value-minimum: root.min;
+    accessible-value-maximum: root.max;
+    accessible-value-step: root.step;
+    accessible-action-increment => { root.set(root.value + root.step); }
+    accessible-action-decrement => { root.set(root.value - root.step); }
+    forward-focus: keys;
+    height: 34px;
+    track := Rectangle {
+        x: 8px; width: parent.width - 76px; height: 4px; border-radius: 2px; background: Theme.track;
+        Rectangle { x: 0; width: parent.width * root.part; border-radius: 2px; background: Theme.accent; }
+        Rectangle {
+            x: parent.width * root.part - 8px; width: 16px; height: 16px; border-radius: 8px;
+            background: Theme.accent;
+            border-width: keys.has-focus ? 2px : 0px; border-color: Theme.ink;
+        }
+    }
+    Text { x: parent.width - 60px; width: 60px; height: parent.height; text: root.text; color: Theme.muted; font-size: 14px; horizontal-alignment: right; vertical-alignment: center; }
+    keys := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == Key.LeftArrow || e.text == Key.DownArrow) { root.set(root.value - root.step); return accept; }
+            if (e.text == Key.RightArrow || e.text == Key.UpArrow) { root.set(root.value + root.step); return accept; }
+            if (e.text == Key.PageDown) { root.set(root.value - root.step * 5); return accept; }
+            if (e.text == Key.PageUp) { root.set(root.value + root.step * 5); return accept; }
+            if (e.text == Key.Home) { root.set(root.min); return accept; }
+            if (e.text == Key.End) { root.set(root.max); return accept; }
+            reject
+        }
+        changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+    }
+    TouchArea {
+        width: parent.width - 60px; x: 0;
+        function follow() { root.set(root.min + (self.mouse-x - track.x) / track.width * (root.max - root.min)); }
+        pointer-event(e) => { if (e.kind == PointerEventKind.down && e.button == PointerEventButton.left) { keys.focus(); self.follow(); } }
+        moved => { if (self.pressed) { self.follow(); } }
+    }
+}
+
+export component Field inherits Rectangle {
+    in property <string> label;
+    // The value kept by the clock. What is typed stays as typed until focus leaves.
+    in property <string> value;
+    in property <string> placeholder;
+    in property <int> limit: 60;
+    in property <bool> warn;
+    in property <bool> tidy: true;
+    out property <string> typed <=> input.text;
+    callback edited(string);
+    callback accepted(string);
+    forward-focus: input;
+    height: 34px;
+    border-radius: 6px;
+    background: Theme.control;
+    border-width: input.has-focus ? 2px : 1px;
+    border-color: root.warn ? Theme.warning : input.has-focus ? Theme.accent : Theme.border;
+    init => { input.text = root.value; }
+    changed value => { if (!input.has-focus) { input.text = root.value; } }
+    Rectangle {
+        x: 10px; width: parent.width - 20px; clip: true;
+        Text { x: 0; width: parent.width; height: parent.height; visible: input.text == ""; text: root.placeholder; color: Theme.muted; font-size: 14px; vertical-alignment: center; overflow: elide; }
+        input := TextInput {
+            property <length> shift;
+            x: min(0px, max(parent.width - self.width - self.text-cursor-width, self.shift));
+            width: max(parent.width - self.text-cursor-width, self.preferred-width);
+            height: parent.height;
+            single-line: true; vertical-alignment: center; font-size: 14px;
+            color: Theme.ink; selection-background-color: Theme.accent; selection-foreground-color: Theme.on-accent;
+            accessible-role: text-input;
+            accessible-label: root.label;
+            accessible-placeholder-text: root.placeholder;
+            edited => {
+                if (self.text.character-count > root.limit) { self.text = root.value; }
+                root.edited(self.text);
+            }
+            accepted => { if (root.tidy) { self.text = root.value; } root.accepted(self.text); }
+            changed has-focus => {
+                if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); }
+                else if (root.tidy) { self.text = root.value; root.edited(self.text); }
+            }
+            cursor-position-changed(at) => {
+                if (at.x + self.shift < 0px) { self.shift = -at.x; }
+                else if (at.x + self.shift > parent.width - self.text-cursor-width) { self.shift = parent.width - at.x - self.text-cursor-width; }
+            }
+        }
+    }
+}
+
+export component Chooser inherits Rectangle {
+    in property <string> label;
+    in property <[string]> options;
+    in property <string> value;
+    in property <int> index;
+    callback picked(string);
+    private property <int> marked;
+    private property <length> line: 32px;
+    private property <length> list: min(root.options.length * root.line, 320px);
+    function open() { root.marked = max(root.index, 0); popup.show(); }
+    function step(by: int) {
+        if (root.index + by >= 0 && root.index + by < root.options.length) { root.picked(root.options[root.index + by]); }
+    }
+    accessible-role: combobox;
+    accessible-label: root.label;
+    accessible-value: root.value;
+    accessible-action-default => { root.open(); }
+    accessible-action-expand => { root.open(); }
+    forward-focus: keys;
+    height: 34px;
+    border-radius: 6px;
+    background: area.has-hover ? Theme.hover : Theme.control;
+    border-width: 1px;
+    border-color: Theme.border;
+    Text { x: 12px; width: parent.width - 40px; height: parent.height; text: root.value; color: Theme.ink; font-size: 14px; vertical-alignment: center; overflow: elide; }
+    Path { x: parent.width - 24px; width: 10px; height: 5px; viewbox-width: 10; viewbox-height: 5; commands: "M 0.5 0.5 L 5 4.5 L 9.5 0.5"; stroke: Theme.muted; stroke-width: 1.5px; }
+    keys := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => {
+            if (e.text == Key.UpArrow) { root.step(-1); return accept; }
+            if (e.text == Key.DownArrow) { root.step(1); return accept; }
+            if (e.text == Key.Return || e.text == " ") { root.open(); return accept; }
+            reject
+        }
+        changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+    }
+    area := TouchArea { clicked => { keys.focus(); root.open(); } }
+    FocusRing { on: keys.has-focus; }
+    popup := PopupWindow {
+        x: 0; y: root.height + 4px; width: root.width; height: root.list + 10px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.control; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+            view := Flickable {
+                x: 5px; y: 5px; width: parent.width - 10px; height: root.list;
+                content-height: root.options.length * root.line;
+                interactive: true;
+                for name[i] in root.options: Rectangle {
+                    y: i * root.line; height: root.line; border-radius: 4px;
+                    background: i == root.marked ? Theme.hover : transparent;
+                    accessible-role: list-item; accessible-label: name;
+                    accessible-item-index: i; accessible-item-selected: i == root.index;
+                    Text { x: 8px; width: parent.width - 16px; height: parent.height; text: name; color: Theme.ink; font-size: 14px; font-weight: i == root.index ? 600 : 400; vertical-alignment: center; overflow: elide; }
+                    TouchArea {
+                        moved => { root.marked = i; }
+                        changed has-hover => { if (self.has-hover) { root.marked = i; } }
+                        clicked => { popup.close(); root.picked(name); }
+                    }
+                }
+            }
+            if root.options.length * root.line > root.list: Rectangle {
+                x: parent.width - 6px; width: 3px; border-radius: 1.5px; background: Theme.track;
+                height: root.list * (root.list / view.content-height);
+                y: 5px + (root.list - self.height) * (-view.content-y / (view.content-height - root.list));
+            }
+            inner := FocusScope {
+                width: 0; height: 0;
+                function mark(i: int) {
+                    root.marked = clamp(i, 0, root.options.length - 1);
+                    view.content-y = min(-1 * max(0px, (root.marked + 1) * root.line - root.list), max(view.content-y, -1 * root.marked * root.line));
+                }
+                init => { self.focus(); view.content-y = -1 * clamp(root.marked * root.line - root.list / 2, 0px, max(0px, root.options.length * root.line - root.list)); }
+                key-pressed(e) => {
+                    if (e.text == Key.UpArrow) { self.mark(root.marked - 1); return accept; }
+                    if (e.text == Key.DownArrow) { self.mark(root.marked + 1); return accept; }
+                    if (e.text == Key.PageUp) { self.mark(root.marked - 9); return accept; }
+                    if (e.text == Key.PageDown) { self.mark(root.marked + 9); return accept; }
+                    if (e.text == Key.Home) { self.mark(0); return accept; }
+                    if (e.text == Key.End) { self.mark(root.options.length - 1); return accept; }
+                    if (e.text == Key.Return || e.text == " ") { popup.close(); root.picked(root.options[root.marked]); return accept; }
+                    if (e.text == Key.Escape) { popup.close(); return accept; }
+                    accept
+                }
+            }
+        }
+    }
+}
+
+export component ColorField inherits Rectangle {
+    in property <string> label;
+    in property <string> value;
+    in property <color> shade;
+    in property <bool> warn;
+    callback typed(string);
+    callback chosen(color);
+    private property <float> hue;
+    private property <float> strength;
+    private property <float> light;
+    function choose() { root.chosen(hsv(root.hue, root.strength, root.light)); }
+    function open() {
+        root.hue = root.shade.to-hsv().hue; root.strength = root.shade.to-hsv().saturation; root.light = root.shade.to-hsv().value;
+        popup.show();
+    }
+    forward-focus: hex;
+    height: 34px;
+    swatch := Rectangle {
+        x: 0; width: 44px; border-radius: 6px; background: root.shade; border-width: 1px; border-color: Theme.border;
+        accessible-role: button;
+        accessible-label: "Pick " + root.label.to-lowercase();
+        accessible-action-default => { root.open(); }
+        keys := FocusScope {
+            focus-on-click: false;
+            key-pressed(e) => { if (e.text == Key.Return || e.text == " ") { root.open(); return accept; } reject }
+            changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+        }
+        TouchArea { mouse-cursor: pointer; clicked => { root.open(); } }
+        FocusRing { on: keys.has-focus; }
+    }
+    hex := Field { x: 52px; width: parent.width - 52px; label: root.label + " hex code"; value: root.value; placeholder: "#RRGGBB"; limit: 9; warn: root.warn; edited(t) => { root.typed(t); } }
+    popup := PopupWindow {
+        x: 0; y: root.height + 4px; width: 236px; height: 204px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.control; border-radius: 6px; border-width: 1px; border-color: Theme.border;
+            FocusScope {
+                init => { self.focus(); }
+                key-pressed(e) => {
+                    if (e.text == Key.Escape || e.text == Key.Return) { popup.close(); return accept; }
+                    if (e.text == Key.LeftArrow) { root.strength = max(0, root.strength - 0.02); root.choose(); return accept; }
+                    if (e.text == Key.RightArrow) { root.strength = min(1, root.strength + 0.02); root.choose(); return accept; }
+                    if (e.text == Key.UpArrow) { root.light = min(1, root.light + 0.02); root.choose(); return accept; }
+                    if (e.text == Key.DownArrow) { root.light = max(0, root.light - 0.02); root.choose(); return accept; }
+                    if (e.text == Key.PageUp) { root.hue = min(359, root.hue + 5); root.choose(); return accept; }
+                    if (e.text == Key.PageDown) { root.hue = max(0, root.hue - 5); root.choose(); return accept; }
+                    reject
+                }
+                plane := Rectangle {
+                    x: 12px; y: 12px; width: 212px; height: 144px; clip: true; border-radius: 4px;
+                    background: @linear-gradient(90deg, white, hsv(root.hue, 1, 1));
+                    Rectangle { background: @linear-gradient(180deg, transparent, black); }
+                    Rectangle { x: root.strength * parent.width - 7px; y: (1 - root.light) * parent.height - 7px; width: 14px; height: 14px; border-radius: 7px; border-width: 2px; border-color: root.light > 0.6 && root.strength < 0.5 ? black : white; }
+                    TouchArea {
+                        function follow() { root.strength = clamp(self.mouse-x / self.width, 0, 1); root.light = 1 - clamp(self.mouse-y / self.height, 0, 1); root.choose(); }
+                        pointer-event(e) => { if (e.kind == PointerEventKind.down) { self.follow(); } }
+                        moved => { if (self.pressed) { self.follow(); } }
+                    }
+                }
+                Rectangle {
+                    x: 12px; y: 170px; width: 212px; height: 16px; border-radius: 8px;
+                    background: @linear-gradient(90deg, #f00, #ff0 16.67%, #0f0 33.33%, #0ff 50%, #00f 66.67%, #f0f 83.33%, #f00);
+                    Rectangle { x: root.hue / 360 * parent.width - 8px; width: 16px; height: 16px; border-radius: 8px; border-width: 2px; border-color: white; background: hsv(root.hue, 1, 1); }
+                    TouchArea {
+                        function follow() { root.hue = clamp(self.mouse-x / self.width, 0, 0.999) * 360; root.choose(); }
+                        pointer-event(e) => { if (e.kind == PointerEventKind.down) { self.follow(); } }
+                        moved => { if (self.pressed) { self.follow(); } }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component Editor inherits Rectangle {
+    in property <string> value;
+    in property <bool> warn;
+    callback edited(string);
+    // Puts a token over the selection; returns the text unchanged if the result would be too long.
+    callback splice(string, int, int, string) -> string;
+    public function insert(token: string) {
+        root.before = input.text;
+        root.at = min(input.anchor-position-byte-offset, input.cursor-position-byte-offset);
+        input.text = root.splice(input.text, input.anchor-position-byte-offset, input.cursor-position-byte-offset, token);
+        if (input.text != root.before) {
+            // Tokens are plain ASCII, so characters and bytes match.
+            root.at += token.character-count;
+            input.set-selection-offsets(root.at, root.at);
+            root.edited(input.text);
+        }
+        input.focus();
+    }
+    private property <string> before;
+    private property <int> at;
+    forward-focus: input;
+    height: 92px;
+    border-radius: 6px;
+    background: Theme.control;
+    border-width: input.has-focus ? 2px : 1px;
+    border-color: root.warn ? Theme.warning : input.has-focus ? Theme.accent : Theme.border;
+    init => { input.text = root.value; }
+    changed value => { if (!input.has-focus && !root.warn) { input.text = root.value; } }
+    view := Flickable {
+        x: 10px; y: 8px; width: parent.width - 20px; height: parent.height - 16px;
+        interactive: false;
+        content-height: max(self.height, input.preferred-height);
+        input := TextInput {
+            width: parent.width; height: view.content-height;
+            single-line: false; wrap: word-wrap; font-family: Theme.mono; font-size: 14px;
+            color: Theme.ink; selection-background-color: Theme.accent; selection-foreground-color: Theme.on-accent;
+            accessible-role: text-input;
+            accessible-label: "Custom text";
+            edited => { root.edited(self.text); }
+            changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+            cursor-position-changed(at) => {
+                if (at.y + view.content-y < 0px) { view.content-y = -at.y; }
+                else if (at.y + 18px + view.content-y > view.height) { view.content-y = view.height - at.y - 18px; }
+            }
+        }
+    }
+}

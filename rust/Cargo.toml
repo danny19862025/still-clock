@@ -19,3 +19,8 @@ chrono = { version = "0.4.46", default-features = false, features = ["clock", "s
 lto = "thin"
 strip = true
 panic = "abort"
+
+# Quick to rebuild, yet fast enough to draw smoothly while testing by hand.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"

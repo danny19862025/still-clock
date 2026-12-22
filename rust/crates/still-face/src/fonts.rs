@@ -298,3 +298,6 @@ fn escape(name: &str) -> String {
 fn query(program: &str, args: &[&str]) -> String {
     Command::new(program).args(args).stderr(std::process::Stdio::null()).output().map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default()
 }
+
+/// The font files built into Still, for windows that draw their own text.
+pub fn files() -> impl Iterator<Item = &'static [u8]> { FILES.iter().map(|f| f.2) }

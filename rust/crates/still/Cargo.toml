@@ -14,7 +14,11 @@ serde_json.workspace = true
 chrono.workspace = true
 winit = { version = "0.30.13", default-features = false, features = ["x11", "rwh_06"] }
 softbuffer = { version = "0.4.8", default-features = false, features = ["x11"] }
+slint = { version = "~1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit-x11", "renderer-software", "accessibility", "unstable-fontique-012", "raw-window-handle-06"] }
 ureq = { version = "3", default-features = false, features = ["rustls"] }
+
+[build-dependencies]
+slint-build = "~1.19"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc = "0.2"

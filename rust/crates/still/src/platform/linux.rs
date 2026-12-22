@@ -76,7 +76,7 @@ impl Desktop {
         if v.len() == 4 { Some((v[0], v[1], v[2], v[3])) } else { None }
     }
 
-    fn send(&self, window: &Window, message: &str, data: &[&str], numbers: [u32; 5]) -> Option<()> {
+    fn send(&self, window: &impl HasWindowHandle, message: &str, data: &[&str], numbers: [u32; 5]) -> Option<()> {
         let (c, root) = self.x.as_ref()?;
         let atom = |name: &str| Some(c.intern_atom(false, name.as_bytes()).ok()?.reply().ok()?.atom);
         let mut values = numbers;
@@ -108,10 +108,10 @@ impl Desktop {
     pub fn raise(&self, window: &Window) { self.send(window, "_NET_RESTACK_WINDOW", &[], [2, 0, 0, 0, 0]); }
 
     /// Raises a window and gives it the keyboard.
-    pub fn activate(&self, window: &Window) { self.send(window, "_NET_ACTIVE_WINDOW", &[], [2, 0, 0, 0, 0]); }
+    pub fn activate(&self, window: &impl HasWindowHandle) { self.send(window, "_NET_ACTIVE_WINDOW", &[], [2, 0, 0, 0, 0]); }
 }
 
-fn xid(window: &Window) -> Option<u32> {
+fn xid(window: &impl HasWindowHandle) -> Option<u32> {
     match window.window_handle().ok()?.as_raw() {
         RawWindowHandle::Xlib(h) => Some(h.window as u32),
         RawWindowHandle::Xcb(h) => Some(h.window.get()),
@@ -139,6 +139,14 @@ pub fn pin_to_all_desktops() {
         scripting("unloadScript", "s", &[&name]);
         let _ = fs::remove_file(script);
     });
+}
+
+/// Whether the desktop asks apps for a light appearance, from the settings portal.
+pub fn prefers_light() -> bool {
+    Command::new("busctl").args(["--user", "--timeout=2", "call", "org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
+        "org.freedesktop.portal.Settings", "Read", "ss", "org.freedesktop.appearance", "color-scheme"])
+        .stdin(Stdio::null()).stderr(Stdio::null()).output()
+        .is_ok_and(|o| o.status.success() && String::from_utf8_lossy(&o.stdout).trim().ends_with("u 2"))
 }
 
 fn busctl(path: &str, interface: &str, method: &str, signature: &str, args: &[&str]) -> Option<String> {

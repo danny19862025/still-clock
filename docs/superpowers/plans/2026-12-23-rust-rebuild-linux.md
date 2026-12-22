@@ -2,21 +2,22 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Replace the C#/Avalonia Linux build of Still with a Rust one that looks and behaves the same and uses far less memory.
+**Goal:** Cut the clock's memory use from 167 MB to under 15 MB PSS by replacing the C#/Avalonia Linux build with a Rust one that looks and behaves the same.
 
-**Architecture:** A pure `still-core` crate (settings, formatting, dates, weather and release parsing), a `still-face` crate that lays out and paints the clock into a pixel buffer, and a `still` binary with Slint windows, tray and X11 integration. Settings pages are rows generated in Rust and drawn by one generic Slint page.
+**Architecture:** A pure `still-core` crate (settings, formatting, dates, weather and release parsing), a `still-face` crate that lays out and paints the clock into a pixel buffer, and a `still` binary. Run normally it is the clock: a winit window, tray and X11 hints, no toolkit. It starts itself with `--settings-ui` for Settings and About (Slint) and `--fetch-weather` for one download; both exit when done. Clock and Settings exchange one JSON message per line over the child's stdin and stdout, and the clock owns the saved preferences. Settings pages are rows generated in Rust and drawn by one generic Slint page.
 
-**Tech Stack:** Rust 2021, Slint 1.19 (winit-x11, software renderer), tiny-skia, ttf-parser, rustybuzz, fontdb, chrono with locales, serde_json, ureq (rustls), ksni, x11rb.
+**Tech Stack:** Rust 2021, winit 0.30, softbuffer, Slint 1.19 (winit-x11, software renderer, Settings only), tiny-skia, ttf-parser, rustybuzz, fontdb, chrono with locales, serde_json, ureq (rustls), ksni, x11rb.
 
 **Spec:** `docs/superpowers/specs/2026-12-23-rust-rebuild-design.md`
 
-**Proof (done 2026-12-23):** a Slint software-rendered window under XWayland showed clear, half-transparent and solid pixels correctly on Plasma 6 at 25 MB RSS (C#: 199 MB). Slint stays.
+**Proof (done 2026-12-23):** transparent windows work under XWayland on Plasma 6 with both toolkits. PSS: winit 2.8 MB, Slint 11.4 MB, C# 167 MB.
 
 ## Global Constraints
 - C# sources are the behavioural reference: `src/Still.Core`, `src/Still.Linux`. Copy text, colours, sizes and rules from there exactly.
 - C# Windows and macOS code is not modified, except version numbers in Task 7.
 - Settings: `$XDG_CONFIG_HOME/still/settings.json`, PascalCase keys, readable by both versions. Themes start `still-theme:`.
 - Network only for update checks and enabled weather. User agent `Still-Clock/1.0`, nothing personal.
+- The clock process never loads Slint, TLS or the system font list unless the chosen font needs it.
 - Rust code lives in `rust/`. Binary name `still`, version 4.0.0.
 - Tests never touch the real profile, the installed copy or the running clock.
 
@@ -47,7 +48,7 @@
 - [ ] Implement, then compare: sizes equal to within 1 px and side-by-side images show no visible difference. Commit.
 
 ### Task 3: Clock window
-**Files:** `rust/crates/still/{Cargo.toml,build.rs}`; `ui/clock.slint`; `src/{main,app,clock,platform/mod,platform/linux}.rs`
+**Files:** `rust/crates/still/{Cargo.toml,build.rs}`; `src/{main,app,clock,menu,platform/mod,platform/linux}.rs`
 
 **Produces:** `App` (prefs, `apply`, `unlock`, `toggle_visibility`, `refresh_time`, `save_soon`, `exit`); `platform::{displays, apply_widget_hints, set_click_through, bring_to_front, pin_to_all_desktops, login_enabled, set_login}`.
 
@@ -56,7 +57,7 @@
 - [ ] Live check with a throwaway profile: transparent, positioned, skip-taskbar/pager/sticky set, input shape empty when click-through is on and restored by unlock. Commit.
 
 ### Task 4: Single instance, tray, weather
-**Files:** `src/{instance,tray,net,forecast}.rs`
+**Files:** `src/{instance,tray,net,forecast,ipc}.rs`
 
 **Produces:** `instance::{acquire, listen}`; `tray::{start, update}`; `forecast::Service::{sync, refresh}` tagging each request with a generation number; `net::{latest_release, forecast, search}`.
 
@@ -75,7 +76,7 @@
 ### Task 6: Packaging
 **Files:** `scripts/publish-linux.sh`, `packaging/linux/*`, `tests/install_no_start.py`, `THIRD-PARTY-NOTICES.md`
 
-- [ ] Build the same archive layout from Rust, with crate licences generated from `cargo metadata`. Existing installer test passes. Measure size and RSS. Commit.
+- [ ] Build the same archive layout from Rust, with crate licences generated from `cargo metadata`. Existing installer test passes. Measure size and PSS against the 15 MB limit. Commit.
 
 ### Task 7: Release preparation
 **Files:** `.github/workflows/release.yml`, both `.csproj` versions, `README.md`, `docs/RELEASE-NOTES.md`

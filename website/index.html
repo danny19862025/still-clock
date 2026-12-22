@@ -280,7 +280,7 @@
         <h2>Quiet by design</h2>
       </div>
       <div class="principles">
-        <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS. WPF on Windows, Avalonia on Linux and macOS, one shared core. No browser engine running on your desktop.</p></div>
+        <div class="principle"><h3>Native, not a web view</h3><p>C# on .NET 10 LTS for Windows and macOS. Version 4 for Linux is rebuilt in Rust, and its clock uses about 12 MB of memory instead of 164 MB. No browser engine running on your desktop.</p></div>
         <div class="principle"><h3>Online only when you ask</h3><p>No server, account or telemetry. Still only contacts GitHub when you press Check for updates, and Open-Meteo every 15 minutes if you turn on Weather (coordinates only).</p></div>
         <div class="principle"><h3>No elevated rights</h3><p>Installs for your user only. No administrator or root rights. Preferences stay in one local JSON file.</p></div>
         <div class="principle"><h3>Accurate and light</h3><p>Reads the system clock on every refresh instead of counting. Ticks once a minute unless seconds are visible, and not at all when hidden.</p></div>
@@ -329,7 +329,7 @@
 
         <div class="os-panel" data-os="linux">
           <ol class="steps">
-            <li><span class="step-n mono">01</span><div><h3>Download</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz"><code>Still-linux-x64.tar.gz</code></a>, a single self-contained executable with .NET included.</p></div></li>
+            <li><span class="step-n mono">01</span><div><h3>Download</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz"><code>Still-linux-x64.tar.gz</code></a>, a single executable that installs for your user only.</p></div></li>
             <li><span class="step-n mono">02</span><div><h3>Install for your user</h3>
               <div class="code">
                 <button class="copy" data-copy="tar -xzf Still-linux-x64.tar.gz &amp;&amp; cd Still-linux-x64 &amp;&amp; ./install.sh">Copy</button>
@@ -338,7 +338,7 @@
 <span class="c">$</span> ./install.sh</code></pre>
               </div>
               <p>No root. Installs to <code>~/.local/opt/still</code>, adds a <code>still</code> command and a menu entry, and starts at login (add <code>--no-autostart</code> to skip that).</p></div></li>
-            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Tested on Arch Linux with KDE Plasma 6 (Wayland). Works on any compositing X11 or Wayland desktop. GNOME needs the AppIndicator extension for the tray icon.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Tested on Arch Linux with KDE Plasma 6 (Wayland). Made for any compositing X11 or Wayland desktop. Version 4 needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 or later). GNOME needs the AppIndicator extension for the tray icon.</p></div></li>
           </ol>
           <p class="fine">To remove Still, run <code>~/.local/opt/still/uninstall.sh</code> (add <code>--purge</code> to delete your settings too).</p>
         </div>

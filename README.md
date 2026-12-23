@@ -115,6 +115,16 @@ xattr -dr com.apple.quarantine /Applications/Still.app
 
 4. Open **Still** from Applications or Spotlight, then pick a preset. Drag the clock to move it; double-click it to open Settings.
 
+### With Homebrew
+
+```sh
+brew tap danny19862025/still-clock https://github.com/danny19862025/still-clock
+brew install --cask danny19862025/still-clock/still
+xattr -dr com.apple.quarantine /Applications/Still.app
+```
+
+The last line is needed because the release is unsigned; run it again after each `brew upgrade --cask danny19862025/still-clock/still`. Remove Still with `brew uninstall --cask danny19862025/still-clock/still` (add `--zap` to also delete your settings and login item).
+
 macOS notes:
 
 - **Menu bar app:** Still runs in the menu bar without a Dock icon, skips Cmd+Tab, and appears on every Space.

@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
   <meta property="og:url" content="https://danny19862025.github.io/still-clock/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=4.0.0">
+  <link rel="stylesheet" href="style.css?v=4.0.0-1">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -313,17 +313,45 @@
         </div>
 
         <div class="os-panel" data-os="macos">
+          <div class="ways">
+          <div>
+          <h3 class="way">With the disk image</h3>
           <ol class="steps">
             <li><span class="step-n mono">01</span><div><h3>Download the DMG</h3><p>Get <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg"><code>Still-macos-arm64.dmg</code></a> for Apple Silicon (M1–M4), or <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg"><code>Still-macos-x64.dmg</code></a> for Intel Macs. Each disk image is self-contained with .NET included.</p></div></li>
             <li><span class="step-n mono">02</span><div><h3>Drag to Applications</h3>
               <p>Open the downloaded DMG and drag <strong>Still</strong> into <strong>Applications</strong>. Because the release is unsigned, remove the Gatekeeper quarantine attribute once in Terminal before opening it:</p>
               <div class="code">
                 <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">Copy</button>
-<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine /Applications/Still.app</code></pre>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine \
+    /Applications/Still.app</code></pre>
               </div>
               <p>No administrator rights needed if you drag Still into <code>~/Applications</code> instead.</p></div></li>
             <li><span class="step-n mono">03</span><div><h3>Pick a preset</h3><p>Open Still from Applications or Spotlight. Still lives in your menu bar (no Dock icon), appears on every Space, and uses <kbd>Cmd</kbd> + <kbd>1</kbd>–<kbd>6</kbd> in Settings.</p></div></li>
           </ol>
+          </div>
+          <div>
+          <h3 class="way">With Homebrew</h3>
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Install</h3>
+              <p>If you use <a href="https://brew.sh" target="_blank" rel="noopener noreferrer">Homebrew</a>, run these in Terminal. It picks the right version for your Mac.</p>
+              <div class="code">
+                <button class="copy" data-copy="brew tap danny19862025/still-clock https://github.com/danny19862025/still-clock &amp;&amp; brew install --cask danny19862025/still-clock/still">Copy</button>
+<pre><code><span class="c">$</span> brew tap danny19862025/still-clock \
+    https://github.com/danny19862025/still-clock
+<span class="c">$</span> brew install --cask \
+    danny19862025/still-clock/still</code></pre>
+              </div></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Allow it to open</h3>
+              <p>The release is unsigned, so remove the quarantine attribute here too, and again after each upgrade:</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">Copy</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine \
+    /Applications/Still.app</code></pre>
+              </div></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Update or remove</h3><p>Run <code>brew upgrade --cask danny19862025/still-clock/still</code> for a new version. <code>brew uninstall --cask danny19862025/still-clock/still</code> removes Still; add <code class="nowrap">--zap</code> to delete your settings and login item too.</p></div></li>
+          </ol>
+          </div>
+          </div>
           <p class="fine">Requires macOS 12 or newer. Preferences stay in <code>~/Library/Application Support/still</code>. To remove Still, drag it to the Trash or run <code>/Applications/Still.app/Contents/Resources/uninstall.sh</code> (add <code>--purge</code> to delete your settings too). Checksums are in <code>SHA256SUMS.txt</code>.</p>
         </div>
 

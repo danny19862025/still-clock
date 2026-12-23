@@ -5,10 +5,13 @@ namespace Still.Core;
 public sealed class SettingsStore(string directory)
 {
     public string FilePath => Path.Combine(directory, "settings.json");
-    public string? Notice { get; private set; }
+    // The load notice lasts for the session: the automatic save at startup must not hide it.
+    private string? loadNotice, saveNotice;
+    public string? Notice => saveNotice ?? loadNotice;
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
     public Preferences Load()
     {
+        loadNotice = null;
         try
         {
             if (!File.Exists(FilePath)) return Preferences.CreateDefault();
@@ -20,7 +23,7 @@ public sealed class SettingsStore(string directory)
         }
         catch (Exception e) when (e is JsonException or IOException or UnauthorizedAccessException)
         {
-            Notice = "Your saved preferences could not be read. Defaults are active.";
+            loadNotice = "Your saved preferences could not be read. Defaults are active.";
             try { File.Copy(FilePath, FilePath + ".damaged", true); } catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
             return Preferences.CreateDefault();
         }
@@ -34,12 +37,12 @@ public sealed class SettingsStore(string directory)
             var temporary = FilePath + ".tmp";
             File.WriteAllText(temporary, JsonSerializer.Serialize(preferences, Options));
             File.Move(temporary, FilePath, true);
-            Notice = null;
+            saveNotice = null;
             return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            Notice = "Changes work for this session, but could not be saved. Check access to your app-data folder.";
+            saveNotice = "Changes work for this session, but could not be saved. Check access to your app-data folder.";
             return false;
         }
     }

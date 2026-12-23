@@ -85,9 +85,10 @@ jobs:
       - name: Write release checksums
         shell: pwsh
         run: |
-          Get-FileHash artifacts/Still-Setup-win-x64.exe,artifacts/Still-win-x64.zip,artifacts/Still-linux-x64.tar.gz,artifacts/Still-macos-arm64.dmg,artifacts/Still-macos-x64.dmg -Algorithm SHA256 |
-            ForEach-Object { "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))" } |
-            Set-Content artifacts/SHA256SUMS.txt
+          # Unix line endings, so sha256sum -c works on Linux and macOS.
+          $lines = Get-FileHash artifacts/Still-Setup-win-x64.exe,artifacts/Still-win-x64.zip,artifacts/Still-linux-x64.tar.gz,artifacts/Still-macos-arm64.dmg,artifacts/Still-macos-x64.dmg -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))" }
+          Set-Content artifacts/SHA256SUMS.txt (($lines -join "`n") + "`n") -NoNewline
       - uses: actions/upload-artifact@v4
         with:
           name: Still-Release

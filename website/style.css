@@ -107,6 +107,9 @@ h1 { font-weight: 400; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; l
 .btn-primary:hover { background: #6eefff; color: var(--on-accent); }
 .btn-ghost { background: var(--raised); color: var(--text); border-color: var(--line-strong); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
 .btn-ghost:hover { background: #222736; color: var(--text); }
+/* Amber from the Flip preset, so the guide reads apart from the downloads. */
+.btn-guide { background: #e8ab35; color: #1a1203; }
+.btn-guide:hover { background: #f4c05a; color: #1a1203; }
 
 /* ===== Preview panel ===== */
 .preview {

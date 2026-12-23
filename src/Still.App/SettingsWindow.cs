@@ -132,7 +132,12 @@ public sealed partial class SettingsWindow : Window
         { ShowPage(Pages[e.Key - Key.D1]); e.Handled = true; }
     }
 
-    private void OnUpdated() { RefreshPreview(DateTime.Now); UpdateStatus(); }
+    // Changes can also come from the clock's menu, the tray or a finished weather download.
+    private void OnUpdated()
+    {
+        RefreshPreview(DateTime.Now); UpdateStatus(); SyncBehavior();
+        if (weatherStatus != null) weatherStatus.Text = WeatherState.Status;
+    }
     public void RefreshPreview(DateTime time)
     {
         preview.Update(P, time);
@@ -156,7 +161,7 @@ public sealed partial class SettingsWindow : Window
     private void ShowPage(string name)
     {
         double offset = name == page ? scroll.VerticalOffset : 0;
-        page = name; panel.Children.Clear(); locked = clickThrough = topmost = login = null; loginNote = null; scale = null; layoutChoice = null;
+        page = name; panel.Children.Clear(); locked = clickThrough = topmost = login = null; loginNote = null; scale = null; layoutChoice = null; weatherStatus = null;
         foreach (var (key, button) in navigation)
         {
             button.Background = key == name ? Ui.SelectedTint : Brushes.Transparent;

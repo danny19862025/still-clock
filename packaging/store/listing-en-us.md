@@ -33,8 +33,15 @@ No account, no ads and no tracking. Still only goes online if you turn on Weathe
 Still is open source under the MIT licence: github.com/danny19862025/still-clock
 
 ## What's new in this version [1500]
-Still has a full redesign: flat, quiet and simpler to use.
+Still has a full redesign, plus fixes for where the clock sits on your desktop.
 
+NEW IN 4.0
+• The clock keeps its place after you minimise it, unplug a display or change its size near a screen edge
+• Opening Still while it is already running now unlocks the clock and opens Settings
+• An open Settings window stays in step with the clock's menu and weather updates
+• If your saved settings can't be read, Still now keeps the message on screen
+
+THE REDESIGN
 • New Settings window: a page list on the left, a live preview on every page and plain, easy-to-scan options
 • All sixteen presets redrawn in calmer solid colours, with no gradients. Glow is now off unless you turn it on
 • Flip is the new starting look for new installs

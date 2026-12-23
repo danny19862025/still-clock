@@ -93,6 +93,13 @@ try
         Equal("Flip", store.Load().Preset); True(store.Notice != null);
         Equal("{ broken", File.ReadAllText(store.FilePath + ".damaged"));
     });
+    Test("the damaged-settings notice outlives the automatic save at startup", () =>
+    {
+        File.WriteAllText(store.FilePath, "{ broken");
+        var reopened = new SettingsStore(directory);
+        True(reopened.Save(reopened.Load())); True(reopened.Notice != null);
+        True(reopened.Load() != null); Equal<string?>(null, reopened.Notice);
+    });
     Test("null and invalid fields normalize safely", () =>
     {
         File.WriteAllText(store.FilePath, "{\"Font\":null,\"TextColor\":null,\"Template\":null,\"Scale\":-5,\"FontSize\":99999,\"Preset\":\"nope\",\"ClickThrough\":true}");

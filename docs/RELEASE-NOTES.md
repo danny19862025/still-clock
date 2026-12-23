@@ -1,13 +1,15 @@
-Still 3.0.0 is a full redesign: flat, quiet and simpler to use.
+Still 4.0.0 rebuilds the Linux app in Rust so the clock uses far less memory.
 
-- **New Settings window:** a page list on the left, a live preview above every page, and plain rows for each option. Options that only suit one layout appear when you pick it. About matches, in dark and light.
-- **Flat clock faces:** all sixteen presets are redrawn in calmer solid colours, with no gradients or fades. None of them glows by default; turn on Glow on the Effects page if you like it.
-- **Flip is the new default** for new installs and for Reset to defaults.
-- **New one-click colours:** White, Black, Amber, Sage, Sky, Rose, Lilac and Red.
-- **Fixed:** the Arc layout's date no longer overlaps the minutes, and on Windows the Settings switches now work with screen readers.
-- **New app icon.**
+**Linux**
 
-Your settings are kept. The Gradient text and Fade options have been removed, so a look that used them now shows in solid colours. Your clock's saved colours and glow stay as they are; pick its preset again to get the new version.
+- **About 12 MB of memory instead of about 165 MB**, measured on KDE Plasma 6 with the same clock.
+- **Settings opens as its own process** and gives all its memory back when you close it. Weather downloads work the same way.
+- **Smaller download**, with no .NET runtime inside.
+- The clock, all sixteen presets, Settings, tray menu and shortcuts look and work as before. Your settings, position and start-at-login choice are kept.
+- Alt+letter shortcuts for individual settings are gone. Tab, arrow keys, Ctrl+1 to Ctrl+6 and F1 still work.
+- Needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 or later).
+
+**Windows and macOS** have no changes in this version. The number moves so all three stay in step.
 
 Windows: open About and press Check for updates, or download Still-Setup-win-x64.exe and run Setup.
 

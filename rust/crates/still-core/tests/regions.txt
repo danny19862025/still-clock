@@ -1,0 +1,548 @@
+af_NA|2 Januarie 2026|2 Jan.|Vr. Januarie Vrydag|nm.|2026-01-02
+af_ZA|2 Januarie 2026|2 Jan.|Vr. Januarie Vrydag|nm.|2026-01-02
+agq_CM|2 ndzɔ̀ŋɔ̀nùm 2026|2 nùm|ghɨ ndzɔ̀ŋɔ̀nùm tsuʔughɨ̂m|a.k|2/1/2026
+ak_GH|2 Ɔpɛpɔn 2026|2 Ɔpɛpɔn|Fia Ɔpɛpɔn Fiada|ANW|2/1/2026
+am_ET|2 ጃንዋሪ 2026|2 ጃን|ዓርብ ጃንዋሪ ዓርብ|ከሰዓት|02/01/2026
+ar_AE|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_BH|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_DJ|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_DZ|2 جانفي 2026|2 جانفي|الجمعة جانفي الجمعة|م|2‏‏/1‏‏/2026
+ar_EG|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_EH|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_ER|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_IL|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_IQ|2 كانون الثاني 2026|2 كانون الثاني|الجمعة كانون الثاني الجمعة|م|2‏‏/1‏‏/2026
+ar_JO|2 كانون الثاني 2026|2 كانون الثاني|الجمعة كانون الثاني الجمعة|م|2‏‏/1‏‏/2026
+ar_KM|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_KW|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_LB|2 كانون الثاني 2026|2 كانون الثاني|الجمعة كانون الثاني الجمعة|م|2‏‏/1‏‏/2026
+ar_LY|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_MA|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_MR|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_OM|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_PS|2 كانون الثاني 2026|2 كانون الثاني|الجمعة كانون الثاني الجمعة|م|2‏‏/1‏‏/2026
+ar_QA|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_SA|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_SD|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_SO|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_SS|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_SY|2 كانون الثاني 2026|2 كانون الثاني|الجمعة كانون الثاني الجمعة|م|2‏‏/1‏‏/2026
+ar_TD|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+ar_TN|2 جانفي 2026|2 جانفي|الجمعة جانفي الجمعة|م|2‏‏/1‏‏/2026
+ar_YE|2 يناير 2026|2 يناير|الجمعة يناير الجمعة|م|2‏‏/1‏‏/2026
+as_IN|2 জানুৱাৰী 2026|2 জানু|শুক্ৰ জানুৱাৰী শুক্ৰবাৰ|অপৰাহ্ন|2-1-2026
+asa_TZ|2 Januari 2026|2 Jan|Ijm Januari Ijumaa|ichamthi|02/01/2026
+ast_ES|2 de xineru 2026|2 xin|vie xineru vienres|PM|2/1/2026
+az_AZ|2 yanvar 2026|2 yan|C. yanvar cümə|PM|02.01.2026
+ba_RU|2 ғинуар 2026|2 ғин.|йом. ғинуар йома|PM|02.01.2026
+bas_CM|2 Kɔndɔŋ 2026|2 kɔn|kɔɔ Kɔndɔŋ ŋgwà kɔɔ|I ɓugajɔp|2/1/2026
+be_BY|2 студзеня 2026|2 сту|пт студзень пятніца|PM|2.01.2026
+bem_ZM|2 Januari 2026|2 Jan|Palichisano Januari Palichisano|akasuba|02/01/2026
+bez_TZ|2 pa mwedzi gwa hutala 2026|2 Hut|Hih pa mwedzi gwa hutala pa hihanu|pamunyi|02/01/2026
+bg_BG|2 януари 2026|2 яну|пт януари петък|pm|2.01.2026 г.
+bgc_IN|2 जनवरी 2026|2 जनवरी|शुक्रवार जनवरी शुक्रवार|PM|2026-01-02
+bho_IN|2 जनवरी 2026|2 जनवरी|शुक्रबार जनवरी शुक्रबार|PM|2026-01-02
+blo_BJ|2 ɩjikawǝrka kaŋɔrɔ 2026|2 kaw|arɩs ɩjikawǝrka kaŋɔrɔ arɩsǝma|2ja|1/2/2026
+bm_ML|2 zanwuye 2026|2 zan|jum zanwuye juma|PM|2/1/2026
+bn_BD|2 জানুয়ারি 2026|2 জানু|শুক্র জানুয়ারি শুক্রবার|PM|2/1/2026
+bn_IN|2 জানুয়ারি 2026|2 জানু|শুক্র জানুয়ারি শুক্রবার|PM|2/1/2026
+bo_CN|2 ཟླ་བ་དང་པོ 2026|2 ཟླ་༡|པ་སངས་ ཟླ་བ་དང་པོ་ གཟའ་པ་སངས་|ཕྱི་དྲོ་|2026-01-02
+bo_IN|2 ཟླ་བ་དང་པོ 2026|2 ཟླ་༡|པ་སངས་ ཟླ་བ་དང་པོ་ གཟའ་པ་སངས་|ཕྱི་དྲོ་|2026-01-02
+br_FR|2 Genver 2026|2 Gen.|Gwe. Genver Gwener|G.M.|02/01/2026
+brx_IN|2 जानुवारी 2026|2 जान|सुखुर जानुवारी सुुखुरबार|बेलासे|02-01-2026
+bs_BA|2 januar 2026|2 jan|pet januar petak|p. m.|2. 1. 2026.
+bua_RU|2 нэгэдүгээр һара 2026|2 нэгэдүгээр һара|баасан нэгэдүгээр һара баасан|PM|2026-01-02
+ca_AD|2 de gener 2026|2 de gen.|dv. gener divendres|p. m.|2/1/2026
+ca_ES|2 de gener 2026|2 de gen.|dv. gener divendres|p. m.|2/1/2026
+ca_FR|2 de gener 2026|2 de gen.|dv. gener divendres|p. m.|2/1/2026
+ca_IT|2 de gener 2026|2 de gen.|dv. gener divendres|p. m.|2/1/2026
+ccp_BD|2 𑄎𑄚𑄪𑄠𑄢𑄨 2026|2 𑄎𑄚𑄪|𑄥𑄪𑄇𑄴𑄇𑄮𑄢𑄴 𑄎𑄚𑄪𑄠𑄢𑄨 𑄥𑄪𑄇𑄴𑄇𑄮𑄢𑄴𑄝𑄢𑄴|PM|2/1/2026
+ccp_IN|2 𑄎𑄚𑄪𑄠𑄢𑄨 2026|2 𑄎𑄚𑄪|𑄥𑄪𑄇𑄴𑄇𑄮𑄢𑄴 𑄎𑄚𑄪𑄠𑄢𑄨 𑄥𑄪𑄇𑄴𑄇𑄮𑄢𑄴𑄝𑄢𑄴|PM|2/1/2026
+ce_RU|2 январь 2026|2 янв|пӀе январь пӀераска|PM|2026-01-02
+ceb_PH|2 Enero 2026|2 Ene|Biy Enero Biyernes|PM|1/2/2026
+cgg_UG|2 Okwokubanza 2026|2 KBZ|OKT Okwokubanza Orwakataano|PM|02/01/2026
+chr_US|2 ᎤᏃᎸᏔᏅ 2026|2 ᎤᏃ|ᏧᎾᎩ ᎤᏃᎸᏔᏅ ᏧᎾᎩᎶᏍᏗ|ᏒᎯᏱᎢ|1/2/2026
+ckb_IQ|2 کانوونی دووەم 2026|2 کانوونی دووەم|ھەینی کانوونی دووەم ھەینی|د.ن|2026-01-02
+ckb_IR|12 بەفرانبار 1404|12 بەفرانبار|ھەینی بەفرانبار ھەینی|د.ن|AP 1404-10-12
+cs_CZ|2 ledna 2026|2 led|pá leden pátek|odp.|02.01.2026
+csw_CA|2 ᐅᒉᒥᑮᓯᑳᐏᐲᓯᒼ 2026|2 ᐅᒉᒥᑮᓯᑳᐏᐲᓯᒼ|ᑫᑳᐨ ᒫᑎᓇᐍᑮᓯᑳᐤ ᐅᒉᒥᑮᓯᑳᐏᐲᓯᒼ ᑫᑳᐨ ᒫᑎᓇᐍᑮᓯᑳᐤ|ᐲᒼ|2026-01-02
+cv_RU|2 кӑрлач 2026|2 кӑр.|эр кӑрлач эрне кун|к. х.|2026.01.02
+cy_GB|2 Ionawr 2026|2 Ion|Gwe Ionawr Dydd Gwener|PM|02/01/2026
+da_DK|2 januar 2026|2 jan.|fre. januar fredag|PM|02.01.2026
+da_GL|2 januar 2026|2 jan.|fre. januar fredag|PM|02.01.2026
+dav_KE|2 Mori ghwa imbiri 2026|2 Imb|Kas Mori ghwa imbiri Kuramuka kasanu|luma lwa p|02/01/2026
+de_AT|2 Jänner 2026|2 Jän.|Fr Jänner Freitag|PM|02.01.2026
+de_BE|2 Januar 2026|2 Jan.|Fr Januar Freitag|PM|02.01.2026
+de_CH|2 Januar 2026|2 Jan.|Fr Januar Freitag|PM|02.01.2026
+de_DE|2 Januar 2026|2 Jan.|Fr Januar Freitag|PM|02.01.2026
+de_IT|2 Jänner 2026|2 Jän.|Fr Jänner Freitag|PM|02.01.2026
+de_LI|2 Januar 2026|2 Jan.|Fr Januar Freitag|PM|02.01.2026
+de_LU|2 Januar 2026|2 Jan.|Fr Januar Freitag|PM|02.01.2026
+dje_NE|2 Žanwiye 2026|2 Žan|Alz Žanwiye Alzuma|Zaarikay b|2/1/2026
+doi_IN|2 जनवरी 2026|2 जन.|शुक्र जनवरी शुक्रबार|स’ञ|2/1/2026
+dsb_DE|2 januara 2026|2 jan.|pět januar pětk|wótp.|2.1.2026
+dua_CM|2 dimɔ́di 2026|2 di|ɗón dimɔ́di ɗónɛsú|ebyámu|2/1/2026
+dyo_SN|2 Sanvie 2026|2 Sa|Arj Sanvie Arjuma|PM|2/1/2026
+dz_BT|2 ཟླ་དངཔ་ 2026|2 ༡|སྤེན་ སྤྱི་ཟླ་དངཔ་ གཟའ་སྤེན་པ་|ཕྱི་ཆ་|2026-01-02
+ebu_KE|2 Mweri wa mbere 2026|2 Mbe|Maa Mweri wa mbere Njumaa|UT|02/01/2026
+ee_GH|2 dzove 2026|2 dzv|fiɖ dzove fiɖa|ɣetrɔ|1/2/2026
+ee_TG|2 dzove 2026|2 dzv|fiɖ dzove fiɖa|ɣetrɔ|1/2/2026
+el_CY|2 Ιανουαρίου 2026|2 Ιαν|Παρ Ιανουάριος Παρασκευή|μ.μ.|2/1/2026
+el_GR|2 Ιανουαρίου 2026|2 Ιαν|Παρ Ιανουάριος Παρασκευή|μ.μ.|2/1/2026
+en_AE|2 January 2026|2 Jan|Fri January Friday|PM|02/01/2026
+en_AG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_AI|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_AS|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_AT|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_AU|2 January 2026|2 Jan|Fri January Friday|pm|2/1/2026
+en_BB|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_BE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_BI|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_BM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_BS|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_BW|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_BZ|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_CA|2 January 2026|2 Jan|Fri January Friday|p.m.|2026-01-02
+en_CC|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_CH|2 January 2026|2 Jan|Fri January Friday|pm|02.01.2026
+en_CK|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_CM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_CX|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_CY|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_CZ|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_DE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_DG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_DK|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_DM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_EE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_ER|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_ES|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_FI|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_FJ|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_FK|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_FM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_FR|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GB|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GD|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GH|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GI|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GS|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_GU|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_GY|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_HK|2 January 2026|2 Jan|Fri January Friday|pm|2/1/2026
+en_HU|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_ID|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_IE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_IL|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_IM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_IN|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_IO|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_IT|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_JE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_JM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_JP|2 January 2026|2 Jan|Fri January Friday|PM|2026/01/02
+en_KE|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_KI|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_KN|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_KY|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_LC|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_LR|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_LS|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_LT|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_LV|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MH|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_MO|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MP|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_MS|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MT|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MU|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MV|2 January 2026|2 Jan|Fri January Friday|pm|2-1-2026
+en_MW|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_MY|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NA|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NF|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NL|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NO|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NR|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NU|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_NZ|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_PG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_PH|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_PK|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_PL|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_PN|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_PR|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_PT|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_PW|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_RO|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_RW|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SB|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SC|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SD|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SE|2 January 2026|2 Jan|Fri January Friday|pm|2026-01-02
+en_SG|2 January 2026|2 Jan|Fri January Friday|pm|2/1/2026
+en_SH|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SI|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SK|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SL|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SS|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SX|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_SZ|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_TC|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_TK|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_TO|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_TT|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_TV|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_TZ|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_UA|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_UG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_UM|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_US|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_VC|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_VG|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_VI|2 January 2026|2 Jan|Fri January Friday|PM|1/2/2026
+en_VU|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_WS|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_ZA|2 January 2026|2 Jan|Fri January Friday|pm|2026/01/02
+en_ZM|2 January 2026|2 Jan|Fri January Friday|pm|02/01/2026
+en_ZW|2 January 2026|2 Jan|Fri January Friday|pm|2/1/2026
+es_AR|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_BO|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_BR|2 enero 2026|2 ene|vie enero viernes|p.m.|2/1/2026
+es_BZ|2 enero 2026|2 ene|vie enero viernes|p.m.|2/1/2026
+es_CL|2 enero 2026|2 ene|vie enero viernes|p. m.|02-01-2026
+es_CO|2 enero 2026|2 ene|vie enero viernes|p. m.|2/01/2026
+es_CR|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_CU|2 enero 2026|2 ene|vie enero viernes|p.m.|2/1/2026
+es_DO|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_EA|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_EC|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_ES|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_GQ|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_GT|2 enero 2026|2 ene|vie enero viernes|p. m.|2/01/2026
+es_HN|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_IC|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_MX|2 enero 2026|2 ene|vie enero viernes|p.m.|02/01/2026
+es_NI|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_PA|2 enero 2026|2 ene|vie enero viernes|p. m.|01/02/2026
+es_PE|2 enero 2026|2 ene.|vie Enero viernes|p. m.|2/01/2026
+es_PH|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_PR|2 enero 2026|2 ene|vie enero viernes|p. m.|01/02/2026
+es_PY|2 enero 2026|2 ene.|vie enero viernes|p. m.|2/1/2026
+es_SV|2 enero 2026|2 ene|vie enero viernes|p. m.|2/1/2026
+es_US|2 enero 2026|2 ene|vie enero viernes|p.m.|2/1/2026
+es_UY|2 enero 2026|2 ene.|vie Enero viernes|p. m.|2/1/2026
+es_VE|2 enero 2026|2 ene.|vie enero viernes|p. m.|2/1/2026
+et_EE|2 jaanuar 2026|2 jaan|R jaanuar reede|PM|02.01.2026
+eu_ES|2 urtarrila 2026|2 urt.|or. urtarrila ostirala|PM|2026/1/2
+ewo_CM|2 ngɔn osú 2026|2 ngo|fúl ngɔn osú fúladé|ngəgógəle|2/1/2026
+fa_AF|12 جدی 1404|12 جدی|جمعه جدی جمعه|ب.ظ.|1404/10/12
+fa_IR|12 دی 1404|12 دی|جمعه دی جمعه|ب.ظ.|1404/10/12
+fi_FI|2 tammikuuta 2026|2 tammi|pe tammikuu perjantai|ip.|2.1.2026
+fil_PH|2 Enero 2026|2 Ene|Biy Enero Biyernes|PM|1/2/2026
+fo_DK|2 januar 2026|2 jan.|frí januar fríggjadagur|PM|02.01.2026
+fo_FO|2 januar 2026|2 jan.|frí januar fríggjadagur|PM|02.01.2026
+fr_BE|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|2/01/2026
+fr_BF|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_BI|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_BJ|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_BL|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_CA|2 janvier 2026|2 janv.|ven. janvier vendredi|p.m.|2026-01-02
+fr_CD|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_CF|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_CG|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_CH|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02.01.2026
+fr_CI|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_CM|2 janvier 2026|2 janv.|ven. janvier vendredi|soir|02/01/2026
+fr_DJ|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_DZ|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_FR|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_GA|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_GF|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_GN|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_GP|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_GQ|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_HT|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_KM|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_LU|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_MA|2 janvier 2026|2 jan.|ven. janvier vendredi|PM|02/01/2026
+fr_MC|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_MF|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_MG|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_ML|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_MQ|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_MR|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_MU|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_NC|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_NE|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_PF|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_PM|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_RE|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_RW|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_SC|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_SN|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_SY|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_TD|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_TG|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_TN|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_VU|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_WF|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fr_YT|2 janvier 2026|2 janv.|ven. janvier vendredi|PM|02/01/2026
+fur_IT|2 Zenâr 2026|2 Zen|vin Zenâr vinars|p.|02/01/2026
+fy_NL|2 Jannewaris 2026|2 Jan|fr Jannewaris freed|PM|02-01-2026
+ga_GB|2 Eanáir 2026|2 Ean|Aoine Eanáir Dé hAoine|i.n.|2/1/2026
+ga_IE|2 Eanáir 2026|2 Ean|Aoine Eanáir Dé hAoine|i.n.|2/1/2026
+gaa_GH|2 Aharabata 2026|2 Aharabata|Sohaa Aharabata Sohaa|PM|2026-01-02
+gd_GB|2 dhen Fhaoilleach 2026|2 Faoi|Dih Am Faoilleach DihAoine|f|02/01/2026
+gl_ES|2 xaneiro 2026|2 xan.|ven. xaneiro venres|p.m.|02/01/2026
+gsw_CH|2 Januar 2026|2 Jan|Fr. Januar Friitig|nam.|02.01.2026
+gsw_FR|2 Januar 2026|2 Jan|Fr. Januar Friitig|nam.|02.01.2026
+gsw_LI|2 Januar 2026|2 Jan|Fr. Januar Friitig|nam.|02.01.2026
+gu_IN|2 જાન્યુઆરી 2026|2 જાન્યુ|શુક્ર જાન્યુઆરી શુક્રવાર|PM|2/1/2026
+guz_KE|2 Chanuari 2026|2 Can|Icm Chanuari Ichuma|Mo|02/01/2026
+gv_IM|2 Jerrey-geuree 2026|2 J-guer|Jeh Jerrey-geuree Jeheiney|p.m.|2026-01-02
+ha_GH|2 Janairu 2026|2 Jan|Jum Janairu Jummaʼa|YM|2/1/2026
+ha_NE|2 Janairu 2026|2 Jan|Jum Janairu Jummaʼa|YM|2/1/2026
+ha_NG|2 Janairu 2026|2 Jan|Jum Janairu Jummaʼa|YM|2/1/2026
+haw_US|2 Ianuali 2026|2 Ian.|P5 Ianuali Poʻalima|PM|2/1/2026
+he_IL|2 ינואר 2026|2 ינו׳|יום ו׳ ינואר יום שישי|PM|2.1.2026
+hi_IN|2 जनवरी 2026|2 जन॰|शुक्र जनवरी शुक्रवार|pm|2/1/2026
+hr_BA|2 siječnja 2026|2 sij|pet siječanj petak|PM|2. 1. 2026.
+hr_HR|2 siječnja 2026|2 sij|pet siječanj petak|PM|02. 01. 2026.
+hsb_DE|2 januara 2026|2 jan.|pja januar pjatk|pop.|2.1.2026
+hu_HU|2 január 2026|2 jan.|P január péntek|du.|2026. 01. 02.
+hy_AM|2 հունվարի 2026|2 հնվ|ուր հունվար ուրբաթ|PM|02.01.2026
+id_ID|2 Januari 2026|2 Jan|Jum Januari Jumat|PM|02/01/2026
+ie_EE|2 januar 2026|2 jan.|ven. januar venerdí|p.m.|2.1.2026
+ig_NG|2 Jenụwarị 2026|2 Jen|Fraị Jenụwarị Fraịdee|N’abalị|2/1/2026
+ii_CN|2 ꋍꆪ 2026|2 ꋍꆪ|ꆏꉬ ꋍꆪ ꆏꊂꉬ|ꁯꋒ|2026-01-02
+is_IS|2 janúar 2026|2 jan.|fös. janúar föstudagur|e.h.|2.1.2026
+it_CH|2 gennaio 2026|2 gen|ven gennaio venerdì|PM|02.01.2026
+it_IT|2 gennaio 2026|2 gen|ven gennaio venerdì|PM|02/01/2026
+it_SM|2 gennaio 2026|2 gen|ven gennaio venerdì|PM|02/01/2026
+it_VA|2 gennaio 2026|2 gen|ven gennaio venerdì|PM|02/01/2026
+ja_JP|2 1月 2026|2 1月|金 1月 金曜日|午後|2026/01/02
+jgo_CM|2 Nduŋmbi Saŋ 2026|2 Nduŋmbi Saŋ|Fɛlâyɛdɛ Nduŋmbi Saŋ Fɛlâyɛdɛ|ŋka mbɔ́t nji|2026-01-02
+jmc_TZ|2 Januari 2026|2 Jan|Iju Januari Ijumaa|kyiukonyi|02/01/2026
+jv_ID|2 Januari 2026|2 Jan|Jum Januari Jumat|Wengi|02-01-2026
+ka_GE|2 იანვარი 2026|2 იან|პარ იანვარი პარასკევი|PM|02.01.2026
+kab_DZ|2 Yennayer 2026|2 Yen|Sem Yennayer Sem|n tmeddit|2/1/2026
+kam_KE|2 Mwai wa mbee 2026|2 Mbe|Wtn Mwai wa mbee Wa katano|Ĩyawĩoo|02/01/2026
+kde_TZ|2 Mwedi Ntandi 2026|2 Jan|Ll7 Mwedi Ntandi Liduva lyannyano na mavili|Chilo|02/01/2026
+kea_CV|2 Janeru 2026|2 Jan|ses Janeru sesta-fera|pm|02/01/2026
+kgp_BR|2 1-Kysã 2026|2 1Ky.|pén. 1-Kysã pénkar-kurã-há|PM|02/01/2026
+khq_ML|2 Žanwiye 2026|2 Žan|Alj Žanwiye Aljuma|Aluula|2/1/2026
+ki_KE|2 Njenuarĩ 2026|2 JEN|NMA Njenuarĩ Njumaa|Hwaĩ-inĩ|02/01/2026
+kk_KZ|2 қаңтар 2026|2 қаң.|жм Қаңтар жұма|PM|02.01.2026
+kkj_CM|2 pamba 2026|2 pamba|vaŋdɛrɛdi pamba vaŋdɛrɛdi|PM|02/01 2026
+kl_GL|2 januaarip 2026|2 jan|tal januaari tallimanngorneq|PM|2026-01-02
+kln_KE|2 Mulgul 2026|2 Mul|Kom Mulgul Komuut|koosk|02/01/2026
+km_KH|2 មករា 2026|2 មករា|សុក្រ មករា សុក្រ|PM|2/1/2026
+kn_IN|2 ಜನವರಿ 2026|2 ಜನ|ಶುಕ್ರ ಜನವರಿ ಶುಕ್ರವಾರ|PM|2/1/2026
+ko_CN|2 1월 2026|2 1월|금 1월 금요일|오후|2026. 1. 2.
+ko_KP|2 1월 2026|2 1월|금 1월 금요일|오후|2026. 1. 2.
+ko_KR|2 1월 2026|2 1월|금 1월 금요일|오후|2026. 1. 2.
+ksb_TZ|2 Januali 2026|2 Jan|Iju Januali Ijumaa|nyiaghuo|02/01/2026
+ksf_CM|2 ŋwíí a ntɔ́ntɔ 2026|2 ŋ1|júm ŋwíí a ntɔ́ntɔ júmbá|cɛɛ́nko|2/1/2026
+ksh_DE|2 Jannewa 2026|2 Jan|Fr. Jannewa Friidaach|n.M.|2. 1. 2026
+ku_TR|2 rêbendan 2026|2 rbn|înî rêbendan înî|PN|02.01.2026
+kw_GB|2 mis Genver 2026|2 Gen|Gwe mis Genver dy Gwener|p.m.|2026-01-02
+ky_KG|2 январь 2026|2 янв.|жума Январь жума|тк|2/1/2026
+lag_TZ|2 Kʉfúngatɨ 2026|2 Fúngatɨ|Ijm Kʉfúngatɨ Ijumáa|MUU|02/01/2026
+lb_LU|2 Januar 2026|2 Jan.|Fre Januar Freideg|nomëttes|02.01.2026
+lg_UG|2 Janwaliyo 2026|2 Jan|Lw5 Janwaliyo Lwakutaano|PM|02/01/2026
+lij_IT|2 de zenâ 2026|2 de zenâ|venardì de zenâ venardì|PM|2026-01-02
+lkt_US|2 Wiótheȟika Wí 2026|2 Wiótheȟika Wí|Aŋpétuzaptaŋ Wiótheȟika Wí Aŋpétuzaptaŋ|PM|1/2/2026
+lmo_IT|2 sginer 2026|2 sginer|venerdì sginer venerdì|PM|2026-01-02
+ln_AO|2 sánzá ya yambo 2026|2 yan|mtn sánzá ya yambo mokɔlɔ ya mítáno|mpókwa|2/1/2026
+ln_CD|2 sánzá ya yambo 2026|2 yan|mtn sánzá ya yambo mokɔlɔ ya mítáno|mpókwa|2/1/2026
+ln_CF|2 sánzá ya yambo 2026|2 yan|mtn sánzá ya yambo mokɔlɔ ya mítáno|mpókwa|2/1/2026
+ln_CG|2 sánzá ya yambo 2026|2 yan|mtn sánzá ya yambo mokɔlɔ ya mítáno|mpókwa|2/1/2026
+lo_LA|2 ມັງກອນ 2026|2 ມ.ກ.|ສຸກ ມັງກອນ ວັນສຸກ|ຫຼັງທ່ຽງ|2/1/2026
+lrc_IQ|2 جانڤیە 2026|2 جانڤیە|Fri جانڤیە Fri|PM|2026-01-02
+lrc_IR|12 Dey 1404|12 Dey|Fri Dey Fri|PM|AP 1404-10-12
+lt_LT|2 sausio 2026|2 saus.|pn sausis penktadienis|popiet|2026-01-02
+lu_CD|2 Ciongo 2026|2 Cio|Ngv Ciongo Ngòvya|Dilolo|2/1/2026
+luo_KE|2 Dwe mar Achiel 2026|2 DAC|TAB Dwe mar Achiel Tich Abich|OT|02/01/2026
+luy_KE|2 Januari 2026|2 Jan|Ij Januari Murwa wa Katano|p.m.|02/01/2026
+lv_LV|2 janvāris 2026|2 janv.|Piektd. janvāris Piektdiena|pēcp.|02.01.2026
+mai_IN|2 जनवरी 2026|2 जन॰|शुक्र जनवरी शुक्र दिन|सांझ|2/1/2026
+mas_KE|2 Oladalʉ́ 2026|2 Dal|Iju Oladalʉ́ Jumáa|Ɛndámâ|02/01/2026
+mas_TZ|2 Oladalʉ́ 2026|2 Dal|Iju Oladalʉ́ Jumáa|Ɛndámâ|02/01/2026
+mer_KE|2 Januarĩ 2026|2 JAN|WTN Januarĩ Wetano|ŨG|02/01/2026
+mfe_MU|2 zanvie 2026|2 zan|van zanvie vandredi|PM|2/1/2026
+mg_MG|2 Janoary 2026|2 Jan|Zom Janoary Zoma|PM|2026-01-02
+mgh_MZ|2 Mweri wo kwanza 2026|2 Kwa|Iju Mweri wo kwanza Ijumaa|mchochil’l|02/01/2026
+mgo_CM|2 iməg mbegtug 2026|2 mbegtug|Aneg 6 iməg mbegtug Aneg 6|PM|2026-01-02
+mi_NZ|2 Hānuere 2026|2 Hān|Par Hānuere Paraire|PM|02-01-2026
+mk_MK|2 јануари 2026|2 јан.|пет. јануари петок|попл.|2.1.2026 г.
+ml_IN|2 ജനുവരി 2026|2 ജനു|വെള്ളി ജനുവരി വെള്ളിയാഴ്‌ച|PM|2/1/2026
+mn_MN|2 нэгдүгээр сар 2026|2 1-р сар|Ба Нэгдүгээр сар Баасан|ү.х.|2026.01.02
+mr_IN|2 जानेवारी 2026|2 जाने|शुक्र जानेवारी शुक्रवार|PM|2/1/2026
+ms_BN|2 Januari 2026|2 Jan|Jum Januari Jumaat|PTG|2/01/2026
+ms_ID|2 Januari 2026|2 Jan|Jum Januari Jumaat|PTG|02/01/2026
+ms_MY|2 Januari 2026|2 Jan|Jum Januari Jumaat|PTG|2/01/2026
+ms_SG|2 Januari 2026|2 Jan|Jum Januari Jumaat|PTG|2/01/2026
+mt_MT|2 Jannar 2026|2 Jan|Ġim Jannar Il-Ġimgħa|PM|02/01/2026
+mua_CM|2 Fĩi Loo 2026|2 FLO|Cga Fĩi Loo Comgaisuu|lilli|2/1/2026
+my_MM|2 ဇန်နဝါရီ 2026|2 ဇန်|သောကြာ ဇန်နဝါရီ သောကြာ|ညနေ|2/1/2026
+mzn_IR|12 Dey 1404|12 Dey|Fri Dey Fri|PM|AP 1404-10-12
+naq_NA|2 ǃKhanni 2026|2 Jan|Fr ǃKhanni Fraitaxtsees|ǃuias|02/01/2026
+nb_NO|2 januar 2026|2 jan.|fre. januar fredag|p.m.|02.01.2026
+nb_SJ|2 januar 2026|2 jan.|fre. januar fredag|p.m.|02.01.2026
+nd_ZW|2 Zibandlela 2026|2 Zib|Sih Zibandlela Sihlanu|PM|02/01/2026
+nds_DE|2 Januaar 2026|2 Januaar|Freedag Januaar Freedag|PM|2026-01-02
+nds_NL|2 Januaar 2026|2 Januaar|Freedag Januaar Freedag|PM|2026-01-02
+ne_IN|2 जनवरी 2026|2 जनवरी|शुक्र जनवरी शुक्रबार|अपराह्न|2026/1/2
+ne_NP|2 जनवरी 2026|2 जनवरी|शुक्र जनवरी शुक्रबार|अपराह्न|2026/1/2
+nl_AW|2 januari 2026|2 jan|vr januari vrijdag|p.m.|02-01-2026
+nl_BE|2 januari 2026|2 jan|vr januari vrijdag|p.m.|2/01/2026
+nl_BQ|2 januari 2026|2 jan|vr januari vrijdag|p.m.|02-01-2026
+nl_CW|2 januari 2026|2 jan|vr januari vrijdag|p.m.|02-01-2026
+nl_NL|2 januari 2026|2 jan|vr januari vrijdag|p.m.|02-01-2026
+nl_SR|2 januari 2026|2 jan|vr januari vrijdag|p.m.|02-01-2026
+nl_SX|2 januari 2026|2 jan|vr januari vrijdag|p.m.|02-01-2026
+nmg_CM|2 ngwɛn matáhra 2026|2 ng1|mbs ngwɛn matáhra mabágá má sukul|kugú|2/1/2026
+nn_NO|2 januar 2026|2 jan.|fre januar fredag|e.m.|02.01.2026
+nnh_CM|2 saŋ tsetsɛ̀ɛ lùm 2026|2 saŋ tsetsɛ̀ɛ lùm|mvfò màga lyɛ̌ʼ saŋ tsetsɛ̀ɛ lùm mvfò màga lyɛ̌ʼ|ncwònzém|02/01/2026
+nqo_GN|2 ߓߌ߲ߠߊߥߎߟߋ߲ 2026|2 ߓߌ߲ߠ|ߛߌ߬ߣ ߓߌ߲ߠߊߥߎߟߋ߲ ߛߌ߬ߣߌ߲߬ߟߏ߲|ߥ|2026-01-02
+nso_ZA|2 Janeware 2026|2 Jan|Hla Janeware Labohlano|PM|2026-01-02
+nus_SS|2 Tiop thar pɛt 2026|2 Tiop|Dhieec Tiop thar pɛt Dhieec lätni|TŊ|2/01/2026
+nyn_UG|2 Okwokubanza 2026|2 KBZ|OKT Okwokubanza Orwakataano|PM|02/01/2026
+oc_ES|2 de genièr 2026|2 de genièr|divendres de genièr divendres|PM|2026-01-02
+oc_FR|2 de genièr 2026|2 de genièr|divendres de genièr divendres|PM|2026-01-02
+om_ET|2 Amajjii 2026|2 Ama|Jim Amajjii Jimaata|WB|1/2/2026
+om_KE|2 Amajjii 2026|2 Ama|Jim Amajjii Jimaata|WB|1/2/2026
+or_IN|2 ଜାନୁଆରୀ 2026|2 ଜାନୁଆରୀ|ଶୁକ୍ର ଜାନୁଆରୀ ଶୁକ୍ରବାର|PM|1/2/2026
+os_GE|2 январы 2026|2 янв.|Мрб Январь Майрӕмбон|PM|02.01.2026
+os_RU|2 январы 2026|2 янв.|Мрб Январь Майрӕмбон|PM|02.01.2026
+pa_IN|2 ਜਨਵਰੀ 2026|2 ਜਨ|ਸ਼ੁੱਕਰ ਜਨਵਰੀ ਸ਼ੁੱਕਰਵਾਰ|PM|2/1/2026
+pcm_NG|2 Jénúári 2026|2 Jén|Fraí Jénúári Fraídè|FI|02/01/2026
+pl_PL|2 stycznia 2026|2 sty|pt. styczeń piątek|PM|2.01.2026
+pms_IT|2 gené 2026|2 gené|vënner gené vënner|PM|2026-01-02
+prg_PL|2 rags 2026|2 rags|pēntniks rags pēntniks|PM|2026-01-02
+ps_AF|12 مرغومی 1404|12 مرغومی|جمعه مرغومی جمعه|غ.و.|AP 1404/10/12
+ps_PK|2 جنوري 2026|2 جنوري|جمعه جنوري جمعه|غ.و.|2026/1/2
+pt_AO|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_BR|2 janeiro 2026|2 jan.|sex. janeiro sexta-feira|PM|02/01/2026
+pt_CH|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_CV|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_GQ|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_GW|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_LU|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_MO|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_MZ|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_PT|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_ST|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+pt_TL|2 janeiro 2026|2 jan.|sexta janeiro sexta-feira|p.m.|02/01/2026
+qu_BO|2 Enero 2026|2 Ene|Vie Enero Viernes|p.m.|2/1/2026
+qu_EC|2 Enero 2026|2 Ene|Vie Enero Viernes|p.m.|2/1/2026
+qu_PE|2 Enero 2026|2 Ene|Vie Enero Viernes|p.m.|2/1/2026
+raj_IN|2 जनवरी 2026|2 जनवरी|शुक्रवार जनवरी शुक्रवार|PM|2026-01-02
+rm_CH|2 da schaner 2026|2 schan.|ve schaner venderdi|PM|02-01-2026
+rn_BI|2 Nzero 2026|2 Mut.|gnu. Nzero Ku wa gatanu|Z.MW.|2/1/2026
+ro_MD|2 ianuarie 2026|2 ian.|Vin ianuarie vineri|p.m.|02.01.2026
+ro_RO|2 ianuarie 2026|2 ian.|vin. ianuarie vineri|p.m.|02.01.2026
+rof_TZ|2 Mweri wa kwanza 2026|2 M1|Iju Mweri wa kwanza Ijumaa|kingoto|02/01/2026
+ru_BY|2 января 2026|2 янв.|пт январь пятница|PM|02.01.2026
+ru_KG|2 января 2026|2 янв.|пт январь пятница|PM|02.01.2026
+ru_KZ|2 января 2026|2 янв.|пт январь пятница|PM|02.01.2026
+ru_MD|2 января 2026|2 янв.|пт январь пятница|PM|02.01.2026
+ru_RU|2 января 2026|2 янв.|пт январь пятница|PM|02.01.2026
+ru_UA|2 января 2026|2 янв.|пт январь пятница|PM|02.01.2026
+rw_RW|2 Mutarama 2026|2 Mut.|Gnu. Mutarama Kuwa gatanu|PM|2026-01-02
+rwk_TZ|2 Januari 2026|2 Jan|Iju Januari Ijumaa|kyiukonyi|02/01/2026
+sa_IN|2 जनवरीमासः 2026|2 जनवरी:|शुक्र जनवरीमासः शुक्रवासरः|PM|2/1/2026
+sah_RU|2 Тохсунньу 2026|2 Тохс|бэ тохсунньу Бээтиҥсэ|ЭК|2026/1/2
+saq_KE|2 Lapa le obo 2026|2 Obo|Sap Lapa le obo Mderot ee sapa|Teipa|02/01/2026
+sbp_TZ|2 Mupalangulwa 2026|2 Mup|Iju Mupalangulwa Ijumaa|Pashamihe|02/01/2026
+sc_IT|2 ghennàrgiu 2026|2 ghe|che ghennàrgiu chenàbura|PM|02/01/2026
+scn_IT|2 jinnaru 2026|2 jin|ven jinnaru venniridìa|PM|2/1/2026
+se_FI|2 ođđajagemánnu 2026|2 ođđj|be ođđajagemánnu bearjadat|eb|02.01.2026
+se_NO|2 ođđajagemánnu 2026|2 ođđj|bear ođđajagemánnu bearjadat|e.b.|2026-01-02
+se_SE|2 ođđajagemánnu 2026|2 ođđj|bear ođđajagemánnu bearjadat|e.b.|2026-01-02
+seh_MZ|2 Janeiro 2026|2 Jan|Sha Janeiro Chishanu|PM|2/1/2026
+ses_ML|2 Žanwiye 2026|2 Žan|Alz Žanwiye Alzuma|Aluula|2/1/2026
+sg_CF|2 Nyenye 2026|2 Nye|Lâp Nyenye Lâpôsö|LK|2/1/2026
+shn_MM|2 ၸၼ်ႇဝႃႇရီႇ 2026|2 ၸၼ်ႇ|သုၵ်း ၸၼ်ႇဝႃႇရီႇ သုၵ်း|တလ.|2026-01-02
+shn_TH|2 ၸၼ်ႇဝႃႇရီႇ 2569|2 ၸၼ်ႇ|သုၵ်း ၸၼ်ႇဝႃႇရီႇ သုၵ်း|တလ.|พ.ศ. 2569-01-02
+si_LK|2 දුරුතු 2026|2 දුරුතු|සිකු දුරුතු සිකුරාදා|ප.ව.|2026-01-02
+sk_SK|2 januára 2026|2 jan|pi január piatok|PM|2. 1. 2026
+sl_SI|2 januar 2026|2 jan.|pet. januar petek|pop.|2. 1. 2026
+smn_FI|2 uđđâivemáánu 2026|2 uđiv|vás uđđâivemáánu vástuppeivi|ep.|2.1.2026
+sn_ZW|2 Ndira 2026|2 Ndi|Chs Ndira Chishanu|PM|2026-01-02
+so_DJ|2 Janaayo 2026|2 Jan|Jmc Jannaayo Jimco|GD|02/01/2026
+so_ET|2 Janaayo 2026|2 Jan|Jmc Jannaayo Jimco|GD|02/01/2026
+so_KE|2 Janaayo 2026|2 Jan|Jmc Jannaayo Jimco|GD|02/01/2026
+so_SO|2 Janaayo 2026|2 Jan|Jmc Jannaayo Jimco|GD|02/01/2026
+sq_AL|2 janar 2026|2 jan|pre janar e premte|m.d.|2.1.2026
+sq_MK|2 janar 2026|2 jan|pre janar e premte|m.d.|2.1.2026
+sq_XK|2 janar 2026|2 jan|pre janar e premte|m.d.|2.1.2026
+sr_ME|2 januar 2026|2 jan|pet januar petak|po podne|2. 1. 2026.
+sr_RS|2 јануар 2026|2 јан|пет јануар петак|PM|2. 1. 2026.
+st_LS|2 Pherekgong 2026|2 Phe|Hla Pherekgong Labohlano|PM|2026-01-02
+st_ZA|2 Pherekgong 2026|2 Phe|Hla Pherekgong Labohlano|PM|2026-01-02
+sv_AX|2 januari 2026|2 jan.|fre januari fredag|em|2.1.2026
+sv_FI|2 januari 2026|2 jan.|fre januari fredag|em|2.1.2026
+sv_SE|2 januari 2026|2 jan.|fre januari fredag|em|2026-01-02
+sw_CD|2 Januari 2026|2 Jan|Ijumaa Januari Ijumaa|PM|02/01/2026
+sw_KE|2 Januari 2026|2 Jan|Ijumaa Januari Ijumaa|PM|02/01/2026
+sw_TZ|2 Januari 2026|2 Jan|Ijumaa Januari Ijumaa|PM|02/01/2026
+sw_UG|2 Januari 2026|2 Jan|Ijumaa Januari Ijumaa|PM|02/01/2026
+syr_IQ|2 ܟܢܘܢ ܐܚܪܝܐ 2026|2 ܟܢܘܢ ܒ|ܥܪܘ ܟܢܘܢ ܐܚܪܝܐ ܥܪܘܒܬܐ|܏ܒܛ‌|2-01-2026
+syr_SY|2 ܟܢܘܢ ܐܚܪܝܐ 2026|2 ܟܢܘܢ ܒ|ܥܪܘ ܟܢܘܢ ܐܚܪܝܐ ܥܪܘܒܬܐ|܏ܒܛ‌|2-01-2026
+szl_PL|2 stycznia 2026|2 stycznia|piōntek stycznia piōntek|po połedniu|2026-01-02
+ta_IN|2 ஜனவரி 2026|2 ஜன.|வெள். ஜனவரி வெள்ளி|PM|2/1/2026
+ta_LK|2 ஜனவரி 2026|2 ஜன.|வெள். ஜனவரி வெள்ளி|PM|2/1/2026
+ta_MY|2 ஜனவரி 2026|2 ஜன.|வெள். ஜனவரி வெள்ளி|PM|2/1/2026
+ta_SG|2 ஜனவரி 2026|2 ஜன.|வெள். ஜனவரி வெள்ளி|PM|2/1/2026
+te_IN|2 జనవరి 2026|2 జన|శుక్ర జనవరి శుక్రవారం|PM|02-01-2026
+teo_KE|2 Orara 2026|2 Rar|Kan Orara Nakakany|Ebongi|02/01/2026
+teo_UG|2 Orara 2026|2 Rar|Kan Orara Nakakany|Ebongi|02/01/2026
+tg_TJ|2 Январ 2026|2 Янв|Ҷмъ Январ Ҷумъа|PM|02/01/2026
+th_TH|2 มกราคม 2569|2 ม.ค.|ศุกร์ มกราคม วันศุกร์|PM|2/1/2569
+ti_ER|2 ጥሪ 2026|2 ጥሪ|ዓር ጥሪ ዓርቢ|ድ.ቀ.|1/2/2026
+ti_ET|2 ጥሪ 2026|2 ጥሪ|ዓር ጥሪ ዓርቢ|ድ.ቀ.|1/2/2026
+tk_TM|2 ýanwar 2026|2 ýan|Ann Ýanwar Anna|go.soň|02.01.2026
+tn_BW|2 Ferikgong 2026|2 Fer|Labt Ferikgong Labotlhano|PM|2026-01-02
+tn_ZA|2 Ferikgong 2026|2 Fer|Labt Ferikgong Labotlhano|PM|2026-01-02
+to_TO|2 Sānuali 2026|2 Sān|Fal Sānuali Falaite|EA|2/1/2026
+tr_CY|2 Ocak 2026|2 Oca|Cum Ocak Cuma|ÖS|2.01.2026
+tr_TR|2 Ocak 2026|2 Oca|Cum Ocak Cuma|ÖS|2.01.2026
+tt_RU|2 гыйнвар 2026|2 гыйн.|җом. гыйнвар җомга|PM|02.01.2026
+twq_NE|2 Žanwiye 2026|2 Žan|Alz Žanwiye Alzuma|Zaarikay b|2/1/2026
+tyv_RU|2 Январь 2026|2 Янв.|ПТ Январь Пятница|PM|2026-01-02
+tzm_MA|2 Yennayer 2026|2 Yen|Asm Yennayer Asimwas|Ḍeffir aza|02/01/2026
+ug_CN|2 يانۋار 2026|2 يانۋار|جۈ يانۋار جۈمە|چ.ك|2026-01-02
+uk_UA|2 січня 2026|2 січ.|пт січень пʼятниця|пп|02.01.2026
+ur_IN|2 جنوری 2026|2 جنوری|جمعہ جنوری جمعہ|PM|2/1/2026
+ur_PK|2 جنوری 2026|2 جنوری|جمعہ جنوری جمعہ|PM|2/1/2026
+uz_UZ|2 yanvar 2026|2 yan|Jum Yanvar juma|TK|02/01/2026
+vec_IT|2 jenaro 2026|2 jen|vèn jenaro vènare|PM|02/01/2026
+vi_VN|2 tháng 1 2026|2 thg 1|Thứ 6 Tháng 1 Thứ Sáu|CH|2/1/2026
+vmw_MZ|2 janeiru 2026|2 janeiru|namathanu janeiru namathanu|PM|2026-01-02
+vun_TZ|2 Januari 2026|2 Jan|Iju Januari Ijumaa|kyiukonyi|02/01/2026
+wae_CH|2 Jenner 2026|2 Jen|Fri Jenner Fritag|PM|2026-01-02
+wo_SN|2 Samwiyee 2026|2 Sam|Àjj Samwiyee Àjjuma|Ngo|02-01-2026
+xh_ZA|2 Janyuwari 2026|2 Jan|Hla Janyuwari Lwesihlanu|PM|1/2/2026
+xnr_IN|2 जनवरी 2026|2 जन॰|शुक्कर जनवरी शुक्करवार|दपेहरा/संजा|2/1/2026
+xog_UG|2 Janwaliyo 2026|2 Jan|Kuta Janwaliyo Olokutaanu|Eigulo|02/01/2026
+yav_CM|2 pikítíkítie, oólí ú kutúan 2026|2 o.1|fl pikítíkítie, oólí ú kutúan feléte|kisɛ́ndɛ|2/1/2026
+yi_UA|2 יאַנואַר 2026|2 יאַנואַר|פֿרײַטיק יאַנואַר פֿרײַטיק|נאָכמיטאָג|02/01/2026
+yo_BJ|2 Oshù Shɛ́rɛ́ 2026|2 Oshù Shɛ́rɛ́|Ɛtì Oshù Shɛ́rɛ́ Ɛtì|Ɔ̀sán|2/1/2026
+yo_NG|2 Oṣù Ṣẹ́rẹ́ 2026|2 Oṣù Ṣẹ́rẹ́|Ẹtì Oṣù Ṣẹ́rẹ́ Ẹtì|Ọ̀sán|2/1/2026
+yrl_BR|2 yepé 2026|2 ye|yuk yepé yukuakú|PM|02/01/2026
+yrl_CO|2 yepé 2026|2 ye|yuk yepé yukuakú|p. m.|02/01/2026
+yrl_VE|2 yepé 2026|2 ye|yuk yepé yukuakú|p. m.|02/01/2026
+za_CN|2 ndwenit 2026|2 ndwenit|singhgizhaj ndwenit singhgizhaj|PM|2026-01-02
+zgh_MA|2 ⵉⵏⵏⴰⵢⵔ 2026|2 ⵉⵏⵏ|ⴰⵙⵉⵎ ⵉⵏⵏⴰⵢⵔ ⴰⵙⵉⵎⵡⴰⵙ|ⵜⴰⴷⴳⴳⵯⴰⵜ|2/1/2026
+zh_CN|2 一月 2026|2 1月|周五 一月 星期五|下午|2026/1/2
+zh_HK|2 1月 2026|2 1月|週五 1月 星期五|下午|2/1/2026
+zh_SG|2 一月 2026|2 1月|周五 一月 星期五|下午|02/01/2026
+zh_TW|2 1月 2026|2 1月|週五 1月 星期五|下午|2026/1/2
+zu_ZA|2 Januwari 2026|2 Jan|Hla Januwari ULwesihlanu|PM|1/2/2026

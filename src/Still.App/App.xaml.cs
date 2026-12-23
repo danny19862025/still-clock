@@ -15,6 +15,9 @@ public partial class ClockApplication : Application
     private Forms.NotifyIcon? tray;
     private System.Drawing.Icon? trayIcon;
     private Mutex? instance;
+    private EventWaitHandle? openRequest;
+    private const string OpenRequestName = "Local\\Still.Clock.OpenSettings";
+    private const int AnyProcess = -1;
     private DispatcherTimer tick = null!, save = null!;
     private bool exiting;
     private bool started;
@@ -26,6 +29,7 @@ public partial class ClockApplication : Application
     {
         base.OnStartup(e);
         instance = new Mutex(true, e.Args.Contains("--verify") ? "Local\\Still.Clock.Verify" : "Local\\Still.Clock.SingleInstance", out bool first);
+        if (!first && !e.Args.Contains("--verify") && AskRunningCopyToOpen()) { Shutdown(); return; }
         if (!first) { System.Windows.MessageBox.Show("Still is already running. Use its clock icon in the notification area to open Settings or unlock it.", "Still"); Shutdown(); return; }
         started = true;
         Preferences = Store.Load();
@@ -44,11 +48,30 @@ public partial class ClockApplication : Application
         CreateTray();
         Apply(); Clock.Show();
         RefreshTime(); // Apply() ran before the window was visible, so start the tick now.
+        if (!e.Args.Contains("--verify")) ListenForSecondLaunch();
         SystemEvents.TimeChanged += SystemTimeChanged;
         SystemEvents.PowerModeChanged += PowerChanged;
         SystemEvents.DisplaySettingsChanged += DisplaysChanged;
         if (e.Args.Contains("--capture") || e.Args.Contains("--verify")) Dispatcher.BeginInvoke(() => CaptureScreenshots(), DispatcherPriority.ApplicationIdle);
         else if (e.Args.Contains("--settings") || !File.Exists(Store.FilePath) || Store.Notice != null) OpenSettings();
+    }
+
+    /// <summary>A second launch asks the running clock to unlock and show Settings, then exits.</summary>
+    private static bool AskRunningCopyToOpen()
+    {
+        if (!EventWaitHandle.TryOpenExisting(OpenRequestName, out var request)) return false;
+        using (request)
+        {
+            // This process was just started by the user, so it may pass on the right to come to the front.
+            NativeDesktop.AllowSetForegroundWindow(AnyProcess);
+            return request.Set();
+        }
+    }
+
+    private void ListenForSecondLaunch()
+    {
+        openRequest = new EventWaitHandle(false, EventResetMode.AutoReset, OpenRequestName);
+        ThreadPool.RegisterWaitForSingleObject(openRequest, (_, _) => Dispatcher.BeginInvoke(() => { if (!exiting) { Unlock(); OpenSettings(); } }), null, Timeout.Infinite, executeOnlyOnce: false);
     }
 
     public void RefreshTime()
@@ -195,7 +218,7 @@ public partial class ClockApplication : Application
     {
         if (started) Store.Save(Preferences);
         SystemEvents.TimeChanged -= SystemTimeChanged; SystemEvents.PowerModeChanged -= PowerChanged; SystemEvents.DisplaySettingsChanged -= DisplaysChanged;
-        tray?.Dispose(); trayIcon?.Dispose(); instance?.Dispose(); base.OnExit(e);
+        tray?.Dispose(); trayIcon?.Dispose(); openRequest?.Dispose(); instance?.Dispose(); base.OnExit(e);
     }
 
     protected override void OnSessionEnding(SessionEndingCancelEventArgs e)

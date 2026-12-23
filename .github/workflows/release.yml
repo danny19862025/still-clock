@@ -2,7 +2,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ['src/**', 'tests/**', 'installer/**', 'packaging/**', 'scripts/**', '.github/workflows/release.yml', 'global.json', 'Directory.Build.props']
+    paths: ['src/**', 'rust/**', 'tests/**', 'installer/**', 'packaging/**', 'scripts/**', '.github/workflows/release.yml', 'global.json', 'Directory.Build.props']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,17 +11,20 @@ concurrency:
   cancel-in-progress: false
 jobs:
   linux:
-    runs-on: ubuntu-latest
+    # The oldest supported runner, so the program also starts on older distributions.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-      - name: Check Linux and Windows versions match
+      - name: Install build tools
+        run: |
+          rustup toolchain install stable --profile minimal && rustup default stable
+          sudo apt-get update && sudo apt-get install -y pkg-config libfontconfig-dev fontconfig
+      - name: Check all versions match
         run: |
           windows=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Still.App/Still.App.csproj)
-          linux=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Still.Linux/Still.Linux.csproj)
-          [ "$windows" = "$linux" ] || { echo "Version mismatch: Windows $windows, Linux $linux"; exit 1; }
+          macos=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Still.Linux/Still.Linux.csproj)
+          linux=$(sed -n 's:^version = "\(.*\)":\1:p' rust/Cargo.toml)
+          [ "$windows" = "$macos" ] && [ "$windows" = "$linux" ] || { echo "Version mismatch: Windows $windows, macOS $macos, Linux $linux"; exit 1; }
       - name: Test, publish and package
         run: bash scripts/publish-linux.sh linux-x64
       - uses: actions/upload-artifact@v4
@@ -82,9 +85,10 @@ jobs:
       - name: Write release checksums
         shell: pwsh
         run: |
-          Get-FileHash artifacts/Still-Setup-win-x64.exe,artifacts/Still-win-x64.zip,artifacts/Still-linux-x64.tar.gz,artifacts/Still-macos-arm64.dmg,artifacts/Still-macos-x64.dmg -Algorithm SHA256 |
-            ForEach-Object { "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))" } |
-            Set-Content artifacts/SHA256SUMS.txt
+          # Unix line endings, so sha256sum -c works on Linux and macOS.
+          $lines = Get-FileHash artifacts/Still-Setup-win-x64.exe,artifacts/Still-win-x64.zip,artifacts/Still-linux-x64.tar.gz,artifacts/Still-macos-arm64.dmg,artifacts/Still-macos-x64.dmg -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLowerInvariant())  $([IO.Path]::GetFileName($_.Path))" }
+          Set-Content artifacts/SHA256SUMS.txt (($lines -join "`n") + "`n") -NoNewline
       - uses: actions/upload-artifact@v4
         with:
           name: Still-Release

@@ -107,6 +107,9 @@ h1 { font-weight: 400; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; l
 .btn-primary:hover { background: #6eefff; color: var(--on-accent); }
 .btn-ghost { background: var(--raised); color: var(--text); border-color: var(--line-strong); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
 .btn-ghost:hover { background: #222736; color: var(--text); }
+/* Amber from the Flip preset, so the guide reads apart from the downloads. */
+.btn-guide { background: #e8ab35; color: #1a1203; }
+.btn-guide:hover { background: #f4c05a; color: #1a1203; }
 
 /* ===== Preview panel ===== */
 .preview {
@@ -260,10 +263,15 @@ h3 { font-weight: 600; font-size: 17px; line-height: 1.35; margin: 0 0 8px; }
 .install { border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--card); padding: 24px; }
 .os-panel { display: none; margin-top: 24px; }
 .os-panel.active { display: block; }
-.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.steps li { display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 20px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.way { margin: 0 0 12px; }
+.ways .code pre { font-size: 13px; }
+.ways .code pre code { font-size: inherit; }
+.nowrap { white-space: nowrap; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; padding: 20px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
 .step-n { font-size: 15px; color: var(--muted); padding-top: 2px; }
-.steps p { margin: 0; color: var(--text-2); }
+.steps p { margin: 0; overflow-wrap: anywhere; color: var(--text-2); }
 .code { position: relative; margin: 8px 0 12px; }
 .code pre { margin: 0; padding: 16px 20px; background: var(--deep); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
 .code pre code { background: none; padding: 0; line-height: 1.8; }
@@ -322,6 +330,7 @@ h3 { font-weight: 600; font-size: 17px; line-height: 1.35; margin: 0 0 8px; }
 
 /* ===== Responsive ===== */
 @media (max-width: 980px) {
+  .ways { grid-template-columns: minmax(0, 1fr); }
   .hero { grid-template-columns: 1fr; min-height: 0; gap: 48px; padding-top: 48px; }
   .features, .principles, .notes { grid-template-columns: 1fr 1fr; }
   .principle, .principle:not(:nth-child(3n + 1)) { padding: 24px 0; border-left: 0; }
@@ -340,7 +349,7 @@ h3 { font-weight: 600; font-size: 17px; line-height: 1.35; margin: 0 0 8px; }
   .sw-right { align-items: flex-start; }
   .tile { width: 52px; height: 76px; font-size: 54px; }
   .neon-date { font-size: 15px; }
-  .steps li { grid-template-columns: 1fr; gap: 4px; }
+  .steps li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .support-card { padding: 24px; }
   .section, .dma-still-section { padding-top: 80px; }
 }

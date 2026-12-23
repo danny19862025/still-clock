@@ -1,0 +1,38 @@
+name: Homebrew
+on:
+  push:
+    branches: [main]
+    paths: ['Casks/**', '.github/workflows/homebrew.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    # Runs the commands from the README and website on a real Mac of each kind.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - name: Install
+        run: |
+          brew tap danny19862025/still-clock https://github.com/danny19862025/still-clock
+          brew install --cask danny19862025/still-clock/still
+      - name: Check the cask's style
+        run: brew style --cask danny19862025/still-clock/still
+      - name: Start Still
+        run: |
+          want=$(sed -n 's/^  version "\(.*\)"/\1/p' "$(brew --repository danny19862025/still-clock)/Casks/still.rb")
+          got=$(defaults read /Applications/Still.app/Contents/Info CFBundleShortVersionString)
+          echo "cask $want, app $got"; [ "$want" = "$got" ]
+          xattr -dr com.apple.quarantine /Applications/Still.app
+          open /Applications/Still.app
+          sleep 10
+          pgrep -xl still
+      - name: Uninstall
+        run: |
+          brew uninstall --zap --cask danny19862025/still-clock/still
+          [ ! -e /Applications/Still.app ]
+          ! pgrep -xl still

@@ -9,7 +9,7 @@ Upstream README, metadata and source headers identify the licence as MIT and
 copyright ©2020–2026 Marcin Orlowski <mail (#) marcinorlowski (.) com>.
 
 No upstream source code, templates, graphics, fonts or icons are included in
-Still. Its C# formatter, layouts, UI, and icon are original implementations.
+Still. Its formatter, layouts, UI, and icon are original implementations.
 The Linux edition bundles the open-licence fonts listed under *Linux release*.
 Placeholder concepts and the product's flexibility are the inspiration; Still
 does not implement upstream's markup syntax or claim compatibility with it.
@@ -47,7 +47,20 @@ texts are in `licences/fonts/` beside Still.exe and in `src/Still.App/Fonts/`.
 
 # Linux release
 
-The Linux executable is self-contained. It bundles:
+The Linux executable is written in Rust. It is built from the crates listed, with
+their licence texts, in `licences/rust-crates.txt` in the release folder. Among them:
+
+- **Slint** (SixtyFPS GmbH) draws Settings and About, used under the Slint Royalty-free
+  Desktop, Mobile, and Web Applications License 2.0: https://slint.dev
+- **winit**, **softbuffer**, **tiny-skia**, **rustybuzz**, **ttf-parser**, **ksni**, **x11rb**,
+  **ureq** and **rustls** provide the window, drawing, text, tray and downloads.
+- Names of months and days, and date orders, for each region come from .NET's culture data,
+  which is based on the **Unicode CLDR** (Copyright © 1991-2026 Unicode, Inc., Unicode
+  License v3: https://www.unicode.org/license.txt).
+
+# macOS release
+
+The macOS app is self-contained. It bundles:
 
 - **.NET runtime** (Microsoft, MIT and component licences). Licence files are in
   `licences/runtime/` in the release folder.
@@ -58,11 +71,11 @@ The Linux executable is self-contained. It bundles:
 - **Tmds.DBus.Protocol** (Tom Deseyn, MIT), used by Avalonia for the tray icon, and
   **MicroCom.Runtime** (AvaloniaUI, MIT).
 
-Fonts, each under the SIL Open Font License 1.1 (https://openfontlicense.org). The
-licence texts are in `licences/fonts/` and in `src/Still.Linux/Assets/Fonts/`:
+Fonts in both, each under the SIL Open Font License 1.1 (https://openfontlicense.org). The
+licence texts are in `licences/fonts/` and in `rust/assets/fonts/`:
 
 - **Inter**, Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter),
-  supplied by the Avalonia.Fonts.Inter package.
+  taken unmodified from the Avalonia.Fonts.Inter package.
 - **Barlow**, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow).
 - **Kaushan Script**, Copyright (c) 2011 Pablo Impallari (www.impallari.com).
 - **Share Tech Mono**, Copyright (c) 2012 Carrois Type Design, Ralph du Carrois.

@@ -1,0 +1,310 @@
+import { AboutSlint } from "std-widgets.slint";
+import { Theme, Focus, Copy, FocusRing, Button, Switch, Slider, Field, Chooser, ColorField, Editor } from "widgets.slint";
+export { Theme }
+
+export enum Kind { section, note, choice, toggle, slider, color, text, cards, chips, buttons, list, editor, search }
+
+export struct Item { id: string, label: string, first: color, second: color, picture: image, active: bool, enabled: bool }
+
+export struct Row {
+    kind: Kind, id: string, label: string, text: string, options: [string], index: int,
+    value: float, min: float, max: float, step: float,
+    on: bool, enabled: bool, warn: bool, shade: color, height: length, items: [Item],
+}
+
+component Labelled inherits HorizontalLayout {
+    in property <string> label;
+    height: 44px;
+    padding-top: 5px; padding-bottom: 5px;
+    Text { text: root.label; color: Theme.ink; font-size: 14px; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+    Rectangle { width: 260px; @children }
+}
+
+component Card inherits Rectangle {
+    in property <Item> item;
+    in property <length> tall;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.item.label + (root.item.active ? ", selected" : "");
+    accessible-action-default => { root.clicked(); }
+    forward-focus: keys;
+    height: root.tall + 32px;
+    stage := Rectangle {
+        y: 0; height: root.tall; border-radius: 6px; background: Theme.stage;
+        Image {
+            property <float> fit: min(1, (parent.width - 20px) * Theme.pixels / 1px / max(1, root.item.picture.width));
+            source: root.item.picture;
+            width: root.item.picture.width * 1px / Theme.pixels * self.fit; height: root.item.picture.height * 1px / Theme.pixels * self.fit;
+        }
+        Rectangle { border-radius: 6px; border-width: root.item.active || keys.has-focus ? 2px : area.has-hover ? 1px : 0px; border-color: root.item.active ? Theme.accent : Theme.ink; }
+    }
+    Text { x: 2px; y: root.tall + 6px; width: parent.width - 4px; text: root.item.label; color: Theme.ink; font-size: 13px; font-weight: root.item.active ? 600 : 400; overflow: elide; }
+    keys := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => { if (e.text == Key.Return || e.text == " ") { root.clicked(); return accept; } reject }
+        changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+    }
+    area := TouchArea { clicked => { root.clicked(); } }
+}
+
+component Chip inherits Rectangle {
+    in property <Item> item;
+    callback clicked();
+    accessible-role: button;
+    accessible-label: root.item.label + " colours" + (root.item.active ? ", selected" : "");
+    accessible-action-default => { root.clicked(); }
+    forward-focus: keys;
+    width: words.preferred-width + 62px; height: 32px; border-radius: 6px;
+    background: area.has-hover ? Theme.hover : Theme.control;
+    border-width: 1px; border-color: root.item.active ? Theme.accent : Theme.border;
+    Rectangle { x: 10px; width: 14px; height: 14px; border-radius: 7px; background: root.item.first; border-width: 1px; border-color: Theme.border; }
+    Rectangle { x: 28px; width: 14px; height: 14px; border-radius: 7px; background: root.item.second; border-width: 1px; border-color: Theme.border; }
+    words := Text { x: 50px; text: root.item.label; color: Theme.ink; font-size: 13px; }
+    keys := FocusScope {
+        focus-on-click: false;
+        key-pressed(e) => { if (e.text == Key.Return || e.text == " ") { root.clicked(); return accept; } reject }
+        changed has-focus => { if (self.has-focus) { Focus.show(root.absolute-position.x, root.absolute-position.y, root.height); } }
+    }
+    area := TouchArea { clicked => { root.clicked(); } }
+    FocusRing { on: keys.has-focus; }
+}
+
+export component SettingsWindow inherits Window {
+    in property <[string]> pages;
+    in property <int> page;
+    in property <string> page-name;
+    in property <[Row]> rows;
+    in property <image> preview;
+    in property <string> status;
+    out property <length> preview-room: self.width - 196px - 96px;
+    callback go(int);
+    callback picked(string, string);
+    callback toggled(string, bool);
+    callback slid(string, float);
+    callback edited(string, string);
+    callback shaded(string, color);
+    callback pressed(string, string);
+    callback splice(string, int, int, string) -> string;
+    callback show-clock();
+    callback about();
+    callback coffee();
+    callback dismiss();
+    callback resized();
+    // The clipboard is reached through a hidden text box.
+    public function copy-text(text: string) { clip.text = text; clip.select-all(); clip.copy(); clip.text = ""; }
+    public function paste-text() -> string { clip.text = ""; clip.paste(); return clip.text; }
+    public function scroll-top() { view.content-y = 0; }
+    public function rest-focus() { scope.focus(); }
+
+    in property <image> badge;
+    icon: root.badge;
+    title: "Still settings";
+    min-width: 680px;
+    min-height: 480px;
+    background: Theme.window;
+    default-font-family: "Inter";
+    default-font-size: 14px;
+    forward-focus: scope;
+    changed preview-room => { root.resized(); }
+
+    clip := TextInput { x: -100px; y: -100px; width: 1px; height: 1px; single-line: false; visible: false; }
+    // Keep the focused control in view. The sidebar sits outside the scrolling page.
+    property <int> focus-moves: Focus.moves;
+    changed focus-moves => {
+        if (Focus.left > 196px) {
+            if (Focus.top < view.absolute-position.y) { view.content-y = min(0px, view.content-y + view.absolute-position.y - Focus.top + 12px); }
+            else if (Focus.top + Focus.height > view.absolute-position.y + view.height) { view.content-y -= Focus.top + Focus.height - view.absolute-position.y - view.height + 12px; }
+        }
+    }
+
+    scope := FocusScope {
+        key-pressed(e) => {
+            if (e.text == Key.Escape) { root.dismiss(); return accept; }
+            if (e.text == Key.F1) { root.about(); return accept; }
+            if (e.modifiers.control && e.text >= "1" && e.text <= "6") { root.go(e.text.to-float() - 1); return accept; }
+            reject
+        }
+        HorizontalLayout {
+            x: 0; y: 0; width: parent.width; height: parent.height;
+            Rectangle {
+                width: 196px; background: Theme.sidebar;
+                Rectangle { x: parent.width - 1px; width: 1px; background: Theme.line; }
+                VerticalLayout {
+                    padding-left: 12px; padding-right: 12px; padding-bottom: 16px; spacing: 2px;
+                    Text { height: 62px; text: "  Still"; color: Theme.ink; font-size: 20px; font-weight: 600; vertical-alignment: center; }
+                    for name[i] in root.pages: Button { text: name; flat: true; active: i == root.page; clicked => { root.go(i); } }
+                    Rectangle { vertical-stretch: 1; }
+                    Button { text: "Show clock"; flat: true; hint: "Show the clock, unlock it and turn off click-through"; clicked => { root.show-clock(); } }
+                    Button { text: "About"; flat: true; hint: "Version, updates and support (F1)"; clicked => { root.about(); } }
+                    Button { text: "Buy me a coffee"; flat: true; hint: "Opens in your browser"; clicked => { root.coffee(); } }
+                    HorizontalLayout {
+                        padding-left: 12px; padding-top: 10px;
+                        Copy { text: root.status; font-size: 12px; accessible-role: text; accessible-label: self.text; }
+                    }
+                }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                if root.height >= 600px: VerticalLayout {
+                    padding: 28px; padding-top: 24px; padding-bottom: 20px;
+                    Rectangle {
+                        height: 220px; border-radius: 8px; background: Theme.stage; clip: true;
+                        Image { source: root.preview; width: root.preview.width * 1px / Theme.pixels; height: root.preview.height * 1px / Theme.pixels; }
+                    }
+                }
+                if root.height < 600px: Rectangle { height: 16px; }
+                holder := Rectangle {
+                    vertical-stretch: 1;
+                    view := Flickable {
+                        width: parent.width; height: parent.height;
+                        content-height: max(self.height, page-layout.preferred-height);
+                        // Without this the wheel works but a drag on a control would scroll the page.
+                        interactive: false;
+                        page-layout := VerticalLayout {
+                            width: view.width;
+                            alignment: start;
+                            padding-left: 28px; padding-right: 28px; padding-bottom: 28px;
+                            for row[r] in root.rows: VerticalLayout {
+                                if row.kind == Kind.section: VerticalLayout {
+                                    padding-top: r == 0 ? 0px : 28px; padding-bottom: 8px; spacing: 6px;
+                                    Text { text: row.label; color: Theme.ink; font-size: 16px; font-weight: 600; }
+                                    if row.text != "": Copy { text: row.text; }
+                                }
+                                if row.kind == Kind.note: VerticalLayout {
+                                    padding-bottom: row.text == "" ? 0px : 8px;
+                                    if row.text != "": Copy { text: row.text; color: row.warn ? Theme.warning : row.on ? Theme.ink : Theme.muted; accessible-role: text; accessible-label: self.text; }
+                                }
+                                if row.kind == Kind.choice: Labelled { label: row.label; Chooser { label: row.label; options: row.options; value: row.text; index: row.index; picked(v) => { root.picked(row.id, v); } } }
+                                if row.kind == Kind.toggle: VerticalLayout { padding-top: 5px; padding-bottom: 5px; Switch { label: row.label; on: row.on; enabled: row.enabled; toggled(v) => { root.toggled(row.id, v); } } }
+                                if row.kind == Kind.slider: Labelled { label: row.label; Slider { label: row.label; value: row.value; min: row.min; max: row.max; step: row.step; text: row.text; changed-to(v) => { root.slid(row.id, v); } } }
+                                if row.kind == Kind.color: Labelled { label: row.label; ColorField { label: row.label; value: row.text; shade: row.shade; warn: row.warn; typed(t) => { root.edited(row.id, t); } chosen(c) => { root.shaded(row.id, c); } } }
+                                if row.kind == Kind.text: Labelled { label: row.label; Field { label: row.label; value: row.text; limit: row.max; edited(t) => { root.edited(row.id, t); } } }
+                                if row.kind == Kind.search: Labelled {
+                                    label: row.label;
+                                    HorizontalLayout {
+                                        spacing: 8px;
+                                        query := Field { label: "Search for a city or town"; placeholder: "City or town"; tidy: false; accepted(t) => { root.pressed(row.id, t); } }
+                                        Button { text: "Search"; width: self.min-width; clicked => { root.pressed(row.id, query.typed); } }
+                                    }
+                                }
+                                if row.kind == Kind.cards: Rectangle {
+                                    property <int> rows-used: ceil(row.items.length / 3);
+                                    property <length> across: (self.width - 24px) / 3;
+                                    height: self.rows-used * (row.height + 44px);
+                                    for item[i] in row.items: Card {
+                                        x: mod(i, 3) * (parent.across + 12px); y: floor(i / 3) * (row.height + 44px); width: parent.across;
+                                        tall: row.height; item: item; clicked => { root.pressed(row.id, item.id); }
+                                    }
+                                }
+                                if row.kind == Kind.chips: FlexboxLayout {
+                                    spacing: 8px;
+                                    for item in row.items: Chip { item: item; clicked => { root.pressed(row.id, item.id); } }
+                                }
+                                if row.kind == Kind.buttons: FlexboxLayout {
+                                    spacing: 8px; padding-bottom: 10px;
+                                    for item in row.items: Button { text: item.label; width: self.min-width; enabled: item.enabled; clicked => { root.pressed(row.id, item.id); } }
+                                }
+                                if row.kind == Kind.list: VerticalLayout {
+                                    spacing: 6px;
+                                    for item in row.items: Button { text: item.label; left: true; clicked => { root.pressed(row.id, item.id); } }
+                                }
+                                if row.kind == Kind.editor: VerticalLayout {
+                                    padding-top: 6px; spacing: 8px;
+                                    editor := Editor {
+                                        value: row.text; warn: row.warn;
+                                        edited(t) => { root.edited(row.id, t); }
+                                        splice(t, a, c, token) => { return root.splice(t, a, c, token); }
+                                    }
+                                    Copy { text: row.label; color: row.warn ? Theme.warning : Theme.muted; accessible-role: text; accessible-label: self.text; }
+                                    FlexboxLayout {
+                                        spacing: 6px; padding-bottom: 10px;
+                                        for item in row.items: Button { text: item.label; mono: true; width: self.min-width; height: 30px; hint: "Insert at the cursor"; clicked => { editor.insert(item.label); } }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if view.content-height > view.height: Rectangle {
+                        x: parent.width - 12px; width: 12px;
+                        thumb := Rectangle {
+                            property <length> span: max(32px, parent.height * (view.height / view.content-height));
+                            x: 3px; width: 6px; height: self.span; border-radius: 3px; background: grab.has-hover || grab.pressed ? Theme.muted : Theme.border;
+                            y: (parent.height - self.span) * clamp(-view.content-y / (view.content-height - view.height), 0, 1);
+                        }
+                        grab := TouchArea {
+                            property <length> start;
+                            pointer-event(e) => {
+                                if (e.kind == PointerEventKind.down) {
+                                    self.start = self.mouse-y >= thumb.y && self.mouse-y <= thumb.y + thumb.height ? self.mouse-y - thumb.y : thumb.height / 2;
+                                    self.follow();
+                                }
+                            }
+                            function follow() { view.content-y = -1 * clamp((self.mouse-y - self.start) / (self.height - thumb.height), 0, 1) * (view.content-height - view.height); }
+                            moved => { if (self.pressed) { self.follow(); } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+export component AboutWindow inherits Window {
+    in property <string> version;
+    in property <string> author;
+    in property <image> badge;
+    in property <string> status: "Checks GitHub for a newer version.";
+    in property <bool> quiet: true;
+    in property <bool> problem;
+    in property <bool> busy;
+    in property <string> download;
+    callback check();
+    callback open(string);
+    callback dismiss();
+    icon: root.badge;
+    title: "About Still";
+    background: Theme.window;
+    default-font-family: "Inter";
+    default-font-size: 14px;
+    width: 480px;
+    forward-focus: scope;
+    public function focus-check() { check-button.take-focus(); }
+    scope := FocusScope {
+        key-pressed(e) => { if (e.text == Key.Escape) { root.dismiss(); return accept; } reject }
+        VerticalLayout {
+            padding: 32px; padding-top: 28px; padding-bottom: 28px;
+            HorizontalLayout {
+                spacing: 16px; height: 52px;
+                Image { source: root.badge; width: 52px; height: 52px; }
+                VerticalLayout {
+                    alignment: center;
+                    Text { text: "Still"; color: Theme.ink; font-size: 24px; font-weight: 600; }
+                    Copy { text: "Version " + root.version + ", by " + root.author; }
+                }
+            }
+            Rectangle { height: 20px; }
+            Text { text: "A desktop clock for Windows, Linux and macOS. No account and no tracking. Still goes online only when you check for updates (GitHub) or turn on weather (Open-Meteo)."; color: Theme.ink; wrap: word-wrap; }
+            Rectangle { height: 24px; }
+            FlexboxLayout {
+                spacing: 8px;
+                check-button := Button { text: "Check for updates"; width: self.min-width; enabled: !root.busy; clicked => { root.check(); } }
+                if root.download != "": Button { text: root.download; strong: true; width: self.min-width; clicked => { root.open("download"); } }
+                Button { text: "Releases"; width: self.min-width; hint: "Opens in your browser"; clicked => { root.open("releases"); } }
+            }
+            Rectangle { height: 8px; }
+            Copy { text: root.status; color: root.problem ? Theme.warning : root.quiet ? Theme.muted : Theme.ink; accessible-role: text; accessible-label: self.text; }
+            Rectangle { height: 24px; }
+            FlexboxLayout {
+                spacing: 8px;
+                Button { text: "Source code"; width: self.min-width; hint: "Opens in your browser"; clicked => { root.open("source"); } }
+                Button { text: "Report a problem"; width: self.min-width; hint: "Opens in your browser"; clicked => { root.open("issues"); } }
+                Button { text: "Buy me a coffee"; width: self.min-width; hint: "Opens in your browser"; clicked => { root.open("coffee"); } }
+            }
+            Rectangle { height: 16px; }
+            Copy { text: "MIT licence. Inspired by HTML Clock for Plasma by Marcin Orlowski. Bundled fonts use the SIL Open Font License."; font-size: 12px; }
+            Rectangle { height: 20px; }
+            // Slint's royalty-free licence asks for this mark in About.
+            HorizontalLayout { alignment: start; AboutSlint { width: 128px; height: 84px; } }
+        }
+    }
+}

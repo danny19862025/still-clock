@@ -244,7 +244,8 @@ oversized themes are rejected, and values are clamped the same way as saved sett
   Windows may put the icon in the notification-area overflow (the up arrow).
 - The explicit restore action disables click-through, unlocks, shows, unminimizes
   and places the clock within a connected display. It always remains available
-  from the tray, even when the clock cannot receive mouse input.
+  from the tray, even when the clock cannot receive mouse input. Launching Still
+  again while it is running does the same and opens Settings.
 - **Always on top** is independent of lock and defaults off. The clock has no
   border, taskbar button, or Alt+Tab entry. Settings has a normal taskbar entry.
 - This is a standard top-level window, **not wallpaper embedding**. Other windows

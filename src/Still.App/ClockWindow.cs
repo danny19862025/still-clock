@@ -11,6 +11,8 @@ public sealed class ClockWindow : Window
     private readonly DispatcherTimer moveSave;
     private bool restoring;
     private bool ready;
+    /// <summary>Where RestorePosition last put the window; not a place the user chose.</summary>
+    private (int Left, int Top)? placed;
     private readonly Border resizeGrip;
     private readonly Grid root = new();
     private readonly Viewbox faceHost;
@@ -44,7 +46,7 @@ public sealed class ClockWindow : Window
         {
             if (e.ClickCount == 2) { app.OpenSettings(); return; }
             if (app.Preferences.Locked) return;
-            try { DragMove(); CapturePosition(); RestorePosition(); } catch (InvalidOperationException) { }
+            try { DragMove(); CapturePosition(dragged: true); RestorePosition(); } catch (InvalidOperationException) { }
         };
         var context = new ContextMenu();
         void Item(string title, Action action) { var item = new MenuItem { Header = title }; item.Click += (_, _) => action(); context.Items.Add(item); }
@@ -63,6 +65,7 @@ public sealed class ClockWindow : Window
         moveSave = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         moveSave.Tick += (_, _) => { moveSave.Stop(); if (!restoring && ready) CapturePosition(); };
         LocationChanged += (_, _) => { if (!restoring && ready) { moveSave.Stop(); moveSave.Start(); } };
+        StateChanged += (_, _) => { if (WindowState == WindowState.Normal) RestorePosition(); };
         SourceInitialized += (_, _) =>
         {
             HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(WindowMessage);
@@ -119,7 +122,7 @@ public sealed class ClockWindow : Window
 
     public void RestorePosition()
     {
-        if (!ready) return;
+        if (!ready || WindowState == WindowState.Minimized) return;
         var displays = NativeDesktop.Displays();
         if (displays.Count == 0) return;
         restoring = true;
@@ -135,19 +138,25 @@ public sealed class ClockWindow : Window
             UpdateLayout();
             var currentDisplays = NativeDesktop.Displays();
             if (currentDisplays.Count > 0) NativeDesktop.Move(this, Placement.Restore(app.Preferences.Position, currentDisplays, ActualWidth, ActualHeight));
-            restoring = false; CapturePosition();
+            if (NativeDesktop.GetWindowRect(new WindowInteropHelper(this).Handle, out var rect)) placed = (rect.Left, rect.Top);
+            restoring = false;
         }, DispatcherPriority.ContextIdle);
     }
 
-    public void CapturePosition()
+    /// <summary>Saves where the user put the clock, ignoring moves made by Still or by Windows on their behalf.</summary>
+    public void CapturePosition(bool dragged = false)
     {
-        if (!ready || restoring) return;
-        if (!NativeDesktop.GetWindowRect(new WindowInteropHelper(this).Handle, out var rect)) return;
+        if (!ready || restoring || WindowState == WindowState.Minimized) return;
+        if (!NativeDesktop.GetWindowRect(new WindowInteropHelper(this).Handle, out var rect) || placed == (rect.Left, rect.Top)) return;
         var displays = NativeDesktop.Displays();
+        // Windows moves the clock off an unplugged display. Keep the saved place so it returns with the display.
+        bool away = app.Preferences.Position is { } saved && displays.All(d => d.Name != saved.Display);
+        if (away && !dragged) return;
         // Largest intersection, rather than nearest origin, works across negative-coordinate displays.
         var display = displays.MaxBy(d => Math.Max(0, Math.Min(rect.Right, d.X + d.Width) - Math.Max(rect.Left, d.X)) * Math.Max(0, Math.Min(rect.Bottom, d.Y + d.Height) - Math.Max(rect.Top, d.Y)));
         if (display == null) return;
         app.Preferences.Position = Placement.Capture(display, rect.Left, rect.Top);
+        placed = null;
         app.SaveSoon();
     }
 }

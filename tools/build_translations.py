@@ -208,6 +208,18 @@ def extract():
     print(f"{len(new)} new strings, {len(entries)} in total")
 
 
+def keep_order(text):
+    """In right-to-left text .NET, ~/bin or C# would show their punctuation on the wrong side; an invisible mark keeps it in place."""
+    depth, pieces = 0, MARK.split(text)
+    for index, piece in enumerate(pieces):
+        if MARK.fullmatch(piece):
+            depth += -1 if piece.startswith("</") else 0 if piece.endswith("/>") else 1
+        elif depth == 0:
+            piece = re.sub(r"(^|[\s(«“])(?=(?:[.~%/]{1,2}|--?)[A-Za-z])", "\\1\u200e", piece)
+            pieces[index] = re.sub(r"([A-Za-z][%#+]{1,2})(?=[\s()،؛:]|$)", "\\1\u200e", piece)
+    return "".join(pieces)
+
+
 def translator(language):
     english = read_entries(Path("translations/en.txt"))
     translated = read_entries(Path(f"translations/{language}.txt"))
@@ -216,6 +228,8 @@ def translator(language):
     if len(entries) != len(translated) or set(entries) != set(wanted):
         raise SystemExit(f"{language}: missing {sorted(set(wanted) - set(entries), key=int)}, unknown {sorted(set(entries) - set(wanted))}")
     table = {text: text if key == "=" else entries[key] for key, text in english}
+    if language in RIGHT_TO_LEFT:
+        table = {text: keep_order(value) for text, value in table.items()}
 
     def translate(text):
         if text not in table:

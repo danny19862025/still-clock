@@ -168,6 +168,10 @@ def js_strings():
         for match in re.finditer(pattern, (ROOT / name).read_text(encoding="utf-8")):
             if has_words(match[2]):
                 yield unescape(match[2]).strip()
+    # Lists like  ripple: ['Ripple', 'Glowing rings']  keep the name and translate the rest.
+    for name in SITE.get("script_lists", []):
+        for match in re.finditer(r"^\s*\w+: \['[^'#]+'((?:, '[^']+')+)\],?$", (ROOT / name).read_text(encoding="utf-8"), re.M):
+            yield from re.findall(r"'([^']+)'", match[1])
 
 
 def read_entries(path):
@@ -250,7 +254,7 @@ def relocate(raw):
             return url
         return "../" + url.removeprefix("./")
 
-    raw = re.sub(r'(\s(?:src|href|poster|data-(?:[\w-]+-)?src)=")([^"]*)"', lambda found: f'{found[1]}{fix(found[2])}"', raw)
+    raw = re.sub(r'(\s(?:src|href|poster|data-(?:[\w-]+-)?src|data-img)=")([^"]*)"', lambda found: f'{found[1]}{fix(found[2])}"', raw)
     raw = re.sub(r"(url\(['\"]?)([^'\")]+)", lambda found: found[1] + fix(found[2]), raw)
     return re.sub(r'(\ssrcset=")([^"]*)"', lambda found: found[1] + ", ".join(fix(item.strip()) for item in found[2].split(",")) + '"', raw)
 

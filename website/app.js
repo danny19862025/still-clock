@@ -1,6 +1,8 @@
 (() => {
   "use strict";
   const REPO = "danny19862025/still-clock";
+  // Pages in language folders share this script, so image paths start from it.
+  const ASSETS = new URL(".", document.currentScript.src).href;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -59,10 +61,10 @@
   }
 
   const faceMeta = {
-    neon: "Neon · transparent · glow",
-    flip: "Flip · solid · tiles",
-    spaced: "Spaced · transparent · soft glow",
-    terminal: "Terminal · CRT panel · scanlines",
+    neon: tr("Neon · transparent · glow"),
+    flip: tr("Flip · solid · tiles"),
+    spaced: tr("Spaced · transparent · soft glow"),
+    terminal: tr("Terminal · CRT panel · scanlines"),
   };
   let autoCycle = !reduced;
   const faceSeg = initSeg($(".preview .seg"), (btn, user) => {
@@ -86,16 +88,16 @@
 
   const shotMeta = {
     theme: {
-      src: "images/settings-v2.8.png", width: 1350, height: 1170,
-      title: "Theme page, with Poster, a week calendar and weather",
-      name: "Still settings: Poster, calendar and weather",
-      alt: "Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages",
+      src: ASSETS + "images/settings-v2.8.png", width: 1350, height: 1170,
+      title: tr("Theme page, with Poster, a week calendar and weather"),
+      name: tr("Still settings: Poster, calendar and weather"),
+      alt: tr("Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages"),
     },
     weather: {
-      src: "images/settings-weather.png", width: 1350, height: 1170,
-      title: "Weather page, with place search and options",
-      name: "Still settings: Weather page",
-      alt: "Still settings window on the Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options",
+      src: ASSETS + "images/settings-weather.png", width: 1350, height: 1170,
+      title: tr("Weather page, with place search and options"),
+      name: tr("Still settings: Weather page"),
+      alt: tr("Still settings window on the Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options"),
     },
   };
   initSeg($("#shotSeg"), btn => {
@@ -111,23 +113,23 @@
 
   /* ---------- Gallery ---------- */
   const presets = [
-    ["neon", "Neon", "Thin digits, a sweeping seconds bar, a blinking colon and an ISO date."],
-    ["flip", "Flip", "A charcoal split-flap clock. Each digit on its own tile with hinge tabs. The default."],
-    ["flip-light", "Flip Light", "The split-flap layout in warm white."],
-    ["spaced", "Spaced", "A wide, letter-spaced weekday, full date and time between two rules."],
-    ["poster", "Poster", "A huge day number with the bold month running across it."],
-    ["signature", "Signature", "A tall day number with a handwritten blue weekday sweeping across."],
-    ["midnight", "Midnight", "A big see-through condensed time with a white handwritten weekday."],
-    ["arc", "Arc", "Hours stacked over minutes, with a teal arc and the date beneath."],
-    ["split", "Split", "A flat translucent panel with a bold red hour and raised seconds."],
-    ["neon-poster", "Neon Poster", "The Poster layout in magenta."],
-    ["hud", "HUD", "A dark card with corner brackets and segmented seconds."],
-    ["holo", "Holo", "White digits in a lilac-outlined card."],
-    ["terminal", "Terminal", "Soft green monospace on a solid dark panel."],
+    ["neon", "Neon", tr("Thin digits, a sweeping seconds bar, a blinking colon and an ISO date.")],
+    ["flip", "Flip", tr("A charcoal split-flap clock. Each digit on its own tile with hinge tabs. The default.")],
+    ["flip-light", "Flip Light", tr("The split-flap layout in warm white.")],
+    ["spaced", "Spaced", tr("A wide, letter-spaced weekday, full date and time between two rules.")],
+    ["poster", "Poster", tr("A huge day number with the bold month running across it.")],
+    ["signature", "Signature", tr("A tall day number with a handwritten blue weekday sweeping across.")],
+    ["midnight", "Midnight", tr("A big see-through condensed time with a white handwritten weekday.")],
+    ["arc", "Arc", tr("Hours stacked over minutes, with a teal arc and the date beneath.")],
+    ["split", "Split", tr("A flat translucent panel with a bold red hour and raised seconds.")],
+    ["neon-poster", "Neon Poster", tr("The Poster layout in magenta.")],
+    ["hud", "HUD", tr("A dark card with corner brackets and segmented seconds.")],
+    ["holo", "Holo", tr("White digits in a lilac-outlined card.")],
+    ["terminal", "Terminal", tr("Soft green monospace on a solid dark panel.")],
   ];
   $("#gallery").innerHTML = presets.map(([id, name, desc]) => `
-    <figure class="card" tabindex="0" data-img="images/preset-${id}.png" data-name="${name}">
-      <div class="card-img"><img src="images/preset-${id}.png" alt="${name} preset" loading="lazy"></div>
+    <figure class="card" tabindex="0" data-img="${ASSETS}images/preset-${id}.png" data-name="${name}">
+      <div class="card-img"><img src="${ASSETS}images/preset-${id}.png" alt="${tr("{name} preset").replace("{name}", name)}" loading="lazy"></div>
       <figcaption class="card-body"><div class="card-name">${name}</div><div class="card-desc">${desc}</div></figcaption>
     </figure>`).join("");
 
@@ -194,8 +196,8 @@
 
   /* ---------- Copy buttons ---------- */
   $$(".copy").forEach(b => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; }
-    catch { b.textContent = "Select and copy"; }
-    setTimeout(() => { b.textContent = "Copy"; }, 1600);
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = tr("Copied"); }
+    catch { b.textContent = tr("Select and copy"); }
+    setTimeout(() => { b.textContent = tr("Copy"); }, 1600);
   }));
 })();

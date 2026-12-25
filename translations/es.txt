@@ -1,0 +1,172 @@
+1 | Still · Un reloj de escritorio a tu estilo, para Windows 11, Linux y macOS
+2 | Still es un reloj de escritorio gratuito y de código abierto para Windows 11, Linux y macOS. Dieciséis diseños de partida, calendario y tiempo opcionales, sin telemetría ni permisos de administrador.
+3 | Still · Un reloj de escritorio a tu estilo
+4 | Un reloj de escritorio gratuito para Windows 11, Linux y macOS. Dieciséis diseños, calendario y tiempo opcionales, sin telemetría. Licencia MIT.
+6 | Inicio de Still
+7 | Diseños
+8 | Tiempo
+9 | Funciones
+10 | Instalar
+12 | Principal
+13 | Hora actual
+14 | <1>Still 4.0.0</1> · gratis y de código abierto
+15 | Un reloj de escritorio a tu estilo
+16 | Un reloj sin bordes para Windows 11, Linux y macOS. Parte de uno de sus dieciséis diseños y cambia fuente, colores, brillo, disposición, calendario y tiempo con una vista previa en vivo al lado. Sin cuenta, sin telemetría, sin permisos de administrador.
+17 | Descargar de Microsoft
+18 | Descargar archivo EXE
+19 | Descargar para macOS
+20 | Descargar para Linux
+21 | Guía de instalación
+22 | ZIP portátil
+23 | DMG para Mac Intel
+24 | Todas las versiones
+25 | Código
+26 | Vista previa en vivo
+31 | Estilo de la vista previa
+32 | Neon · transparente · brillo
+33 | Vista previa en vivo de los estilos de Still
+34 | Diseños de partida
+35 | Disposiciones, de Classic a Flip
+36 | Páginas de ajustes
+37 | Rastreadores o cuentas
+38 | Still de un vistazo
+39 | Dieciséis puntos de partida
+40 | Cada diseño es solo el comienzo. Cambia después cualquier color, fuente, disposición o efecto. Son imágenes reales exportadas desde la app.
+41 | El fondo detrás de cada reloj es ilustrativo.
+42 | El tiempo junto a la hora
+43 | Activa Settings › Weather para añadir las condiciones locales, el amanecer y el atardecer y la previsión de esta noche a cualquier diseño. Viene desactivado y usa <1>Open-Meteo</1>, sin necesidad de cuenta.
+44 | Diseño Neon con el panel del tiempo debajo: Sídney, 26 °C, parcialmente nublado, amanecer, atardecer, mínima de la noche y viento
+45 | Neon, con el tiempo debajo
+46 | El lugar en tu color de acento, iconos de día y noche, temperatura, amanecer y atardecer, mínima de la noche y viento.
+47 | Neon con el tiempo debajo
+48 | Diseño Flip Light de paletas con el panel del tiempo a la derecha
+49 | Flip Light, con el tiempo a la derecha
+50 | Pon el panel debajo o a la derecha del reloj y el calendario. Toma tu fuente, tus colores y tu brillo.
+51 | Flip Light con el tiempo a la derecha
+52 | Cualquier ciudad o pueblo
+53 | Empieza en Sídney. Busca cualquier lugar en Change location, pulsa Enter y elige el correcto.
+54 | Muestra solo lo que quieras
+55 | Muestra u oculta por separado el lugar, el amanecer y el atardecer, y el resumen de la noche de 18:00 a 6:00.
+56 | Privado y opcional
+57 | Viene desactivado. Si lo activas, Still solo envía coordenadas a Open-Meteo cada 15 minutos. Tu ubicación nunca se incluye en un tema copiado.
+58 | Una ventana de ajustes, no un archivo
+59 | Seis páginas, vista previa en vivo y guardado al instante. Nunca tendrás que tocar un archivo de texto para cambiar el aspecto.
+60 | Tema
+61 | Galería en vivo de los dieciséis diseños, paletas de un clic (blanco, negro, ámbar, salvia, cielo, rosa, lila, rojo) y modo oscuro, claro o igual que Windows.
+62 | Estilo
+63 | Classic, Poster, Script, Overlay, Arc, Split, Spaced o Flip. Fuentes, grosor, espaciado, colores hex, 12 o 24 horas, segundos, formatos de fecha, escala y opacidad.
+64 | Efectos
+65 | Indicadores de segundos, separadores parpadeantes, fondos de tarjeta y sólidos, esquinas, marcos, texto de cabecera, zona horaria, líneas de barrido y brillo opcional.
+66 | Calendario
+67 | Calendario de mes, semana o tira, debajo o al lado del reloj, con números de semana, fines de semana atenuados y hoy en tu color de acento.
+68 | Panel del tiempo de Open-Meteo con búsqueda de ciudad, lugar, iconos de día y noche, amanecer y atardecer, mínima y viento, debajo o a la derecha.
+69 | Avanzado
+70 | Bloqueo, clics a través, siempre encima, inicio automático, posición por pantalla y una plantilla de texto segura con marcadores como <1>{time}</1>.
+71 | Compartir temas
+72 | Copy theme pone una sola línea <1>still-theme:</1> en el portapapeles. Pégala en otro equipo con Windows, Linux o macOS para llevarte el aspecto. La posición y la ubicación del tiempo se quedan en tu equipo.
+73 | Página Theme, con Poster, calendario semanal y tiempo
+74 | Vista de la captura de ajustes
+75 | Ventana de ajustes de Still con el diseño Poster, calendario semanal y el tiempo de Sídney en la vista previa junto a las seis páginas
+76 | Abrir la captura de ajustes a tamaño completo
+77 | Haz clic en la captura para ampliarla. En la app, <1>Ctrl</1> + <2>1</2>–<3>6</3> cambia de página.
+78 | Ajustes de Still: Poster, calendario y tiempo
+79 | Principios
+80 | Discreto por diseño
+81 | Nativo, no una vista web
+82 | C# sobre .NET 10 LTS en Windows y macOS. Rust en Linux, donde el reloj usa unos 12 MB de memoria. Ningún motor de navegador corre en tu escritorio.
+83 | En línea solo si lo pides
+84 | Sin servidor, cuenta ni telemetría. Still solo contacta con GitHub al pulsar Check for updates y con Open-Meteo cada 15 minutos si activas Weather (solo coordenadas).
+85 | Sin permisos especiales
+86 | Se instala solo para tu usuario. Sin administrador ni root. Las preferencias están en un único archivo JSON local.
+87 | Preciso y ligero
+88 | Lee el reloj del sistema en cada actualización en vez de contar. Se actualiza una vez por minuto si no se ven los segundos, y nunca si está oculto.
+89 | Actualizaciones verificadas
+90 | En Windows, cada actualización se compara con las sumas SHA-256 publicadas antes de instalarse.
+91 | Código abierto
+92 | Todo el código está en GitHub con licencia MIT. Léelo, compílalo, bifúrcalo.
+93 | Listo en menos de un minuto
+97 | Sistema operativo
+98 | Descarga el instalador
+99 | Descarga <1><2>Still-Setup-win-x64.exe</2></1> de la última versión. El instalador incluye .NET. O consigue Still en <3>Microsoft Store</3>.
+100 | Ejecútalo
+101 | Still se instala para tu usuario de Windows con acceso en el menú Inicio. Sin permisos de administrador. Si ya hay un Still antiguo abierto, ciérralo antes desde su icono de la bandeja.
+102 | Elige un diseño
+103 | Abre Still y elige un aspecto como Flip, Minimal, Poster o Split. Arrastra el reloj para moverlo y haz doble clic para abrir los ajustes.
+104 | Para Windows 11 x64 con Intel y AMD. ¿Sin instalador? Extrae el <1>ZIP portátil</1> en una carpeta fija y ejecuta <2>Still.exe</2>. La versión no está firmada; las sumas están en <3>SHA256SUMS.txt</3>.
+105 | Con la imagen de disco
+106 | Descarga el DMG
+107 | Descarga <1><2>Still-macos-arm64.dmg</2></1> para Apple Silicon (M1–M4) o <3><4>Still-macos-x64.dmg</4></3> para Mac Intel. Cada imagen es autónoma e incluye .NET.
+108 | Arrastra a Applications
+109 | Abre el DMG y arrastra <1>Still</1> a <2>Applications</2>. Como la versión no está firmada, quita una vez el atributo de cuarentena de Gatekeeper en Terminal antes de abrirla:
+110 | Copiar
+111 | No hacen falta permisos de administrador si arrastras Still a <1>~/Applications</1>.
+112 | Abre Still desde Applications o Spotlight. Vive en la barra de menús (sin icono en el Dock), aparece en todos los Spaces y usa <1>Cmd</1> + <2>1</2>–<3>6</3> en los ajustes.
+113 | Con Homebrew
+114 | Si usas <1>Homebrew</1>, ejecuta esto en Terminal. Elige la versión correcta para tu Mac.
+115 | Permite que se abra
+116 | La versión no está firmada: quita aquí también el atributo de cuarentena, y de nuevo tras cada actualización:
+117 | Actualizar o quitar
+118 | Ejecuta <1>brew upgrade --cask danny19862025/still-clock/still</1> para una versión nueva. <2>brew uninstall --cask danny19862025/still-clock/still</2> quita Still; añade <3>--zap</3> para borrar también los ajustes y el inicio automático.
+119 | Requiere macOS 12 o posterior. Las preferencias están en <1>~/Library/Application Support/still</1>. Para quitar Still, arrástralo a la papelera o ejecuta <2>/Applications/Still.app/Contents/Resources/uninstall.sh</2> (añade <3>--purge</3> para borrar también los ajustes). Las sumas están en <4>SHA256SUMS.txt</4>.
+120 | Descargar
+121 | Descarga <1><2>Still-linux-x64.tar.gz</2></1>, un único ejecutable nativo que se instala solo para tu usuario.
+122 | Instala para tu usuario
+123 | Sin root. Se instala en <1>~/.local/opt/still</1>, añade el comando <2>still</2> y una entrada de menú, y arranca al iniciar sesión (añade <3>--no-autostart</3> para evitarlo).
+124 | Probado en Arch Linux con KDE Plasma 6 (Wayland). Hecho para cualquier escritorio X11 o Wayland con composición. Necesita glibc 2.35 o posterior (Ubuntu 22.04, Debian 12, Fedora 36 en adelante). GNOME necesita la extensión AppIndicator para el icono de la bandeja.
+125 | Para quitar Still, ejecuta <1>~/.local/opt/still/uninstall.sh</1> (añade <2>--purge</2> para borrar también los ajustes).
+126 | Hecho por Danny Rudd
+127 | Still es gratis. Si se queda en tu escritorio, puedes invitarme a un café. Los informes de errores y las ideas son bienvenidos en GitHub.
+128 | <1/> Invítame a un café
+129 | Informar de un problema
+130 | Más de Danny
+131 | Otras apps que he creado
+132 | Todas gratuitas y de código abierto, cada una con su sitio. Las tres primeras quedan bien junto a Still en el escritorio.
+133 | Compañeras de escritorio
+134 | Widgets nativos que combinan con Still
+135 | Widget
+137 | Un notch de escritorio al estilo Dynamic Island con reloj, tiempo, música, temporizador, notas, portapapeles y mezclador por app.
+139 | Monitor
+141 | Un widget siempre visible con FPS del juego, temperaturas de CPU y GPU, ventiladores y baterías Bluetooth.
+142 | Barra lateral
+144 | Apps favoritas y tarjetas de ventanas minimizadas en una barra lateral, inspirada en Stage Manager.
+145 | Más apps y sitios
+146 | Archivos, utilidades de Linux y configuraciones
+147 | Archivos
+149 | Gestor de archivos con pestañas, varias vistas, búsqueda aproximada, vista rápida, temas y carpetas bloqueadas.
+150 | Conversor
+152 | Conversor radial en Rust y GTK 4: arrastra y suelta imágenes, audio, vídeo, documentos y archivos comprimidos.
+154 | Lanzador
+156 | Lanzador de Linux en Rust y GTK 4 para apps, archivos, cálculos, portapapeles e IA local, con un solo atajo.
+157 | Sistema
+159 | Explorador de software y gestor de sistema para Arch Linux en Rust y GTK 4: Pacman, AUR, Flatpak, compilaciones de GitHub y copias.
+161 | Dotfiles
+162 | NixOS y dotfiles
+163 | Flakes de NixOS declarativos, Home Manager, Hyprland y GNOME, copias automáticas y un laboratorio casero k3s.
+164 | NixOS · Linux
+166 | Todos los proyectos en GitHub
+167 | Todos los repositorios, versiones y experimentos en mi perfil de GitHub.
+168 | Still · Licencia MIT · © Danny Rudd
+169 | Inspirado en <1>HTML Clock for Plasma</1>
+170 | Cerrar
+171 | Flip · sólido · paletas
+172 | Spaced · transparente · brillo suave
+173 | Terminal · panel CRT · líneas de barrido
+174 | Página Weather, con búsqueda de lugares y opciones
+175 | Ajustes de Still: página Weather
+176 | Ventana de ajustes de Still en la página Weather con búsqueda de Open-Meteo, lugar, amanecer y atardecer, resumen de la noche y posición
+177 | Dígitos finos, barra de segundos, dos puntos parpadeantes y fecha ISO.
+178 | Un reloj de paletas gris carbón. Cada dígito en su placa con bisagras. El predeterminado.
+179 | El reloj de paletas en blanco cálido.
+180 | Día de la semana muy espaciado, fecha completa y hora entre dos líneas.
+181 | Un número de día enorme cruzado por el mes en negrita.
+182 | Un número de día alto con el día de la semana manuscrito en azul.
+183 | Una hora grande, condensada y translúcida con el día manuscrito en blanco.
+184 | Horas sobre minutos, con un arco verde azulado y la fecha debajo.
+185 | Un panel plano translúcido con la hora en rojo y los segundos elevados.
+186 | El diseño Poster en magenta.
+187 | Una tarjeta oscura con esquinas marcadas y segundos segmentados.
+188 | Dígitos blancos en una tarjeta con borde lila.
+189 | Monoespaciada verde suave sobre un panel oscuro.
+190 | Diseño {name}
+191 | Copiado
+192 | Selecciona y copia

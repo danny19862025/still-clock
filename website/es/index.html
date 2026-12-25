@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still · Un reloj de escritorio a tu estilo, para Windows 11, Linux y macOS</title>
+  <meta name="description" content="Still es un reloj de escritorio gratuito y de código abierto para Windows 11, Linux y macOS. Dieciséis diseños de partida, calendario y tiempo opcionales, sin telemetría ni permisos de administrador.">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:title" content="Still · Un reloj de escritorio a tu estilo">
+  <meta property="og:description" content="Un reloj de escritorio gratuito para Windows 11, Linux y macOS. Dieciséis diseños, calendario y tiempo opcionales, sin telemetría. Licencia MIT.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
+  <meta property="og:url" content="https://danny19862025.github.io/still-clock/es/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://danny19862025.github.io/still-clock/es/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/still-clock/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/still-clock/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/still-clock/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/still-clock/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/still-clock/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/still-clock/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/still-clock/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/still-clock/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/still-clock/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../style.css?v=4.0.0-2">
+  <link rel="stylesheet" href="../lang.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V7.5M12 12l3.8 2.2"/></symbol>
+    <symbol id="i-ms" viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" fill="#f25022" stroke="none"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00" stroke="none"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef" stroke="none"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900" stroke="none"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12.5 2C9.6 2 8.2 4.1 8.2 6.8c0 .9.2 1.8.4 2.4-.9 1.1-2.3 2.9-2.8 5.2-.3 1.4.1 2.7.9 3.6-.7.4-1.3 1-1.3 1.8 0 1.2 1.4 2 3.1 2 1.3 0 2.3-.5 2.8-1.1.4.1.9.1 1.3.1.5 0 .9 0 1.3-.1.5.6 1.5 1.1 2.8 1.1 1.7 0 3.1-.8 3.1-2 0-.8-.5-1.4-1.2-1.8.8-.9 1.2-2.2.9-3.6-.5-2.3-1.9-4.1-2.8-5.2.2-.6.4-1.5.4-2.4C17.1 4.1 15.4 2 12.5 2zm-1.6 3.5c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm3.2 0c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm-1.6 2.7c.9 0 1.7.4 1.7.9 0 .6-.8 1.2-1.7 1.2s-1.7-.6-1.7-1.2c0-.5.8-.9 1.7-.9zm0 3.1c2.1 0 3.5 2.1 3.5 4.5 0 1.6-.7 2.8-1.9 3.3-.5-.3-1-.4-1.6-.4s-1.1.1-1.6.4c-1.2-.5-1.9-1.7-1.9-3.3 0-2.4 1.4-4.5 3.5-4.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5.3 8 5 4 5v13c4 0 6.5.3 8 1.5 1.5-1.2 4-1.5 8-1.5V5c-4 0-6.5.3-8 1.5zM12 6.5v13"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 4.5v2M11.5 4.5v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Inicio de Still">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>Still</span>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#presets">Diseños</a>
+        <a href="#weather">Tiempo</a>
+        <a href="#features">Funciones</a>
+        <a href="#install">Instalar</a>
+        <a href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <span class="nav-time mono" id="navTime" aria-label="Hora actual">--:--:--</span>
+      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: Español"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Español</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es" aria-current="true">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details><!-- /languages -->
+    </div>
+    <div class="minute-line" aria-hidden="true"><span id="minuteLine"></span></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="version mono"><span id="versionTag">Still 4.0.0</span> · gratis y de código abierto</p>
+        <h1>Un reloj de escritorio a tu estilo</h1>
+        <p class="lead">Un reloj sin bordes para Windows 11, Linux y macOS. Parte de uno de sus dieciséis diseños y cambia fuente, colores, brillo, disposición, calendario y tiempo con una vista previa en vivo al lado. Sin cuenta, sin telemetría, sin permisos de administrador.</p>
+
+        <div class="cta">
+          <a class="btn btn-primary" id="msDownload" href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-ms"/></svg>
+            <span>Descargar de Microsoft</span>
+          </a>
+          <a class="btn btn-ghost" id="exeDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>Descargar archivo EXE</span>
+          </a>
+          <a class="btn btn-ghost" id="macDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg">
+            <svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg>
+            <span>Descargar para macOS</span>
+          </a>
+          <a class="btn btn-ghost" id="linuxDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz">
+            <svg class="icon" aria-hidden="true"><use href="#i-linux"/></svg>
+            <span>Descargar para Linux</span>
+          </a>
+          <a class="btn btn-guide" id="installGuide" href="#install">
+            <svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg>
+            <span>Guía de instalación</span>
+          </a>
+        </div>
+        <p class="cta-meta">
+          <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">ZIP portátil</a> ·
+          <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg">DMG para Mac Intel</a> ·
+          <a href="https://github.com/danny19862025/still-clock/releases">Todas las versiones</a> ·
+          <a href="https://github.com/danny19862025/still-clock">Código</a>
+        </p>
+      </div>
+
+      <div class="preview has-weather" aria-label="Vista previa en vivo de los estilos de Still">
+        <div class="preview-head">
+          <span>Vista previa en vivo</span>
+          <div class="seg" role="tablist" aria-label="Estilo de la vista previa">
+            <button role="tab" data-face="neon" aria-selected="true">Neon</button>
+            <button role="tab" data-face="flip" aria-selected="false">Flip</button>
+            <button role="tab" data-face="spaced" aria-selected="false">Spaced</button>
+            <button role="tab" data-face="terminal" aria-selected="false">Terminal</button>
+          </div>
+        </div>
+
+        <div class="stage" translate="no">
+          <!-- Neon -->
+          <div class="face face-neon active" data-face="neon">
+            <div class="neon-row">
+              <span class="neon-time"><span data-h>00</span><span class="neon-colon">:</span><span data-m>00</span></span>
+              <span class="neon-sec" data-s>00</span>
+            </div>
+            <div class="neon-bar"><span class="neon-fill" data-progress></span></div>
+            <div class="neon-date"><span data-wd-short>MON</span><span class="sep">·</span><span data-iso>2026-01-01</span></div>
+          </div>
+
+          <!-- Flip -->
+          <div class="face face-flip" data-face="flip">
+            <div class="flip-card">
+              <div class="flip-head"><span class="flip-wd" data-wd-long>MONDAY</span><span class="flip-date" data-dm>01 JAN</span></div>
+              <div class="flip-tray">
+                <span class="tile" data-d="0">0</span><span class="tile" data-d="1">0</span>
+                <span class="tile tile-colon"><i></i><i></i></span>
+                <span class="tile" data-d="2">0</span><span class="tile" data-d="3">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spaced -->
+          <div class="face face-spaced" data-face="spaced">
+            <div class="spaced-wd" data-wd-long>MONDAY</div>
+            <div class="spaced-date" data-long-date>JANUARY 01, 2026</div>
+            <div class="spaced-time"><span class="rule"></span><span data-hm12>12:00 AM</span><span class="rule"></span></div>
+          </div>
+
+          <!-- Terminal -->
+          <div class="face face-terminal" data-face="terminal">
+            <div class="term">
+              <div class="term-line dim">&gt; now</div>
+              <div class="term-time"><span data-hms>00:00:00</span><span class="cursor">_</span></div>
+              <div class="term-line" data-term-date>monday 01 january 2026</div>
+            </div>
+          </div>
+
+          <!-- Optional weather panel inside the stage -->
+          <div class="stage-weather" id="stageWeather" aria-label="Sample weather panel">
+            <div class="sw-left">
+              <span class="sw-place">Sydney</span>
+              <div class="sw-now">
+                <svg class="sw-icon icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 7a4 4 0 0 0-7.4-1M7 19h10a4 4 0 0 0 .5-7.96A5 5 0 0 0 8 10a3.5 3.5 0 0 0-1 6.85" /></svg>
+                <span class="sw-temp">23°C</span>
+                <span class="sw-cond">Partly cloudy</span>
+              </div>
+            </div>
+            <div class="sw-right">
+              <span>Sunrise <span class="mono">05:37</span> · sunset <span class="mono">19:59</span></span>
+              <span>Tonight low 22°C · NNE 12 km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-foot">
+          <span id="faceMeta">Neon · transparente · brillo</span>
+          <button class="toggle" id="weatherToggle" type="button" aria-pressed="true">Tiempo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTS -->
+    <section class="facts" aria-label="Still de un vistazo">
+      <div><span class="fact-n">16</span><span class="fact-l">Diseños de partida</span></div>
+      <div><span class="fact-n">8</span><span class="fact-l">Disposiciones, de Classic a Flip</span></div>
+      <div><span class="fact-n">6</span><span class="fact-l">Páginas de ajustes</span></div>
+      <div><span class="fact-n">0</span><span class="fact-l">Rastreadores o cuentas</span></div>
+    </section>
+
+    <!-- PRESETS -->
+    <section class="section" id="presets">
+      <div class="section-head">
+        <p class="kicker">Diseños</p>
+        <h2>Dieciséis puntos de partida</h2>
+        <p class="sub">Cada diseño es solo el comienzo. Cambia después cualquier color, fuente, disposición o efecto. Son imágenes reales exportadas desde la app.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="fine">El fondo detrás de cada reloj es ilustrativo.</p>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="section" id="weather">
+      <div class="section-head">
+        <p class="kicker">Tiempo</p>
+        <h2>El tiempo junto a la hora</h2>
+        <p class="sub">Activa Settings › Weather para añadir las condiciones locales, el amanecer y el atardecer y la previsión de esta noche a cualquier diseño. Viene desactivado y usa <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>, sin necesidad de cuenta.</p>
+      </div>
+
+      <div class="weather-grid">
+        <figure class="card weather-card" tabindex="0" data-img="images/weather-neon.png" data-name="Neon con el tiempo debajo">
+          <div class="weather-img"><img src="../images/weather-neon.png" alt="Diseño Neon con el panel del tiempo debajo: Sídney, 26 °C, parcialmente nublado, amanecer, atardecer, mínima de la noche y viento" loading="lazy" width="525" height="657"></div>
+          <figcaption class="card-body">
+            <div class="card-name">Neon, con el tiempo debajo</div>
+            <div class="card-desc">El lugar en tu color de acento, iconos de día y noche, temperatura, amanecer y atardecer, mínima de la noche y viento.</div>
+          </figcaption>
+        </figure>
+
+        <figure class="card weather-card" tabindex="0" data-img="images/weather-flip-light.png" data-name="Flip Light con el tiempo a la derecha">
+          <div class="weather-img"><img src="../images/weather-flip-light.png" alt="Diseño Flip Light de paletas con el panel del tiempo a la derecha" loading="lazy" width="1011" height="497"></div>
+          <figcaption class="card-body">
+            <div class="card-name">Flip Light, con el tiempo a la derecha</div>
+            <div class="card-desc">Pon el panel debajo o a la derecha del reloj y el calendario. Toma tu fuente, tus colores y tu brillo.</div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="notes">
+        <div>
+          <h3>Cualquier ciudad o pueblo</h3>
+          <p>Empieza en Sídney. Busca cualquier lugar en Change location, pulsa Enter y elige el correcto.</p>
+        </div>
+        <div>
+          <h3>Muestra solo lo que quieras</h3>
+          <p>Muestra u oculta por separado el lugar, el amanecer y el atardecer, y el resumen de la noche de 18:00 a 6:00.</p>
+        </div>
+        <div>
+          <h3>Privado y opcional</h3>
+          <p>Viene desactivado. Si lo activas, Still solo envía coordenadas a Open-Meteo cada 15 minutos. Tu ubicación nunca se incluye en un tema copiado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <p class="kicker">Funciones</p>
+        <h2>Una ventana de ajustes, no un archivo</h2>
+        <p class="sub">Seis páginas, vista previa en vivo y guardado al instante. Nunca tendrás que tocar un archivo de texto para cambiar el aspecto.</p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <span class="num mono">01</span>
+          <h3>Tema</h3>
+          <p>Galería en vivo de los dieciséis diseños, paletas de un clic (blanco, negro, ámbar, salvia, cielo, rosa, lila, rojo) y modo oscuro, claro o igual que Windows.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">02</span>
+          <h3>Estilo</h3>
+          <p>Classic, Poster, Script, Overlay, Arc, Split, Spaced o Flip. Fuentes, grosor, espaciado, colores hex, 12 o 24 horas, segundos, formatos de fecha, escala y opacidad.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">03</span>
+          <h3>Efectos</h3>
+          <p>Indicadores de segundos, separadores parpadeantes, fondos de tarjeta y sólidos, esquinas, marcos, texto de cabecera, zona horaria, líneas de barrido y brillo opcional.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">04</span>
+          <h3>Calendario</h3>
+          <p>Calendario de mes, semana o tira, debajo o al lado del reloj, con números de semana, fines de semana atenuados y hoy en tu color de acento.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">05</span>
+          <h3>Tiempo</h3>
+          <p>Panel del tiempo de Open-Meteo con búsqueda de ciudad, lugar, iconos de día y noche, amanecer y atardecer, mínima y viento, debajo o a la derecha.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">06</span>
+          <h3>Avanzado</h3>
+          <p>Bloqueo, clics a través, siempre encima, inicio automático, posición por pantalla y una plantilla de texto segura con marcadores como <code>{time}</code>.</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">07</span>
+          <h3>Compartir temas</h3>
+          <p>Copy theme pone una sola línea <code>still-theme:</code> en el portapapeles. Pégala en otro equipo con Windows, Linux o macOS para llevarte el aspecto. La posición y la ubicación del tiempo se quedan en tu equipo.</p>
+        </article>
+      </div>
+
+      <figure class="shot" id="settingsShot" data-img="images/settings-v2.8.png" data-name="Ajustes de Still: Poster, calendario y tiempo">
+        <div class="shot-head">
+          <span id="shotTitle">Página Theme, con Poster, calendario semanal y tiempo</span>
+          <div class="seg" id="shotSeg" role="tablist" aria-label="Vista de la captura de ajustes">
+            <button role="tab" data-shot="theme" aria-selected="true">Tema</button>
+            <button role="tab" data-shot="weather" aria-selected="false">Tiempo</button>
+          </div>
+        </div>
+        <button class="shot-btn" id="shotZoom" type="button" aria-label="Abrir la captura de ajustes a tamaño completo">
+          <img id="settingsShotImg" src="../images/settings-v2.8.png" alt="Ventana de ajustes de Still con el diseño Poster, calendario semanal y el tiempo de Sídney en la vista previa junto a las seis páginas" width="1350" height="1170">
+        </button>
+        <figcaption>Haz clic en la captura para ampliarla. En la app, <kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>6</kbd> cambia de página.</figcaption>
+      </figure>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section class="section" id="privacy">
+      <div class="section-head">
+        <p class="kicker">Principios</p>
+        <h2>Discreto por diseño</h2>
+      </div>
+      <div class="principles">
+        <div class="principle"><h3>Nativo, no una vista web</h3><p>C# sobre .NET 10 LTS en Windows y macOS. Rust en Linux, donde el reloj usa unos 12 MB de memoria. Ningún motor de navegador corre en tu escritorio.</p></div>
+        <div class="principle"><h3>En línea solo si lo pides</h3><p>Sin servidor, cuenta ni telemetría. Still solo contacta con GitHub al pulsar Check for updates y con Open-Meteo cada 15 minutos si activas Weather (solo coordenadas).</p></div>
+        <div class="principle"><h3>Sin permisos especiales</h3><p>Se instala solo para tu usuario. Sin administrador ni root. Las preferencias están en un único archivo JSON local.</p></div>
+        <div class="principle"><h3>Preciso y ligero</h3><p>Lee el reloj del sistema en cada actualización en vez de contar. Se actualiza una vez por minuto si no se ven los segundos, y nunca si está oculto.</p></div>
+        <div class="principle"><h3>Actualizaciones verificadas</h3><p>En Windows, cada actualización se compara con las sumas SHA-256 publicadas antes de instalarse.</p></div>
+        <div class="principle"><h3>Código abierto</h3><p>Todo el código está en GitHub con licencia MIT. Léelo, compílalo, bifúrcalo.</p></div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section" id="install">
+      <div class="section-head">
+        <p class="kicker">Instalar</p>
+        <h2>Listo en menos de un minuto</h2>
+      </div>
+
+      <div class="install">
+        <div class="seg seg-lg" role="tablist" aria-label="Sistema operativo">
+          <button role="tab" data-os="windows" aria-selected="true">Windows 11</button>
+          <button role="tab" data-os="macos" aria-selected="false">macOS</button>
+          <button role="tab" data-os="linux" aria-selected="false">Linux</button>
+        </div>
+
+        <div class="os-panel active" data-os="windows">
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Descarga el instalador</h3><p>Descarga <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe"><code>Still-Setup-win-x64.exe</code></a> de la última versión. El instalador incluye .NET. O consigue Still en <a href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">Microsoft Store</a>.</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Ejecútalo</h3><p>Still se instala para tu usuario de Windows con acceso en el menú Inicio. Sin permisos de administrador. Si ya hay un Still antiguo abierto, ciérralo antes desde su icono de la bandeja.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Elige un diseño</h3><p>Abre Still y elige un aspecto como Flip, Minimal, Poster o Split. Arrastra el reloj para moverlo y haz doble clic para abrir los ajustes.</p></div></li>
+          </ol>
+          <p class="fine">Para Windows 11 x64 con Intel y AMD. ¿Sin instalador? Extrae el <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">ZIP portátil</a> en una carpeta fija y ejecuta <code>Still.exe</code>. La versión no está firmada; las sumas están en <code>SHA256SUMS.txt</code>.</p>
+        </div>
+
+        <div class="os-panel" data-os="macos">
+          <div class="ways">
+          <div>
+          <h3 class="way">Con la imagen de disco</h3>
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Descarga el DMG</h3><p>Descarga <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg"><code>Still-macos-arm64.dmg</code></a> para Apple Silicon (M1–M4) o <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg"><code>Still-macos-x64.dmg</code></a> para Mac Intel. Cada imagen es autónoma e incluye .NET.</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Arrastra a Applications</h3>
+              <p>Abre el DMG y arrastra <strong>Still</strong> a <strong>Applications</strong>. Como la versión no está firmada, quita una vez el atributo de cuarentena de Gatekeeper en Terminal antes de abrirla:</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">Copiar</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine \
+    /Applications/Still.app</code></pre>
+              </div>
+              <p>No hacen falta permisos de administrador si arrastras Still a <code>~/Applications</code>.</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Elige un diseño</h3><p>Abre Still desde Applications o Spotlight. Vive en la barra de menús (sin icono en el Dock), aparece en todos los Spaces y usa <kbd>Cmd</kbd> + <kbd>1</kbd>–<kbd>6</kbd> en los ajustes.</p></div></li>
+          </ol>
+          </div>
+          <div>
+          <h3 class="way">Con Homebrew</h3>
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Instalar</h3>
+              <p>Si usas <a href="https://brew.sh" target="_blank" rel="noopener noreferrer">Homebrew</a>, ejecuta esto en Terminal. Elige la versión correcta para tu Mac.</p>
+              <div class="code">
+                <button class="copy" data-copy="brew tap danny19862025/still-clock https://github.com/danny19862025/still-clock &amp;&amp; brew install --cask danny19862025/still-clock/still">Copiar</button>
+<pre><code><span class="c">$</span> brew tap danny19862025/still-clock \
+    https://github.com/danny19862025/still-clock
+<span class="c">$</span> brew install --cask \
+    danny19862025/still-clock/still</code></pre>
+              </div></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Permite que se abra</h3>
+              <p>La versión no está firmada: quita aquí también el atributo de cuarentena, y de nuevo tras cada actualización:</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">Copiar</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine \
+    /Applications/Still.app</code></pre>
+              </div></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Actualizar o quitar</h3><p>Ejecuta <code>brew upgrade --cask danny19862025/still-clock/still</code> para una versión nueva. <code>brew uninstall --cask danny19862025/still-clock/still</code> quita Still; añade <code class="nowrap">--zap</code> para borrar también los ajustes y el inicio automático.</p></div></li>
+          </ol>
+          </div>
+          </div>
+          <p class="fine">Requiere macOS 12 o posterior. Las preferencias están en <code>~/Library/Application Support/still</code>. Para quitar Still, arrástralo a la papelera o ejecuta <code>/Applications/Still.app/Contents/Resources/uninstall.sh</code> (añade <code>--purge</code> para borrar también los ajustes). Las sumas están en <code>SHA256SUMS.txt</code>.</p>
+        </div>
+
+        <div class="os-panel" data-os="linux">
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>Descargar</h3><p>Descarga <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz"><code>Still-linux-x64.tar.gz</code></a>, un único ejecutable nativo que se instala solo para tu usuario.</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>Instala para tu usuario</h3>
+              <div class="code">
+                <button class="copy" data-copy="tar -xzf Still-linux-x64.tar.gz &amp;&amp; cd Still-linux-x64 &amp;&amp; ./install.sh">Copiar</button>
+<pre><code><span class="c">$</span> tar -xzf Still-linux-x64.tar.gz
+<span class="c">$</span> cd Still-linux-x64
+<span class="c">$</span> ./install.sh</code></pre>
+              </div>
+              <p>Sin root. Se instala en <code>~/.local/opt/still</code>, añade el comando <code>still</code> y una entrada de menú, y arranca al iniciar sesión (añade <code>--no-autostart</code> para evitarlo).</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>Elige un diseño</h3><p>Probado en Arch Linux con KDE Plasma 6 (Wayland). Hecho para cualquier escritorio X11 o Wayland con composición. Necesita glibc 2.35 o posterior (Ubuntu 22.04, Debian 12, Fedora 36 en adelante). GNOME necesita la extensión AppIndicator para el icono de la bandeja.</p></div></li>
+          </ol>
+          <p class="fine">Para quitar Still, ejecuta <code>~/.local/opt/still/uninstall.sh</code> (añade <code>--purge</code> para borrar también los ajustes).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="section support">
+      <div class="support-card">
+        <div>
+          <h2>Hecho por Danny Rudd</h2>
+          <p class="sub">Still es gratis. Si se queda en tu escritorio, puedes invitarme a un café. Los informes de errores y las ideas son bienvenidos en GitHub.</p>
+        </div>
+        <div class="support-actions">
+          <a class="btn btn-ghost" href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg> Invítame a un café
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/danny19862025/still-clock/issues" target="_blank" rel="noopener">Informar de un problema</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORE APPS BY DANNY -->
+    <section class="section dma-still-section" id="more-apps" aria-labelledby="more-apps-title">
+      <div class="section-head">
+        <p class="kicker">Más de Danny</p>
+        <h2 id="more-apps-title">Otras apps que he creado</h2>
+        <p class="sub">Todas gratuitas y de código abierto, cada una con su sitio. Las tres primeras quedan bien junto a Still en el escritorio.</p>
+      </div>
+
+      <div class="dma-group">
+        <div class="dma-group-head">
+          <span class="dma-group-label">Compañeras de escritorio</span>
+          <span class="dma-group-sub">Widgets nativos que combinan con Still</span>
+        </div>
+        <div class="dma-grid">
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
+              <span class="dma-kind">Widget</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
+              <p>Un notch de escritorio al estilo Dynamic Island con reloj, tiempo, música, temporizador, notas, portapapeles y mezclador por app.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+              <span class="dma-kind">Monitor</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
+              <p>Un widget siempre visible con FPS del juego, temperaturas de CPU y GPU, ventiladores y baterías Bluetooth.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg></div>
+              <span class="dma-kind">Barra lateral</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h3>
+              <p>Apps favoritas y tarjetas de ventanas minimizadas en una barra lateral, inspirada en Stage Manager.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="dma-group">
+        <div class="dma-group-head">
+          <span class="dma-group-label">Más apps y sitios</span>
+          <span class="dma-group-sub">Archivos, utilidades de Linux y configuraciones</span>
+        </div>
+        <div class="dma-grid">
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+              <span class="dma-kind">Archivos</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
+              <p>Gestor de archivos con pestañas, varias vistas, búsqueda aproximada, vista rápida, temas y carpetas bloqueadas.</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg></div>
+              <span class="dma-kind">Conversor</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h3>
+              <p>Conversor radial en Rust y GTK 4: arrastra y suelta imágenes, audio, vídeo, documentos y archivos comprimidos.</p>
+            </div>
+            <div class="dma-card-foot"><span>Linux · Windows</span><a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+              <span class="dma-kind">Lanzador</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
+              <p>Lanzador de Linux en Rust y GTK 4 para apps, archivos, cálculos, portapapeles e IA local, con un solo atajo.</p>
+            </div>
+            <div class="dma-card-foot"><span>Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
+              <span class="dma-kind">Sistema</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a></h3>
+              <p>Explorador de software y gestor de sistema para Arch Linux en Rust y GTK 4: Pacman, AUR, Flatpak, compilaciones de GitHub y copias.</p>
+            </div>
+            <div class="dma-card-foot"><span>Arch Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+              <span class="dma-kind">Dotfiles</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS y dotfiles</a></h3>
+              <p>Flakes de NixOS declarativos, Home Manager, Hyprland y GNOME, copias automáticas y un laboratorio casero k3s.</p>
+            </div>
+            <div class="dma-card-foot"><span>NixOS · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
+              <span class="dma-kind mono">@danny19862025</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">Todos los proyectos en GitHub</a></h3>
+              <p>Todos los repositorios, versiones y experimentos en mi perfil de GitHub.</p>
+            </div>
+            <div class="dma-card-foot"><span>Código abierto</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Still · Licencia MIT · © Danny Rudd</span>
+    <span>Inspirado en <a href="https://github.com/MarcinOrlowski/html-clock-plasmoid" target="_blank" rel="noopener">HTML Clock for Plasma</a></span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lb-close" aria-label="Cerrar" id="lbClose"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="lbImg" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+
+  <script type="application/json" id="js-text">{
+ "Neon · transparent · glow": "Neon · transparente · brillo",
+ "Flip · solid · tiles": "Flip · sólido · paletas",
+ "Spaced · transparent · soft glow": "Spaced · transparente · brillo suave",
+ "Terminal · CRT panel · scanlines": "Terminal · panel CRT · líneas de barrido",
+ "Theme page, with Poster, a week calendar and weather": "Página Theme, con Poster, calendario semanal y tiempo",
+ "Still settings: Poster, calendar and weather": "Ajustes de Still: Poster, calendario y tiempo",
+ "Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages": "Ventana de ajustes de Still con el diseño Poster, calendario semanal y el tiempo de Sídney en la vista previa junto a las seis páginas",
+ "Weather page, with place search and options": "Página Weather, con búsqueda de lugares y opciones",
+ "Still settings: Weather page": "Ajustes de Still: página Weather",
+ "Still settings window on the Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options": "Ventana de ajustes de Still en la página Weather con búsqueda de Open-Meteo, lugar, amanecer y atardecer, resumen de la noche y posición",
+ "Thin digits, a sweeping seconds bar, a blinking colon and an ISO date.": "Dígitos finos, barra de segundos, dos puntos parpadeantes y fecha ISO.",
+ "A charcoal split-flap clock. Each digit on its own tile with hinge tabs. The default.": "Un reloj de paletas gris carbón. Cada dígito en su placa con bisagras. El predeterminado.",
+ "The split-flap layout in warm white.": "El reloj de paletas en blanco cálido.",
+ "A wide, letter-spaced weekday, full date and time between two rules.": "Día de la semana muy espaciado, fecha completa y hora entre dos líneas.",
+ "A huge day number with the bold month running across it.": "Un número de día enorme cruzado por el mes en negrita.",
+ "A tall day number with a handwritten blue weekday sweeping across.": "Un número de día alto con el día de la semana manuscrito en azul.",
+ "A big see-through condensed time with a white handwritten weekday.": "Una hora grande, condensada y translúcida con el día manuscrito en blanco.",
+ "Hours stacked over minutes, with a teal arc and the date beneath.": "Horas sobre minutos, con un arco verde azulado y la fecha debajo.",
+ "A flat translucent panel with a bold red hour and raised seconds.": "Un panel plano translúcido con la hora en rojo y los segundos elevados.",
+ "The Poster layout in magenta.": "El diseño Poster en magenta.",
+ "A dark card with corner brackets and segmented seconds.": "Una tarjeta oscura con esquinas marcadas y segundos segmentados.",
+ "White digits in a lilac-outlined card.": "Dígitos blancos en una tarjeta con borde lila.",
+ "Soft green monospace on a solid dark panel.": "Monoespaciada verde suave sobre un panel oscuro.",
+ "{name} preset": "Diseño {name}",
+ "Copied": "Copiado",
+ "Select and copy": "Selecciona y copia",
+ "Copy": "Copiar"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../app.js?v=4.0.1"></script>
+</body>
+</html>

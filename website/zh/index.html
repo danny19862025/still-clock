@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still · 由你设计样式的桌面时钟，支持 Windows 11、Linux 和 macOS</title>
+  <meta name="description" content="Still 是一款免费开源的桌面时钟，支持 Windows 11、Linux 和 macOS。十六款预设，可选日历和天气，没有遥测，无需管理员权限。">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:title" content="Still · 由你设计样式的桌面时钟">
+  <meta property="og:description" content="适用于 Windows 11、Linux 和 macOS 的免费桌面时钟。十六款预设，可选日历和天气，没有遥测。MIT 许可。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://danny19862025.github.io/still-clock/images/preset-neon.png">
+  <meta property="og:url" content="https://danny19862025.github.io/still-clock/zh/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://danny19862025.github.io/still-clock/zh/">
+  <!-- hreflang -->
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/still-clock/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/still-clock/fa/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/still-clock/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/still-clock/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/still-clock/de/">
+  <link rel="alternate" hreflang="pt-BR" href="https://danny19862025.github.io/still-clock/pt/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/still-clock/ar/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://danny19862025.github.io/still-clock/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://danny19862025.github.io/still-clock/">
+  <!-- /hreflang -->
+  <link rel="stylesheet" href="../style.css?v=4.0.0-2">
+  <link rel="stylesheet" href="../lang.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 12V7.5M12 12l3.8 2.2"/></symbol>
+    <symbol id="i-ms" viewBox="0 0 24 24"><rect x="2" y="2" width="9.5" height="9.5" fill="#f25022" stroke="none"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7fba00" stroke="none"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00a4ef" stroke="none"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#ffb900" stroke="none"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></symbol>
+    <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M12.5 2C9.6 2 8.2 4.1 8.2 6.8c0 .9.2 1.8.4 2.4-.9 1.1-2.3 2.9-2.8 5.2-.3 1.4.1 2.7.9 3.6-.7.4-1.3 1-1.3 1.8 0 1.2 1.4 2 3.1 2 1.3 0 2.3-.5 2.8-1.1.4.1.9.1 1.3.1.5 0 .9 0 1.3-.1.5.6 1.5 1.1 2.8 1.1 1.7 0 3.1-.8 3.1-2 0-.8-.5-1.4-1.2-1.8.8-.9 1.2-2.2.9-3.6-.5-2.3-1.9-4.1-2.8-5.2.2-.6.4-1.5.4-2.4C17.1 4.1 15.4 2 12.5 2zm-1.6 3.5c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm3.2 0c.5 0 .9.5.9 1.1s-.4 1.1-.9 1.1-.9-.5-.9-1.1.4-1.1.9-1.1zm-1.6 2.7c.9 0 1.7.4 1.7.9 0 .6-.8 1.2-1.7 1.2s-1.7-.6-1.7-1.2c0-.5.8-.9 1.7-.9zm0 3.1c2.1 0 3.5 2.1 3.5 4.5 0 1.6-.7 2.8-1.9 3.3-.5-.3-1-.4-1.6-.4s-1.1.1-1.6.4c-1.2-.5-1.9-1.7-1.9-3.3 0-2.4 1.4-4.5 3.5-4.5z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5.3 8 5 4 5v13c4 0 6.5.3 8 1.5 1.5-1.2 4-1.5 8-1.5V5c-4 0-6.5.3-8 1.5zM12 6.5v13"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8.5 4.5v2M11.5 4.5v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Still 首页">
+        <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+        <span>Still</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#presets">预设</a>
+        <a href="#weather">天气</a>
+        <a href="#features">功能</a>
+        <a href="#install">安装</a>
+        <a href="https://github.com/danny19862025/still-clock" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <span class="nav-time mono" id="navTime" aria-label="当前时间">--:--:--</span>
+      <!-- languages --><details class="lang" translate="no"><summary aria-label="Language: 简体中文"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary><ul><li><a href="../" lang="en" hreflang="en">English</a></li><li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li><li><a href="../es/" lang="es" hreflang="es">Español</a></li><li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li><li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li><li><a href="../pt/" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li><li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">简体中文</a></li></ul></details><!-- /languages -->
+    </div>
+    <div class="minute-line" aria-hidden="true"><span id="minuteLine"></span></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="version mono"><span id="versionTag">Still 4.0.0</span> · 免费开源</p>
+        <h1>由你设计样式的桌面时钟</h1>
+        <p class="lead">真正的无边框时钟，支持 Windows 11、Linux 和 macOS。从十六款预设之一开始，再调整字体、颜色、光晕、布局、日历和天气，旁边的实时预览同步更新。无需账号，没有遥测，无需管理员权限。</p>
+
+        <div class="cta">
+          <a class="btn btn-primary" id="msDownload" href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-ms"/></svg>
+            <span>从微软商店下载</span>
+          </a>
+          <a class="btn btn-ghost" id="exeDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            <span>下载 EXE 文件</span>
+          </a>
+          <a class="btn btn-ghost" id="macDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg">
+            <svg class="icon" aria-hidden="true"><use href="#i-apple"/></svg>
+            <span>下载 macOS 版</span>
+          </a>
+          <a class="btn btn-ghost" id="linuxDownload" href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz">
+            <svg class="icon" aria-hidden="true"><use href="#i-linux"/></svg>
+            <span>下载 Linux 版</span>
+          </a>
+          <a class="btn btn-guide" id="installGuide" href="#install">
+            <svg class="icon" aria-hidden="true"><use href="#i-guide"/></svg>
+            <span>安装指南</span>
+          </a>
+        </div>
+        <p class="cta-meta">
+          <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">便携 ZIP</a> ·
+          <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg">Intel Mac 版 DMG</a> ·
+          <a href="https://github.com/danny19862025/still-clock/releases">所有版本</a> ·
+          <a href="https://github.com/danny19862025/still-clock">源代码</a>
+        </p>
+      </div>
+
+      <div class="preview has-weather" aria-label="Still 时钟样式的实时预览">
+        <div class="preview-head">
+          <span>实时预览</span>
+          <div class="seg" role="tablist" aria-label="预览样式">
+            <button role="tab" data-face="neon" aria-selected="true">Neon</button>
+            <button role="tab" data-face="flip" aria-selected="false">Flip</button>
+            <button role="tab" data-face="spaced" aria-selected="false">Spaced</button>
+            <button role="tab" data-face="terminal" aria-selected="false">Terminal</button>
+          </div>
+        </div>
+
+        <div class="stage" translate="no">
+          <!-- Neon -->
+          <div class="face face-neon active" data-face="neon">
+            <div class="neon-row">
+              <span class="neon-time"><span data-h>00</span><span class="neon-colon">:</span><span data-m>00</span></span>
+              <span class="neon-sec" data-s>00</span>
+            </div>
+            <div class="neon-bar"><span class="neon-fill" data-progress></span></div>
+            <div class="neon-date"><span data-wd-short>MON</span><span class="sep">·</span><span data-iso>2026-01-01</span></div>
+          </div>
+
+          <!-- Flip -->
+          <div class="face face-flip" data-face="flip">
+            <div class="flip-card">
+              <div class="flip-head"><span class="flip-wd" data-wd-long>MONDAY</span><span class="flip-date" data-dm>01 JAN</span></div>
+              <div class="flip-tray">
+                <span class="tile" data-d="0">0</span><span class="tile" data-d="1">0</span>
+                <span class="tile tile-colon"><i></i><i></i></span>
+                <span class="tile" data-d="2">0</span><span class="tile" data-d="3">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spaced -->
+          <div class="face face-spaced" data-face="spaced">
+            <div class="spaced-wd" data-wd-long>MONDAY</div>
+            <div class="spaced-date" data-long-date>JANUARY 01, 2026</div>
+            <div class="spaced-time"><span class="rule"></span><span data-hm12>12:00 AM</span><span class="rule"></span></div>
+          </div>
+
+          <!-- Terminal -->
+          <div class="face face-terminal" data-face="terminal">
+            <div class="term">
+              <div class="term-line dim">&gt; now</div>
+              <div class="term-time"><span data-hms>00:00:00</span><span class="cursor">_</span></div>
+              <div class="term-line" data-term-date>monday 01 january 2026</div>
+            </div>
+          </div>
+
+          <!-- Optional weather panel inside the stage -->
+          <div class="stage-weather" id="stageWeather" aria-label="Sample weather panel">
+            <div class="sw-left">
+              <span class="sw-place">Sydney</span>
+              <div class="sw-now">
+                <svg class="sw-icon icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M3 12h2M17 7a4 4 0 0 0-7.4-1M7 19h10a4 4 0 0 0 .5-7.96A5 5 0 0 0 8 10a3.5 3.5 0 0 0-1 6.85" /></svg>
+                <span class="sw-temp">23°C</span>
+                <span class="sw-cond">Partly cloudy</span>
+              </div>
+            </div>
+            <div class="sw-right">
+              <span>Sunrise <span class="mono">05:37</span> · sunset <span class="mono">19:59</span></span>
+              <span>Tonight low 22°C · NNE 12 km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-foot">
+          <span id="faceMeta">Neon · 透明 · 光晕</span>
+          <button class="toggle" id="weatherToggle" type="button" aria-pressed="true">天气</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FACTS -->
+    <section class="facts" aria-label="Still 一览">
+      <div><span class="fact-n">16</span><span class="fact-l">款起步预设</span></div>
+      <div><span class="fact-n">8</span><span class="fact-l">种布局，从 Classic 到 Flip</span></div>
+      <div><span class="fact-n">6</span><span class="fact-l">个设置页面</span></div>
+      <div><span class="fact-n">0</span><span class="fact-l">个跟踪器或账号</span></div>
+    </section>
+
+    <!-- PRESETS -->
+    <section class="section" id="presets">
+      <div class="section-head">
+        <p class="kicker">预设</p>
+        <h2>十六个起点</h2>
+        <p class="sub">每款预设只是起点，之后可随意更改颜色、字体、布局或效果。这些都是应用导出的真实画面。</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="fine">时钟后面的背景仅作示意。</p>
+    </section>
+
+    <!-- WEATHER -->
+    <section class="section" id="weather">
+      <div class="section-head">
+        <p class="kicker">天气</p>
+        <h2>时间旁边的天气</h2>
+        <p class="sub">打开 Settings › Weather，即可为任意预设加上当地天气、日出日落和今晚预报。默认关闭，数据来自 <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>，无需账号。</p>
+      </div>
+
+      <div class="weather-grid">
+        <figure class="card weather-card" tabindex="0" data-img="images/weather-neon.png" data-name="Neon，天气在下方">
+          <div class="weather-img"><img src="../images/weather-neon.png" alt="Neon 预设，下方天气面板显示悉尼 26°C 局部多云、日出、日落、今晚最低温和风" loading="lazy" width="525" height="657"></div>
+          <figcaption class="card-body">
+            <div class="card-name">Neon，天气在下方</div>
+            <div class="card-desc">地名使用你的强调色，附昼夜图标、温度、日出日落、今晚最低温和风。</div>
+          </figcaption>
+        </figure>
+
+        <figure class="card weather-card" tabindex="0" data-img="images/weather-flip-light.png" data-name="Flip Light，天气在右侧">
+          <div class="weather-img"><img src="../images/weather-flip-light.png" alt="Flip Light 翻页时钟预设，天气面板在右侧" loading="lazy" width="1011" height="497"></div>
+          <figcaption class="card-body">
+            <div class="card-name">Flip Light，天气在右侧</div>
+            <div class="card-desc">把面板放在时钟和日历的下方或右侧，它会沿用你的字体、颜色和光晕。</div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="notes">
+        <div>
+          <h3>任何城镇</h3>
+          <p>默认是悉尼。在 Change location 中搜索任意地点，按 Enter 并选择正确的结果。</p>
+        </div>
+        <div>
+          <h3>只显示你想看的</h3>
+          <p>地名、日出日落，以及今晚 6 点到早上 6 点的摘要都可单独显示或隐藏。</p>
+        </div>
+        <div>
+          <h3>私密且可选</h3>
+          <p>默认关闭。开启后，Still 每 15 分钟只向 Open-Meteo 发送坐标。复制的主题绝不会包含你的位置。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <p class="kicker">功能</p>
+        <h2>是设置窗口，不是配置文件</h2>
+        <p class="sub">六个页面、实时预览、即时保存。改变外观完全不用碰文本文件。</p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <span class="num mono">01</span>
+          <h3>主题</h3>
+          <p>十六款预设的实时画廊，一键配色（白、黑、琥珀、鼠尾草、天蓝、玫瑰、丁香、红），以及深色、浅色或跟随 Windows。</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">02</span>
+          <h3>样式</h3>
+          <p>Classic、Poster、Script、Overlay、Arc、Split、Spaced 或 Flip。字体、字重、间距、十六进制颜色、12 或 24 小时制、秒、日期格式、缩放和不透明度。</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">03</span>
+          <h3>效果</h3>
+          <p>秒指示、闪烁分隔符、卡片和纯色背景、圆角、边框、标题文字、时区标签、扫描线和可选光晕。</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">04</span>
+          <h3>日历</h3>
+          <p>月、周或条状日历，位于时钟下方或旁边，带周数、淡化的周末和强调色标出的今天。</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">05</span>
+          <h3>天气</h3>
+          <p>Open-Meteo 天气面板，支持城市搜索、地名、昼夜图标、日出日落、今晚最低温和风，位于下方或右侧。</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">06</span>
+          <h3>高级</h3>
+          <p>锁定、点击穿透、始终置顶、登录时启动、每台显示器单独定位，以及带 <code>{time}</code> 等占位符的安全文本模板。</p>
+        </article>
+        <article class="feature">
+          <span class="num mono">07</span>
+          <h3>主题分享</h3>
+          <p>Copy theme 会把一行 <code>still-theme:</code> 放进剪贴板。粘贴到另一台 Windows、Linux 或 macOS 电脑即可带走外观。窗口位置和天气地点留在你的设备上。</p>
+        </article>
+      </div>
+
+      <figure class="shot" id="settingsShot" data-img="images/settings-v2.8.png" data-name="Still 设置：Poster、日历和天气">
+        <div class="shot-head">
+          <span id="shotTitle">Theme 页面：Poster、周历和天气</span>
+          <div class="seg" id="shotSeg" role="tablist" aria-label="设置截图视图">
+            <button role="tab" data-shot="theme" aria-selected="true">主题</button>
+            <button role="tab" data-shot="weather" aria-selected="false">天气</button>
+          </div>
+        </div>
+        <button class="shot-btn" id="shotZoom" type="button" aria-label="打开设置的原尺寸截图">
+          <img id="settingsShotImg" src="../images/settings-v2.8.png" alt="Still 设置窗口：实时预览中的 Poster 布局、周历和悉尼天气，旁边是全部六个设置页面" width="1350" height="1170">
+        </button>
+        <figcaption>点击截图可放大。在应用中，<kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>6</kbd> 切换页面。</figcaption>
+      </figure>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section class="section" id="privacy">
+      <div class="section-head">
+        <p class="kicker">原则</p>
+        <h2>生来安静</h2>
+      </div>
+      <div class="principles">
+        <div class="principle"><h3>原生应用，不是网页</h3><p>Windows 和 macOS 版使用 .NET 10 LTS 上的 C#。Linux 版使用 Rust，时钟约占 12 MB 内存。桌面上没有浏览器引擎在运行。</p></div>
+        <div class="principle"><h3>只在你要求时联网</h3><p>没有服务器、账号或遥测。仅当你点击 Check for updates 时 Still 才联系 GitHub；开启 Weather 后每 15 分钟联系 Open-Meteo（只发坐标）。</p></div>
+        <div class="principle"><h3>无需提升权限</h3><p>只为你的用户安装，无需管理员或 root。偏好保存在一个本地 JSON 文件中。</p></div>
+        <div class="principle"><h3>准确又轻量</h3><p>每次刷新都读取系统时钟，而不是自行计数。不显示秒时每分钟更新一次，隐藏时完全不更新。</p></div>
+        <div class="principle"><h3>经过校验的更新</h3><p>在 Windows 上，安装前会用发布的 SHA-256 校验和检查更新。</p></div>
+        <div class="principle"><h3>开源</h3><p>每一行代码都以 MIT 许可公开在 GitHub。欢迎阅读、构建和 fork。</p></div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section" id="install">
+      <div class="section-head">
+        <p class="kicker">安装</p>
+        <h2>一分钟内即可运行</h2>
+      </div>
+
+      <div class="install">
+        <div class="seg seg-lg" role="tablist" aria-label="操作系统">
+          <button role="tab" data-os="windows" aria-selected="true">Windows 11</button>
+          <button role="tab" data-os="macos" aria-selected="false">macOS</button>
+          <button role="tab" data-os="linux" aria-selected="false">Linux</button>
+        </div>
+
+        <div class="os-panel active" data-os="windows">
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>下载安装程序</h3><p>从最新版本获取 <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-Setup-win-x64.exe"><code>Still-Setup-win-x64.exe</code></a>，安装程序已包含 .NET。也可从 <a href="https://apps.microsoft.com/detail/9np3j0vcgtzp" target="_blank" rel="noopener noreferrer">Microsoft Store</a> 获取 Still。</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>运行它</h3><p>Still 为你的 Windows 用户安装，并添加开始菜单快捷方式，无需管理员权限。如果旧版 Still 正在运行，请先从托盘图标退出。</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>选择预设</h3><p>打开 Still，选择 Flip、Minimal、Poster 或 Split 等外观。拖动时钟可移动，双击打开设置。</p></div></li>
+          </ol>
+          <p class="fine">适用于 Intel 和 AMD x64 的 Windows 11。不想用安装程序？把<a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-win-x64.zip">便携 ZIP</a> 解压到固定文件夹并运行 <code>Still.exe</code>。该版本未签名，校验和见 <code>SHA256SUMS.txt</code>。</p>
+        </div>
+
+        <div class="os-panel" data-os="macos">
+          <div class="ways">
+          <div>
+          <h3 class="way">使用磁盘映像</h3>
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>下载 DMG</h3><p>Apple Silicon（M1–M4）请下载 <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-arm64.dmg"><code>Still-macos-arm64.dmg</code></a>，Intel Mac 请下载 <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-macos-x64.dmg"><code>Still-macos-x64.dmg</code></a>。每个映像都自带 .NET，无需额外安装。</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>拖到 Applications</h3>
+              <p>打开 DMG，把 <strong>Still</strong> 拖进 <strong>Applications</strong>。由于该版本未签名，打开前请在终端中移除一次 Gatekeeper 隔离属性：</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">复制</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine \
+    /Applications/Still.app</code></pre>
+              </div>
+              <p>如果改为拖到 <code>~/Applications</code>，则无需管理员权限。</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>选择预设</h3><p>从 Applications 或 Spotlight 打开 Still。它位于菜单栏（没有 Dock 图标），出现在每个 Space 中，在设置里可用 <kbd>Cmd</kbd> + <kbd>1</kbd>–<kbd>6</kbd>。</p></div></li>
+          </ol>
+          </div>
+          <div>
+          <h3 class="way">使用 Homebrew</h3>
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>安装</h3>
+              <p>如果你使用 <a href="https://brew.sh" target="_blank" rel="noopener noreferrer">Homebrew</a>，请在终端运行这些命令，它会为你的 Mac 选择正确的版本。</p>
+              <div class="code">
+                <button class="copy" data-copy="brew tap danny19862025/still-clock https://github.com/danny19862025/still-clock &amp;&amp; brew install --cask danny19862025/still-clock/still">复制</button>
+<pre><code><span class="c">$</span> brew tap danny19862025/still-clock \
+    https://github.com/danny19862025/still-clock
+<span class="c">$</span> brew install --cask \
+    danny19862025/still-clock/still</code></pre>
+              </div></div></li>
+            <li><span class="step-n mono">02</span><div><h3>允许打开</h3>
+              <p>该版本未签名，因此这里也要移除隔离属性，每次升级后需再次执行：</p>
+              <div class="code">
+                <button class="copy" data-copy="xattr -dr com.apple.quarantine /Applications/Still.app">复制</button>
+<pre><code><span class="c">$</span> xattr -dr com.apple.quarantine \
+    /Applications/Still.app</code></pre>
+              </div></div></li>
+            <li><span class="step-n mono">03</span><div><h3>更新或移除</h3><p>运行 <code>brew upgrade --cask danny19862025/still-clock/still</code> 获取新版本。<code>brew uninstall --cask danny19862025/still-clock/still</code> 会移除 Still；加上 <code class="nowrap">--zap</code> 可同时删除设置和登录项。</p></div></li>
+          </ol>
+          </div>
+          </div>
+          <p class="fine">需要 macOS 12 或更高版本。偏好保存在 <code>~/Library/Application Support/still</code>。要移除 Still，请拖到废纸篓，或运行 <code>/Applications/Still.app/Contents/Resources/uninstall.sh</code>（加上 <code>--purge</code> 可同时删除设置）。校验和见 <code>SHA256SUMS.txt</code>。</p>
+        </div>
+
+        <div class="os-panel" data-os="linux">
+          <ol class="steps">
+            <li><span class="step-n mono">01</span><div><h3>下载</h3><p>获取 <a href="https://github.com/danny19862025/still-clock/releases/latest/download/Still-linux-x64.tar.gz"><code>Still-linux-x64.tar.gz</code></a>，单个原生可执行文件，只为你的用户安装。</p></div></li>
+            <li><span class="step-n mono">02</span><div><h3>为你的用户安装</h3>
+              <div class="code">
+                <button class="copy" data-copy="tar -xzf Still-linux-x64.tar.gz &amp;&amp; cd Still-linux-x64 &amp;&amp; ./install.sh">复制</button>
+<pre><code><span class="c">$</span> tar -xzf Still-linux-x64.tar.gz
+<span class="c">$</span> cd Still-linux-x64
+<span class="c">$</span> ./install.sh</code></pre>
+              </div>
+              <p>无需 root。安装到 <code>~/.local/opt/still</code>，添加 <code>still</code> 命令和菜单项，并在登录时启动（加上 <code>--no-autostart</code> 可跳过）。</p></div></li>
+            <li><span class="step-n mono">03</span><div><h3>选择预设</h3><p>已在 Arch Linux 与 KDE Plasma 6（Wayland）上测试。适用于任何带合成器的 X11 或 Wayland 桌面。需要 glibc 2.35 或更高版本（Ubuntu 22.04、Debian 12、Fedora 36 及以后）。GNOME 需要 AppIndicator 扩展才能显示托盘图标。</p></div></li>
+          </ol>
+          <p class="fine">要移除 Still，请运行 <code>~/.local/opt/still/uninstall.sh</code>（加上 <code>--purge</code> 可同时删除设置）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT -->
+    <section class="section support">
+      <div class="support-card">
+        <div>
+          <h2>由 Danny Rudd 制作</h2>
+          <p class="sub">Still 是免费的。如果它留在了你的桌面上，可以请我喝杯咖啡。欢迎在 GitHub 提交问题和想法。</p>
+        </div>
+        <div class="support-actions">
+          <a class="btn btn-ghost" href="https://buymeacoffee.com/danny1986" target="_blank" rel="noopener">
+            <svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg> 请我喝杯咖啡
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/danny19862025/still-clock/issues" target="_blank" rel="noopener">报告问题</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORE APPS BY DANNY -->
+    <section class="section dma-still-section" id="more-apps" aria-labelledby="more-apps-title">
+      <div class="section-head">
+        <p class="kicker">Danny 的更多作品</p>
+        <h2 id="more-apps-title">我做的其他应用</h2>
+        <p class="sub">全部免费开源，各有自己的网站。前三款很适合与 Still 一起放在桌面上。</p>
+      </div>
+
+      <div class="dma-group">
+        <div class="dma-group-head">
+          <span class="dma-group-label">桌面伙伴</span>
+          <span class="dma-group-sub">与 Still 相配的原生小组件</span>
+        </div>
+        <div class="dma-grid">
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 4v2a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V4"/></svg></div>
+              <span class="dma-kind">小组件</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/easy-notch/" target="_blank" rel="noopener noreferrer">Easy Notch</a></h3>
+              <p>Dynamic Island 风格的桌面刘海：时钟、天气、正在播放、专注计时、笔记、剪贴板和分应用音量混合器。</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/easy-notch" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+              <span class="dma-kind">监视器</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/prism-monitor/" target="_blank" rel="noopener noreferrer">Prism Monitor</a></h3>
+              <p>始终置顶的小组件，显示游戏 FPS、CPU 和 GPU 温度、风扇转速和蓝牙电量。</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/prism-monitor" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M5.5 9h1"/><path d="M5.5 13h1"/></svg></div>
+              <span class="dma-kind">侧边栏</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/sidestage/" target="_blank" rel="noopener noreferrer">Sidestage</a></h3>
+              <p>常用应用和最小化窗口预览卡片收在屏幕边缘的侧边栏里，灵感来自 Stage Manager。</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/sidestage" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="dma-group">
+        <div class="dma-group-head">
+          <span class="dma-group-label">更多应用与网站</span>
+          <span class="dma-group-sub">文件工具、Linux 实用程序和系统配置</span>
+        </div>
+        <div class="dma-grid">
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+              <span class="dma-kind">文件</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/orbit-file-manager/" target="_blank" rel="noopener noreferrer">Orbit File Manager</a></h3>
+              <p>文件管理器，支持标签页、多种视图、模糊搜索、快速预览、主题和锁定文件夹。</p>
+            </div>
+            <div class="dma-card-foot"><span>Windows · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/orbit-file-manager" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6"/><path d="M19.8 16.5l-5.2-3"/><path d="M4.2 16.5l5.2-3"/></svg></div>
+              <span class="dma-kind">转换器</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/FileWheel/" target="_blank" rel="noopener noreferrer">FileWheel</a></h3>
+              <p>用 Rust 和 GTK 4 打造的环形拖放转换器，支持图片、音频、视频、文档和压缩包。</p>
+            </div>
+            <div class="dma-card-foot"><span>Linux · Windows</span><a class="dma-repo-link" href="https://github.com/danny19862025/FileWheel" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+              <span class="dma-kind">启动器</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/spotlight/" target="_blank" rel="noopener noreferrer">Spotlight</a></h3>
+              <p>用 Rust 和 GTK 4 打造的 Linux 启动器：应用、文件、计算、剪贴板和本地 AI，一个快捷键搞定。</p>
+            </div>
+            <div class="dma-card-foot"><span>Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/spotlight" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 7l9 5 9-5-9-5z"/><path d="M3 17l9 5 9-5"/><path d="M3 12l9 5 9-5"/></svg></div>
+              <span class="dma-kind">系统</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/ArchEasy/" target="_blank" rel="noopener noreferrer">ArchEasy</a></h3>
+              <p>用 Rust 和 GTK 4 打造的 Arch Linux 软件浏览器与系统管理器：Pacman、AUR、Flatpak、GitHub 构建和备份。</p>
+            </div>
+            <div class="dma-card-foot"><span>Arch Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/ArchEasy" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></div>
+              <span class="dma-kind">Dotfiles</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://danny19862025.github.io/dotfiles/" target="_blank" rel="noopener noreferrer">NixOS 与 dotfiles</a></h3>
+              <p>声明式 NixOS flakes、Home Manager、Hyprland 和 GNOME 配置、自动备份和 k3s 家庭实验室。</p>
+            </div>
+            <div class="dma-card-foot"><span>NixOS · Linux</span><a class="dma-repo-link" href="https://github.com/danny19862025/dotfiles" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </article>
+
+          <article class="dma-card">
+            <div class="dma-card-top">
+              <div class="dma-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.48A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></div>
+              <span class="dma-kind mono">@danny19862025</span>
+            </div>
+            <div class="dma-card-body">
+              <h3><a class="dma-primary-link" href="https://github.com/danny19862025" target="_blank" rel="noopener noreferrer">GitHub 上的所有项目</a></h3>
+              <p>我的 GitHub 主页上的所有仓库、版本和实验。</p>
+            </div>
+            <div class="dma-card-foot"><span>开源</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Still · MIT 许可 · © Danny Rudd</span>
+    <span>灵感来自 <a href="https://github.com/MarcinOrlowski/html-clock-plasmoid" target="_blank" rel="noopener">HTML Clock for Plasma</a></span>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lb-close" aria-label="关闭" id="lbClose"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img id="lbImg" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </dialog>
+
+  <script type="application/json" id="js-text">{
+ "Neon · transparent · glow": "Neon · 透明 · 光晕",
+ "Flip · solid · tiles": "Flip · 纯色 · 翻页",
+ "Spaced · transparent · soft glow": "Spaced · 透明 · 柔和光晕",
+ "Terminal · CRT panel · scanlines": "Terminal · CRT 面板 · 扫描线",
+ "Theme page, with Poster, a week calendar and weather": "Theme 页面：Poster、周历和天气",
+ "Still settings: Poster, calendar and weather": "Still 设置：Poster、日历和天气",
+ "Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages": "Still 设置窗口：实时预览中的 Poster 布局、周历和悉尼天气，旁边是全部六个设置页面",
+ "Weather page, with place search and options": "Weather 页面：地点搜索和选项",
+ "Still settings: Weather page": "Still 设置：Weather 页面",
+ "Still settings window on the Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options": "Still 设置窗口的 Weather 页面：Open-Meteo 地点搜索、地名、日出日落、今晚摘要和位置选项",
+ "Thin digits, a sweeping seconds bar, a blinking colon and an ISO date.": "纤细数字、扫动的秒条、闪烁冒号和 ISO 日期。",
+ "A charcoal split-flap clock. Each digit on its own tile with hinge tabs. The default.": "炭黑色翻页时钟，每个数字各占一块带铰链的翻牌。默认预设。",
+ "The split-flap layout in warm white.": "暖白色的翻页布局。",
+ "A wide, letter-spaced weekday, full date and time between two rules.": "宽字距的星期、完整日期，以及两条线之间的时间。",
+ "A huge day number with the bold month running across it.": "巨大的日期数字，粗体月份横贯其上。",
+ "A tall day number with a handwritten blue weekday sweeping across.": "高挑的日期数字，蓝色手写星期横扫而过。",
+ "A big see-through condensed time with a white handwritten weekday.": "大号半透明窄体时间，配白色手写星期。",
+ "Hours stacked over minutes, with a teal arc and the date beneath.": "小时叠在分钟之上，配青色弧线，日期在下方。",
+ "A flat translucent panel with a bold red hour and raised seconds.": "扁平半透明面板，粗体红色小时和上标秒数。",
+ "The Poster layout in magenta.": "洋红色的 Poster 布局。",
+ "A dark card with corner brackets and segmented seconds.": "带角框和分段秒数的深色卡片。",
+ "White digits in a lilac-outlined card.": "白色数字，丁香色描边卡片。",
+ "Soft green monospace on a solid dark panel.": "深色面板上的柔和绿色等宽字。",
+ "{name} preset": "{name} 预设",
+ "Copied": "已复制",
+ "Select and copy": "请选中并复制",
+ "Copy": "复制"
+}</script>
+  <script src="../i18n.js"></script>
+  <script src="../app.js?v=4.0.1"></script>
+</body>
+</html>

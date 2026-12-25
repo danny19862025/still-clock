@@ -1,0 +1,172 @@
+1 | Still · Eine Desktop-Uhr in deinem Stil, für Windows 11, Linux und macOS
+2 | Still ist eine kostenlose Open-Source-Uhr für den Desktop unter Windows 11, Linux und macOS. Sechzehn Vorlagen, optional Kalender und Wetter, ohne Telemetrie und ohne Administratorrechte.
+3 | Still · Eine Desktop-Uhr in deinem Stil
+4 | Eine kostenlose Desktop-Uhr für Windows 11, Linux und macOS. Sechzehn Vorlagen, optional Kalender und Wetter, ohne Telemetrie. MIT-Lizenz.
+6 | Startseite von Still
+7 | Vorlagen
+8 | Wetter
+9 | Funktionen
+10 | Installieren
+12 | Hauptmenü
+13 | Aktuelle Uhrzeit
+14 | <1>Still 4.0.0</1> · kostenlos und Open Source
+15 | Eine Desktop-Uhr in deinem Stil
+16 | Eine echte rahmenlose Uhr für Windows 11, Linux und macOS. Starte mit einer von sechzehn Vorlagen und ändere Schrift, Farben, Leuchten, Layout, Kalender und Wetter, während die Live-Vorschau mitläuft. Kein Konto, keine Telemetrie, keine Administratorrechte.
+17 | Von Microsoft laden
+18 | EXE-Datei herunterladen
+19 | Für macOS herunterladen
+20 | Für Linux herunterladen
+21 | Installationsanleitung
+22 | Portables ZIP
+23 | DMG für Intel-Macs
+24 | Alle Versionen
+25 | Quellcode
+26 | Live-Vorschau
+31 | Stil der Vorschau
+32 | Neon · transparent · Leuchten
+33 | Live-Vorschau der Still-Stile
+34 | Vorlagen zum Start
+35 | Layouts, von Classic bis Flip
+36 | Einstellungsseiten
+37 | Tracker oder Konten
+38 | Still auf einen Blick
+39 | Sechzehn Ausgangspunkte
+40 | Jede Vorlage ist nur der Anfang. Ändere danach Farbe, Schrift, Layout oder Effekt. Das sind echte Bilder aus der App.
+41 | Der Hintergrund hinter den Uhren dient nur der Illustration.
+42 | Wetter neben der Uhrzeit
+43 | Schalte Settings › Weather ein, um lokales Wetter, Sonnenauf- und -untergang und die Vorhersage für heute Nacht zu jeder Vorlage zu holen. Ab Werk aus, Daten von <1>Open-Meteo</1>, ohne Konto.
+44 | Vorlage Neon mit Wetter darunter: Sydney, 26 °C, teils bewölkt, Sonnenaufgang, Sonnenuntergang, Tiefstwert und Wind
+45 | Neon, Wetter darunter
+46 | Der Ort in deiner Akzentfarbe, Tag- und Nachtsymbole, Temperatur, Sonnenauf- und -untergang, Tiefstwert der Nacht und Wind.
+47 | Neon mit Wetter darunter
+48 | Klappzahlenuhr Flip Light mit Wetter rechts
+49 | Flip Light, Wetter rechts
+50 | Setz das Feld unter oder rechts neben Uhr und Kalender. Es übernimmt Schrift, Farben und Leuchten.
+51 | Flip Light mit Wetter rechts
+52 | Jeder Ort
+53 | Startet mit Sydney. Such unter Change location einen Ort, drück Enter und wähl den passenden Treffer.
+54 | Zeig nur, was du willst
+55 | Ort, Sonnenauf- und -untergang sowie die Nachtübersicht von 18 bis 6 Uhr lassen sich einzeln ein- und ausblenden.
+56 | Privat und freiwillig
+57 | Ab Werk aus. Eingeschaltet sendet Still nur Koordinaten alle 15 Minuten an Open-Meteo. Dein Ort steht nie in einem kopierten Theme.
+58 | Ein Einstellungsfenster, keine Datei
+59 | Sechs Seiten, Live-Vorschau und sofortiges Speichern. Für das Aussehen musst du nie eine Textdatei anfassen.
+60 | Theme
+61 | Live-Galerie aller sechzehn Vorlagen, Paletten per Klick (Weiß, Schwarz, Bernstein, Salbei, Himmel, Rosé, Flieder, Rot) und dunkel, hell oder wie Windows.
+62 | Stil
+63 | Classic, Poster, Script, Overlay, Arc, Split, Spaced oder Flip. Schriften, Stärke, Abstand, Hex-Farben, 12 oder 24 Stunden, Sekunden, Datumsformate, Größe und Deckkraft.
+64 | Effekte
+65 | Sekundenanzeigen, blinkende Trenner, Karten- und Vollhintergründe, Eckenradius, Rahmen, Kopftext, Zeitzone, Bildzeilen und optionales Leuchten.
+66 | Kalender
+67 | Monats-, Wochen- oder Streifenkalender unter oder neben der Uhr, mit Wochennummern, blassen Wochenenden und heute in deiner Akzentfarbe.
+68 | Wetterfeld von Open-Meteo mit Ortssuche, Ortsname, Tag- und Nachtsymbolen, Sonnenauf- und -untergang, Tiefstwert und Wind, unten oder rechts.
+69 | Erweitert
+70 | Sperren, Klicks durchlassen, immer im Vordergrund, Autostart, Position je Monitor und eine sichere Textvorlage mit Platzhaltern wie <1>{time}</1>.
+71 | Themes teilen
+72 | Copy theme legt eine einzelne Zeile <1>still-theme:</1> in die Zwischenablage. Füg sie auf einem anderen Rechner mit Windows, Linux oder macOS ein. Fensterposition und Wetterort bleiben auf deinem Gerät.
+73 | Seite Theme mit Poster, Wochenkalender und Wetter
+74 | Ansicht der Einstellungen
+75 | Einstellungen von Still mit Poster-Layout, Wochenkalender und Wetter in Sydney in der Live-Vorschau neben allen sechs Seiten
+76 | Screenshot der Einstellungen in voller Größe öffnen
+77 | Klick auf den Screenshot zum Vergrößern. In der App wechselt <1>Ctrl</1> + <2>1</2>–<3>6</3> die Seite.
+78 | Einstellungen von Still: Poster, Kalender und Wetter
+79 | Grundsätze
+80 | Von Grund auf ruhig
+81 | Nativ, keine Webansicht
+82 | C# auf .NET 10 LTS für Windows und macOS. Unter Linux Rust, dort braucht die Uhr rund 12 MB Speicher. Keine Browser-Engine auf deinem Desktop.
+83 | Online nur auf Wunsch
+84 | Kein Server, kein Konto, keine Telemetrie. Still kontaktiert GitHub nur bei Check for updates und Open-Meteo alle 15 Minuten, wenn Weather an ist (nur Koordinaten).
+85 | Keine besonderen Rechte
+86 | Installiert nur für deinen Benutzer. Weder Administrator noch root. Einstellungen liegen in einer lokalen JSON-Datei.
+87 | Genau und sparsam
+88 | Liest bei jeder Aktualisierung die Systemuhr, statt zu zählen. Ohne Sekunden einmal pro Minute, ausgeblendet gar nicht.
+89 | Geprüfte Updates
+90 | Unter Windows werden Updates vor dem Setup mit den veröffentlichten SHA-256-Prüfsummen verglichen.
+91 | Open Source
+92 | Der ganze Code steht unter MIT-Lizenz auf GitHub. Lesen, bauen, forken.
+93 | In unter einer Minute startklar
+97 | Betriebssystem
+98 | Setup herunterladen
+99 | Hol dir <1><2>Still-Setup-win-x64.exe</2></1> aus der neuesten Version. .NET ist enthalten. Oder lade Still aus dem <3>Microsoft Store</3>.
+100 | Starten
+101 | Still installiert sich für deinen Windows-Benutzer mit Startmenüeintrag. Keine Administratorrechte nötig. Läuft ein älteres Still, beende es zuerst über das Infobereichssymbol.
+102 | Vorlage wählen
+103 | Öffne Still und wähl einen Stil wie Flip, Minimal, Poster oder Split. Zieh die Uhr zum Verschieben, ein Doppelklick öffnet die Einstellungen.
+104 | Für Windows 11 x64 mit Intel und AMD. Lieber ohne Installer? Entpack das <1>portable ZIP</1> in einen festen Ordner und starte <2>Still.exe</2>. Die Version ist unsigniert, Prüfsummen stehen in <3>SHA256SUMS.txt</3>.
+105 | Mit dem Disk-Image
+106 | DMG herunterladen
+107 | Hol dir <1><2>Still-macos-arm64.dmg</2></1> für Apple Silicon (M1–M4) oder <3><4>Still-macos-x64.dmg</4></3> für Intel-Macs. Jedes Image ist eigenständig, .NET inklusive.
+108 | In Applications ziehen
+109 | Öffne das DMG und zieh <1>Still</1> in <2>Applications</2>. Da die Version unsigniert ist, entferne vor dem Öffnen einmal im Terminal das Quarantäne-Attribut von Gatekeeper:
+110 | Kopieren
+111 | Ohne Administratorrechte geht es, wenn du Still nach <1>~/Applications</1> ziehst.
+112 | Öffne Still aus Applications oder Spotlight. Es sitzt in der Menüleiste (kein Dock-Symbol), erscheint auf jedem Space und nutzt <1>Cmd</1> + <2>1</2>–<3>6</3> in den Einstellungen.
+113 | Mit Homebrew
+114 | Wenn du <1>Homebrew</1> nutzt, führ das im Terminal aus. Es wählt die richtige Version für deinen Mac.
+115 | Öffnen erlauben
+116 | Die Version ist unsigniert, also entferne auch hier das Quarantäne-Attribut, und nach jedem Upgrade erneut:
+117 | Aktualisieren oder entfernen
+118 | Mit <1>brew upgrade --cask danny19862025/still-clock/still</1> holst du eine neue Version. <2>brew uninstall --cask danny19862025/still-clock/still</2> entfernt Still; mit <3>--zap</3> verschwinden auch Einstellungen und Autostart.
+119 | Benötigt macOS 12 oder neuer. Einstellungen liegen in <1>~/Library/Application Support/still</1>. Zum Entfernen zieh Still in den Papierkorb oder starte <2>/Applications/Still.app/Contents/Resources/uninstall.sh</2> (mit <3>--purge</3> auch die Einstellungen). Prüfsummen stehen in <4>SHA256SUMS.txt</4>.
+120 | Herunterladen
+121 | Hol dir <1><2>Still-linux-x64.tar.gz</2></1>, eine einzelne native Programmdatei nur für deinen Benutzer.
+122 | Für deinen Benutzer installieren
+123 | Ohne root. Installiert nach <1>~/.local/opt/still</1>, legt den Befehl <2>still</2> und einen Menüeintrag an und startet bei der Anmeldung (mit <3>--no-autostart</3> nicht).
+124 | Getestet unter Arch Linux mit KDE Plasma 6 (Wayland). Für jeden X11- oder Wayland-Desktop mit Compositor. Braucht glibc 2.35 oder neuer (Ubuntu 22.04, Debian 12, Fedora 36 aufwärts). GNOME braucht für das Symbol die Erweiterung AppIndicator.
+125 | Zum Entfernen starte <1>~/.local/opt/still/uninstall.sh</1> (mit <2>--purge</2> auch die Einstellungen).
+126 | Von Danny Rudd
+127 | Still ist kostenlos. Wenn es auf deinem Desktop bleibt, kannst du mir einen Kaffee ausgeben. Fehlerberichte und Ideen sind auf GitHub willkommen.
+128 | <1/> Spendier mir einen Kaffee
+129 | Problem melden
+130 | Mehr von Danny
+131 | Weitere Apps von mir
+132 | Alle kostenlos und Open Source, jede mit eigener Website. Die ersten drei passen gut neben Still auf den Desktop.
+133 | Begleiter für den Desktop
+134 | Native Widgets, die zu Still passen
+135 | Widget
+137 | Eine Desktop-Notch im Stil von Dynamic Island: Uhr, Wetter, Musik, Fokus-Timer, Notizen, Zwischenablage und Mixer pro App.
+139 | Monitor
+141 | Ein Widget im Vordergrund mit Spiel-FPS, CPU- und GPU-Temperatur, Lüftern und Bluetooth-Akkus.
+142 | Seitenleiste
+144 | Lieblings-Apps und Vorschaukarten minimierter Fenster in einer Randleiste, inspiriert von Stage Manager.
+145 | Weitere Apps und Websites
+146 | Dateiwerkzeuge, Linux-Programme und Konfigurationen
+147 | Dateien
+149 | Ein Dateimanager mit Tabs, mehreren Ansichten, unscharfer Suche, Schnellvorschau, Themes und gesperrten Ordnern.
+150 | Konverter
+152 | Ein radialer Konverter mit Rust und GTK 4: Bilder, Audio, Video, Dokumente und Archive hineinziehen.
+154 | Launcher
+156 | Ein Linux-Launcher mit Rust und GTK 4 für Apps, Dateien, Rechnen, Zwischenablage und lokale KI, per Kürzel.
+157 | System
+159 | Softwarebrowser und Systemverwaltung für Arch Linux mit Rust und GTK 4: Pacman, AUR, Flatpak, GitHub-Builds und Backups.
+161 | Dotfiles
+162 | NixOS und Dotfiles
+163 | Deklarative NixOS-Flakes, Home Manager, Hyprland und GNOME, automatische Backups und ein k3s-Homelab.
+164 | NixOS · Linux
+166 | Alle Projekte auf GitHub
+167 | Alle Repositorys, Versionen und Experimente auf meinem GitHub-Profil.
+168 | Still · MIT-Lizenz · © Danny Rudd
+169 | Inspiriert von <1>HTML Clock for Plasma</1>
+170 | Schließen
+171 | Flip · deckend · Kacheln
+172 | Spaced · transparent · sanftes Leuchten
+173 | Terminal · CRT-Feld · Bildzeilen
+174 | Seite Weather mit Ortssuche und Optionen
+175 | Einstellungen von Still: Seite Weather
+176 | Einstellungen von Still auf der Seite Weather mit Open-Meteo-Suche, Ort, Sonnenauf- und -untergang, Nachtübersicht und Position
+177 | Dünne Ziffern, laufender Sekundenbalken, blinkender Doppelpunkt und ISO-Datum.
+178 | Eine anthrazitfarbene Klappzahlenuhr. Jede Ziffer auf eigener Kachel mit Scharnier. Der Standard.
+179 | Die Klappzahlenuhr in warmem Weiß.
+180 | Weit gesperrter Wochentag, volles Datum und Uhrzeit zwischen zwei Linien.
+181 | Eine riesige Tageszahl, über die der fette Monat läuft.
+182 | Eine hohe Tageszahl mit handschriftlichem blauem Wochentag.
+183 | Große, schmale, durchscheinende Uhrzeit mit weißem handschriftlichem Wochentag.
+184 | Stunden über Minuten, mit türkisem Bogen und Datum darunter.
+185 | Ein flaches durchscheinendes Feld mit roter Stunde und hochgestellten Sekunden.
+186 | Das Poster-Layout in Magenta.
+187 | Eine dunkle Karte mit Eckklammern und Segmentsekunden.
+188 | Weiße Ziffern in einer Karte mit Fliederrand.
+189 | Sanftgrüne Monospace auf dunklem Feld.
+190 | Vorlage {name}
+191 | Kopiert
+192 | Markieren und kopieren

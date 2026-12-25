@@ -1,0 +1,192 @@
+1 | Still · A desktop clock you style yourself, for Windows 11, Linux and macOS
+2 | Still is a free, open-source desktop clock for Windows 11, Linux and macOS. Sixteen presets to start from, optional calendar and weather, no telemetry and no admin rights.
+3 | Still · A desktop clock you style yourself
+4 | A free desktop clock for Windows 11, Linux and macOS. Sixteen presets, optional calendar and weather, no telemetry. MIT licensed.
+= | Still
+6 | Still home
+7 | Presets
+8 | Weather
+9 | Features
+10 | Install
+= | GitHub
+12 | Main
+13 | Current time
+14 | <1>Still 4.0.0</1> · free and open source
+15 | A desktop clock you style yourself
+16 | A real borderless clock for Windows 11, Linux and macOS. Start from one of sixteen presets, then change the font, colours, glow, layout, calendar and weather while a live preview updates beside you. No account, no telemetry, no admin rights.
+17 | Download from Microsoft
+18 | Download EXE file
+19 | Download for macOS
+20 | Download for Linux
+21 | Installation guide
+22 | Portable ZIP
+23 | macOS Intel DMG
+24 | All releases
+25 | Source
+26 | Live preview
+= | Neon
+= | Flip
+= | Spaced
+= | Terminal
+31 | Preview style
+32 | Neon · transparent · glow
+33 | Live preview of Still clock styles
+34 | Presets to start from
+35 | Layouts, from Classic to Flip
+36 | Settings pages
+37 | Trackers or accounts
+38 | Still at a glance
+39 | Sixteen starting points
+40 | Each preset is only a starting point. Change any colour, font, layout or effect afterwards. These are real renders exported from the app.
+41 | The backdrop behind each clock is illustrative.
+42 | Weather beside the time
+43 | Turn on Settings › Weather to add local conditions, sunrise and sunset, and tonight's forecast to any preset. It's off by default and comes from <1>Open-Meteo</1>, with no account needed.
+44 | Neon clock preset with the weather panel below showing Sydney 26°C Partly Cloudy, sunrise, sunset, and tonight's low and wind
+45 | Neon, weather below
+46 | The place name in your accent colour, day and night icons, temperature, sunrise and sunset, and tonight's low and wind.
+47 | Neon with weather below
+48 | Flip Light split-flap clock preset with the weather panel placed to the right
+49 | Flip Light, weather on the right
+50 | Put the panel below or to the right of your clock and calendar. It picks up your font, colours and glow.
+51 | Flip Light with weather on the right
+52 | Any city or town
+53 | Starts on Sydney. Search for any place under Change location, press Enter, and pick the right match.
+54 | Show only what you want
+55 | Show or hide the place name, sunrise and sunset, and tonight's 6 pm to 6 am summary, each on its own.
+56 | Private and optional
+57 | Off by default. When on, Still sends only coordinates to Open-Meteo every 15 minutes. Your location is never included in a copied theme.
+58 | A settings window, not a config file
+59 | Six pages, a live preview and instant saving. You never need to touch a text file to change the look.
+60 | Theme
+61 | A live gallery of all sixteen presets, one-click palettes (White, Black, Amber, Sage, Sky, Rose, Lilac, Red) and dark, light or match-Windows settings.
+62 | Style
+63 | Classic, Poster, Script, Overlay, Arc, Split, Spaced or Flip. Fonts, weight, spacing, hex colours, 12 or 24 hours, seconds, date formats, scale and opacity.
+64 | Effects
+65 | Seconds indicators, blinking separators, card and solid backgrounds, corner radius, frames, header text, time-zone tags, scanlines and an optional glow.
+66 | Calendar
+67 | A month, week or strip calendar below or beside the clock, with week numbers, dimmed weekends and today marked in your accent colour.
+68 | An Open-Meteo weather panel with city search, place name, day and night icons, sunrise and sunset, tonight's low and wind, below or to the right.
+69 | Advanced
+70 | Lock, click-through, always on top, launch at sign-in, placement per display and a safe text template with placeholders like <1>{time}</1>.
+71 | Theme sharing
+72 | Copy theme puts a single <1>still-theme:</1> line on your clipboard. Paste it on another computer, Windows, Linux or macOS, to carry the look across. Your window position and weather location stay on your machine.
+73 | Theme page, with Poster, a week calendar and weather
+74 | Settings screenshot view
+75 | Still settings window showing Poster layout with Week calendar and Sydney weather in the live preview beside all six settings pages
+76 | Open full-size Settings screenshot
+77 | Click the screenshot to zoom. In the app, <1>Ctrl</1> + <2>1</2>–<3>6</3> switches pages.
+78 | Still settings: Poster, calendar and weather
+79 | Principles
+80 | Quiet by design
+81 | Native, not a web view
+82 | C# on .NET 10 LTS for Windows and macOS. Rust on Linux, where the clock uses about 12 MB of memory. No browser engine running on your desktop.
+83 | Online only when you ask
+84 | No server, account or telemetry. Still only contacts GitHub when you press Check for updates, and Open-Meteo every 15 minutes if you turn on Weather (coordinates only).
+85 | No elevated rights
+86 | Installs for your user only. No administrator or root rights. Preferences stay in one local JSON file.
+87 | Accurate and light
+88 | Reads the system clock on every refresh instead of counting. Ticks once a minute unless seconds are visible, and not at all when hidden.
+89 | Verified updates
+90 | On Windows, updates are checked against the release's published SHA-256 checksums before Setup runs.
+91 | Open source
+92 | Every line is on GitHub under the MIT licence. Read it, build it, fork it.
+93 | Running in under a minute
+= | Windows 11
+= | macOS
+= | Linux
+97 | Operating system
+98 | Download Setup
+99 | Get <1><2>Still-Setup-win-x64.exe</2></1> from the latest release. The installer includes .NET. Or get Still from the <3>Microsoft Store</3>.
+100 | Run it
+101 | Still installs for your Windows user with a Start menu shortcut. No administrator rights needed. If an older Still is running, exit it from its tray icon first.
+102 | Pick a preset
+103 | Open Still and choose a look such as Flip, Minimal, Poster or Split. Drag the clock to move it, and double-click it to open Settings.
+104 | For Intel and AMD x64 Windows 11. Prefer no installer? Extract the <1>portable ZIP</1> to a permanent folder and run <2>Still.exe</2>. The release is unsigned; checksums are in <3>SHA256SUMS.txt</3>.
+105 | With the disk image
+106 | Download the DMG
+107 | Get <1><2>Still-macos-arm64.dmg</2></1> for Apple Silicon (M1–M4), or <3><4>Still-macos-x64.dmg</4></3> for Intel Macs. Each disk image is self-contained with .NET included.
+108 | Drag to Applications
+109 | Open the downloaded DMG and drag <1>Still</1> into <2>Applications</2>. Because the release is unsigned, remove the Gatekeeper quarantine attribute once in Terminal before opening it:
+110 | Copy
+111 | No administrator rights needed if you drag Still into <1>~/Applications</1> instead.
+112 | Open Still from Applications or Spotlight. Still lives in your menu bar (no Dock icon), appears on every Space, and uses <1>Cmd</1> + <2>1</2>–<3>6</3> in Settings.
+113 | With Homebrew
+114 | If you use <1>Homebrew</1>, run these in Terminal. It picks the right version for your Mac.
+115 | Allow it to open
+116 | The release is unsigned, so remove the quarantine attribute here too, and again after each upgrade:
+117 | Update or remove
+118 | Run <1>brew upgrade --cask danny19862025/still-clock/still</1> for a new version. <2>brew uninstall --cask danny19862025/still-clock/still</2> removes Still; add <3>--zap</3> to delete your settings and login item too.
+119 | Requires macOS 12 or newer. Preferences stay in <1>~/Library/Application Support/still</1>. To remove Still, drag it to the Trash or run <2>/Applications/Still.app/Contents/Resources/uninstall.sh</2> (add <3>--purge</3> to delete your settings too). Checksums are in <4>SHA256SUMS.txt</4>.
+120 | Download
+121 | Get <1><2>Still-linux-x64.tar.gz</2></1>, a single native executable that installs for your user only.
+122 | Install for your user
+123 | No root. Installs to <1>~/.local/opt/still</1>, adds a <2>still</2> command and a menu entry, and starts at login (add <3>--no-autostart</3> to skip that).
+124 | Tested on Arch Linux with KDE Plasma 6 (Wayland). Made for any compositing X11 or Wayland desktop. Needs glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36 or later). GNOME needs the AppIndicator extension for the tray icon.
+125 | To remove Still, run <1>~/.local/opt/still/uninstall.sh</1> (add <2>--purge</2> to delete your settings too).
+126 | Made by Danny Rudd
+127 | Still is free. If it lives on your desktop, you can buy me a coffee. Bug reports and ideas are welcome on GitHub.
+128 | <1/> Buy me a coffee
+129 | Report an issue
+130 | More by Danny
+131 | Other apps I built
+132 | All free and open source, each with its own website. The first three sit well beside Still on the desktop.
+133 | Desktop companions
+134 | Native widgets that pair with Still
+135 | Widget
+= | Easy Notch
+137 | A Dynamic Island-style desktop notch for clock, weather, now playing, focus timer, notes, clipboard and a per-app volume mixer.
+= | Windows · Linux
+139 | Monitor
+= | Prism Monitor
+141 | An always-on-top widget showing game FPS, CPU and GPU temperatures, fan speeds and Bluetooth batteries.
+142 | Sidebar
+= | Sidestage
+144 | Favourite apps and preview cards of minimized windows in one sidebar on the screen edge, inspired by Stage Manager.
+145 | More apps and websites
+146 | File tools, Linux utilities and system configs
+147 | Files
+= | Orbit File Manager
+149 | A file manager with tabs, several views, fuzzy search, quick preview, themes and locked folders.
+150 | Converter
+= | FileWheel
+152 | A Rust and GTK 4 radial drag-and-drop converter for images, audio, video, documents and archives.
+= | Linux · Windows
+154 | Launcher
+= | Spotlight
+156 | A Rust and GTK 4 Linux launcher for apps, files, calculations, clipboard pins and local AI, from one shortcut.
+157 | System
+= | ArchEasy
+159 | A Rust and GTK 4 software browser and system manager for Arch Linux: Pacman, AUR, Flatpak, GitHub builds and backups.
+= | Arch Linux
+161 | Dotfiles
+162 | NixOS and dotfiles
+163 | Declarative NixOS flakes, Home Manager, Hyprland and GNOME configs, automated backups and a k3s homelab.
+164 | NixOS · Linux
+= | @danny19862025
+166 | All projects on GitHub
+167 | Every repository, release and experiment on my GitHub profile.
+168 | Still · MIT licence · © Danny Rudd
+169 | Inspired by <1>HTML Clock for Plasma</1>
+170 | Close
+171 | Flip · solid · tiles
+172 | Spaced · transparent · soft glow
+173 | Terminal · CRT panel · scanlines
+174 | Weather page, with place search and options
+175 | Still settings: Weather page
+176 | Still settings window on the Weather page with Open-Meteo location search, location name, sunrise and sunset, tonight summary, and placement options
+177 | Thin digits, a sweeping seconds bar, a blinking colon and an ISO date.
+178 | A charcoal split-flap clock. Each digit on its own tile with hinge tabs. The default.
+179 | The split-flap layout in warm white.
+180 | A wide, letter-spaced weekday, full date and time between two rules.
+181 | A huge day number with the bold month running across it.
+182 | A tall day number with a handwritten blue weekday sweeping across.
+183 | A big see-through condensed time with a white handwritten weekday.
+184 | Hours stacked over minutes, with a teal arc and the date beneath.
+185 | A flat translucent panel with a bold red hour and raised seconds.
+186 | The Poster layout in magenta.
+187 | A dark card with corner brackets and segmented seconds.
+188 | White digits in a lilac-outlined card.
+189 | Soft green monospace on a solid dark panel.
+190 | {name} preset
+191 | Copied
+192 | Select and copy

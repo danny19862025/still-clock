@@ -1,0 +1,13 @@
+{
+  "url": "https://danny19862025.github.io/still-clock/",
+  "root": "website",
+  "pages": [
+    "index.html"
+  ],
+  "scripts": [
+    "app.js"
+  ],
+  "attributes": [
+    "data-name"
+  ]
+}
